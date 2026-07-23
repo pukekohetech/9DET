@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Thinking Mission Control | Year 9 DET</title>
+<style>
+:root{--ink:#172033;--muted:#5a6477;--paper:#f5f7fb;--card:#fff;--brand:#6b4eff;--brand2:#00a7a0;--accent:#ffb000;--good:#16784f;--bad:#a43b49;--line:#d9deea;--shadow:0 14px 35px rgba(31,38,74,.12);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f7f8ff,#eef9f8);min-height:100vh;overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffd45c;outline-offset:3px}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:white}.nav-stats{display:flex;gap:10px;flex:1;align-items:center}.stat{background:#f1f3fb;border-radius:12px;padding:7px 10px;font-size:.82rem;white-space:nowrap}.stat strong{display:block;font-size:1rem}.progress-shell{height:9px;background:#e8ebf3;border-radius:999px;overflow:hidden;min-width:120px}.progress-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:width .35s}.nav-actions{display:flex;gap:7px}.icon-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 11px;min-width:44px;min-height:44px}.menu-btn{display:none}
+main{max-width:1180px;margin:0 auto;padding:24px}.screen{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;min-height:72vh}.eyebrow{font-weight:800;color:var(--brand);letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}.hero h1{font-size:clamp(2.4rem,6vw,5.2rem);line-height:.95;margin:.3em 0 .25em}.hero p{font-size:1.15rem;line-height:1.6;color:var(--muted)}.hero-art{background:white;border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);padding:18px}.hero-art svg{width:100%;height:auto}.float{animation:float 3.2s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}.form-card,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:700}.field input,.field select{padding:12px 13px;border:1px solid #bac2d2;border-radius:12px;background:white}.full{grid-column:1/-1}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:14px;padding:12px 17px;font-weight:800;min-height:48px}.btn-primary{background:linear-gradient(135deg,var(--brand),#8a6cff);color:white}.btn-secondary{background:#eaf8f6;color:#006c68}.btn-ghost{background:white;border:1px solid var(--line)}.btn-danger{background:#fff0f2;color:#8c2636;border:1px solid #efc3cb}.notice{border-left:5px solid var(--accent);background:#fff9e8;padding:13px 15px;border-radius:10px;margin:16px 0;color:#51430e}
+.dashboard-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.dashboard-head h2{font-size:2rem;margin:.2em 0}.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.zone-card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 7px 20px rgba(30,38,70,.07);display:flex;flex-direction:column;gap:10px;transition:.2s}.zone-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.zone-icon{font-size:2rem}.zone-card h3{margin:0}.zone-card p{margin:0;color:var(--muted);line-height:1.45;flex:1}.tag{display:inline-flex;align-items:center;gap:5px;background:#f0edff;color:#4e39c6;border-radius:999px;padding:5px 9px;font-size:.78rem;font-weight:800}.zone-progress{height:8px;border-radius:99px;background:#e9ecf3;overflow:hidden}.zone-progress>span{display:block;height:100%;background:var(--brand2)}
+.activity-wrap{max-width:900px;margin:0 auto}.activity-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.crumb{font-size:.9rem;color:var(--muted)}.activity-card{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(18px,4vw,34px)}.activity-type{font-size:.78rem;font-weight:900;color:var(--brand);letter-spacing:.1em;text-transform:uppercase}.activity-card h2{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.15}.scenario{background:#f6f7fc;border-radius:16px;padding:16px;margin:14px 0;line-height:1.55}.answers{display:grid;gap:11px;margin-top:18px}.answer{width:100%;text-align:left;border:2px solid #dfe3ed;background:white;border-radius:15px;padding:14px 16px;min-height:58px;font-weight:700;transition:.15s}.answer:hover{border-color:var(--brand);background:#f8f6ff}.answer.selected{border-color:var(--brand);background:#eeeaff}.answer.correct{border-color:var(--good);background:#eaf8f2}.answer.incorrect{border-color:var(--bad);background:#fff0f2}.feedback{margin-top:18px;padding:16px;border-radius:14px;line-height:1.5}.feedback.good{background:#eaf8f2;border:1px solid #b9dfce}.feedback.try{background:#fff5e6;border:1px solid #f0d39f}.feedback h3{margin:0 0 6px}.next-row{display:flex;justify-content:flex-end;margin-top:15px}.mini-cycle{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}.cycle-step{background:#eef0f8;padding:6px 9px;border-radius:9px;font-size:.78rem;font-weight:800}.cycle-step.active{background:var(--brand);color:white}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-col{display:grid;gap:9px}.match-item{border:2px solid #dfe3ed;background:white;padding:12px;border-radius:12px;text-align:left}.match-item.active{border-color:var(--brand);background:#eeeaff}.match-item.done{opacity:.55;border-color:var(--good)}.sort-board{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sort-bin{min-height:130px;border:2px dashed #bbc3d3;border-radius:14px;padding:12px}.sort-bin h4{margin:0 0 10px}.sort-card{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;box-shadow:0 3px 8px rgba(0,0,0,.05)}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.vocab-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.vocab-card h3{margin:.1em 0;color:var(--brand)}.vocab-card dl{margin:0}.vocab-card dt{font-weight:800;margin-top:7px}.vocab-card dd{margin:2px 0 0;color:var(--muted)}.search{width:100%;padding:13px;border:1px solid #bbc3d3;border-radius:13px;margin-bottom:16px}.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.badge{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:center}.badge.locked{filter:grayscale(1);opacity:.5}.badge-icon{font-size:2rem}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.summary-card{background:#f6f7fc;border-radius:14px;padding:15px}.modal-backdrop{position:fixed;inset:0;background:rgba(18,22,35,.58);display:grid;place-items:center;padding:20px;z-index:100}.modal{background:white;max-width:720px;width:100%;max-height:90vh;overflow:auto;border-radius:22px;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.check{display:flex;gap:9px;align-items:flex-start}.check input{width:20px;height:20px}.timer{font-size:2.4rem;font-weight:900;color:var(--brand)}
+.question-support-row{display:flex;justify-content:flex-start;margin:12px 0 4px}.simple-explanation{background:#eef8ff;border:1px solid #b9d9ef;border-radius:14px;padding:14px 16px;margin:10px 0 16px;line-height:1.55}.simple-explanation strong{color:#174f75}.zone-card-actions{display:grid;gap:8px}.certificate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.certificate-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.certificate-card.locked{background:#f7f8fb;color:var(--muted)}.certificate-card h4{margin:0}.certificate-status{font-size:.9rem;font-weight:800}.certificate-sheet{position:relative;overflow:hidden;border:10px double #5a45d6;border-radius:18px;padding:42px 38px;text-align:center;background:linear-gradient(145deg,#fff,#f7f4ff);min-height:500px}.certificate-sheet::before,.certificate-sheet::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(0,167,160,.12)}.certificate-sheet::before{left:-55px;top:-55px}.certificate-sheet::after{right:-45px;bottom:-60px}.certificate-kicker{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--brand)}.certificate-sheet h2{font-size:clamp(2rem,5vw,3.3rem);margin:.35em 0;color:#34228e}.certificate-name{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;border-bottom:2px solid #8b80c8;display:inline-block;min-width:60%;padding:6px 18px;margin:14px 0}.certificate-area{font-size:1.45rem;font-weight:900;color:#006f6b}.certificate-seal{width:90px;height:90px;margin:20px auto 8px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;font-size:2.3rem;box-shadow:0 8px 20px rgba(65,50,160,.25)}.certificate-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:22px;font-size:.92rem}.certificate-note{font-size:.78rem;color:var(--muted);margin-top:24px}
+.mission-panel{display:grid;grid-template-columns:minmax(220px,.8fr) 1.4fr;gap:18px;align-items:center;background:linear-gradient(135deg,#171d36,#33245f);color:white;border-radius:22px;padding:20px;margin:0 0 20px;box-shadow:var(--shadow)}.mission-panel .eyebrow{color:#cfc7ff}.mission-panel h3{font-size:1.45rem;margin:.25rem 0}.mission-panel p{color:#e3e5f2;margin:.35rem 0}.mission-track{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mission-node{position:relative;min-height:92px;border:2px solid rgba(255,255,255,.24);border-radius:16px;padding:10px;text-align:center;background:rgba(255,255,255,.07);display:grid;place-items:center;align-content:center}.mission-node::after{content:'→';position:absolute;right:-13px;top:33px;font-size:1.25rem;color:#cfc7ff;z-index:2}.mission-node:last-child::after{display:none}.mission-node.powered{background:linear-gradient(145deg,#7259ff,#00a7a0);border-color:white}.mission-node .node-icon{font-size:1.65rem}.mission-node small{font-weight:800}.match-list{display:grid;gap:12px;margin-top:16px}.match-row{display:grid;grid-template-columns:minmax(150px,.7fr) 1.3fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fafbff}.match-row strong{color:var(--brand)}.match-row select{width:100%;padding:11px;border:1px solid #bac2d2;border-radius:10px;background:white}.multi-help{color:var(--muted);font-size:.92rem}.answer[aria-pressed="true"]{border-color:var(--brand);background:#eeeaff}.zone-toggle-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#f6f7fc;border-radius:14px}.no-animations *,.reduced-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:1500px){.topbar{gap:10px}.nav-actions{gap:4px}.nav-stats .stat:nth-child(5),.nav-stats .stat:nth-child(6){display:none}.icon-btn{padding:8px 9px}}
+@media(max-width:1200px){.nav-stats .stat:nth-child(n+3){display:none}.menu-btn{display:block}.nav-actions{display:none;position:absolute;right:10px;top:62px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px;flex-direction:column;max-height:calc(100vh - 76px);overflow:auto}.nav-actions.open{display:flex}.nav-actions .icon-btn{text-align:left}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.zone-grid{grid-template-columns:repeat(2,1fr)}.nav-stats .stat:nth-child(n+3){display:none}.menu-btn{display:block}.nav-actions{display:none;position:absolute;right:10px;top:62px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px;flex-direction:column}.nav-actions.open{display:flex}.nav-actions .icon-btn{text-align:left}.badge-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.mission-panel{grid-template-columns:1fr}.mission-track{grid-template-columns:1fr}.mission-node{min-height:64px;grid-template-columns:auto 1fr;justify-content:start;gap:10px;text-align:left}.mission-node::after{content:'↓';right:50%;top:auto;bottom:-18px}}
+@media(max-width:600px){.certificate-grid{grid-template-columns:1fr}main{padding:14px}.topbar{padding:9px}.brand span:last-child{display:none}.nav-stats{gap:5px}.stat{padding:5px 7px}.zone-grid,.vocab-grid,.summary-grid,.field-grid,.settings-grid,.sort-board{grid-template-columns:1fr}.match-grid{grid-template-columns:1fr}.activity-card{border-radius:18px}.hero h1{font-size:2.8rem}.dashboard-head{align-items:flex-start;flex-direction:column}.progress-shell{min-width:80px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{.topbar,.button-row,.nav-actions,.activity-head,.btn,.notice,.mission-panel{display:none!important}body{background:white}.screen{display:none!important}.screen:not(.hidden){display:block!important}.panel,.vocab-card,.badge,.summary-card{box-shadow:none;break-inside:avoid}.zone-grid{grid-template-columns:repeat(2,1fr)}.vocab-grid{grid-template-columns:repeat(2,1fr)}}
+
+.easy-label{display:inline-block;background:#174f75;color:white;border-radius:999px;padding:4px 9px;font-size:.76rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase}.support-note{color:#29495d}.easy-words{font-size:1.03em;line-height:1.55}.certificate-support{max-width:760px;margin:18px auto 0;padding:12px 15px;border:2px solid #89c9c4;border-radius:14px;background:#eefaf8;font-size:.9rem;line-height:1.45}.certificate-support strong{color:#006f6b}.vocab-test-status{margin:0 0 18px;box-shadow:none}.vocab-test-status h3{margin:.1em 0}.test-meter{height:12px;border-radius:999px;background:#e4e8f1;overflow:hidden;margin:10px 0}.test-meter span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}.word-review{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.word-review article{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fafbff}.word-review h4{margin:0 0 5px;color:var(--brand)}.test-pass{border-left:5px solid var(--good)}.test-retry{border-left:5px solid var(--accent)}
+@media(max-width:600px){.word-review{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar hidden" id="topbar">
+  <div class="brand"><div class="brand-mark">DT</div><span>Design Thinking Mission Control</span></div>
+  <div class="nav-stats">
+    <div class="stat"><small>Student</small><strong id="navName">Designer</strong></div>
+    <div class="stat"><small>Zone</small><strong id="navZone">Home</strong></div>
+    <div class="stat"><small>XP</small><strong id="navXp">0</strong></div>
+    <div class="stat"><small>Streak</small><strong id="navStreak">0</strong></div>
+    <div class="stat"><small>Skills</small><strong id="navSkills">0</strong></div>
+    <div class="stat"><small>Badges</small><strong id="navBadges">0</strong></div>
+    <div class="stat" style="flex:1"><small>Overall progress</small><div class="progress-shell"><div class="progress-fill" id="overallFill"></div></div></div>
+  </div>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navActions">☰</button>
+  <nav class="nav-actions" id="navActions" aria-label="Main navigation">
+    <button class="icon-btn" data-nav="dashboard">⌂ Home</button><button class="icon-btn" data-nav="vocabulary">Aa Vocabulary</button><button class="icon-btn" data-nav="progress">★ Progress</button><button class="icon-btn" id="helpBtn">? Help</button><button class="icon-btn" id="settingsBtn">⚙ Teacher</button><button class="icon-btn" id="soundBtn" aria-pressed="false">🔊 Sound</button><button class="icon-btn" id="fullBtn">⛶ Full screen</button>
+  </nav>
+</header>
+<main>
+<section id="startScreen" class="screen">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Year 9 Design &amp; Technology</div>
+      <h1>Design Thinking Mission Control</h1>
+      <p>Train your designer brain through investigations, rapid decisions, evidence challenges and repeated practice with the five design thinking steps.</p>
+      <div class="notice"><strong>Learning support only:</strong> This game helps you understand the thinking behind your project. Complete your official practical work and evidence using your teacher’s instructions.</div>
+      <div class="form-card">
+        <div class="field-grid"><div class="field"><label for="studentName">Student name</label><input id="studentName" autocomplete="name" placeholder="Enter your name"></div><div class="field"><label for="studentClass">Class</label><input id="studentClass" placeholder="e.g. 9DET"></div><div class="field full"><label for="partnerName">Partner name <span style="font-weight:normal">(optional)</span></label><input id="partnerName" placeholder="Leave blank when working alone"></div></div>
+        <div class="button-row"><button class="btn btn-primary" id="guidedBtn">Guided Learning</button><button class="btn btn-secondary" id="mixedBtnStart">Mixed Challenge</button><button class="btn btn-ghost" id="rapidBtnStart">Rapid Fire</button><button class="btn btn-ghost" id="vocabBtnStart">Vocabulary Practice</button><button class="btn btn-secondary" id="vocabTestBtnStart">Vocabulary Test</button><button class="btn btn-ghost" id="missedBtnStart">Practice Missed Skills</button><button class="btn btn-ghost hidden" id="resumeBtn">Resume Previous Session</button><button class="btn btn-danger hidden" id="newBtn">Start New Session</button></div>
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:0">Your progress stays on this device using local storage. Nothing is sent online.</p>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Animated design thinking illustration">
+      <svg viewBox="0 0 600 500" role="img" aria-labelledby="svgTitle"><title id="svgTitle">A student design journey from an idea to a tested prototype</title><rect x="40" y="55" width="520" height="390" rx="30" fill="#f4f2ff"/><path d="M90 365 C170 270 220 390 300 280 S440 200 515 120" fill="none" stroke="#d3caff" stroke-width="16" stroke-linecap="round"/><g class="float"><circle cx="125" cy="335" r="48" fill="#ffd45c"/><text x="125" y="345" text-anchor="middle" font-size="48">👂</text></g><g class="float" style="animation-delay:.4s"><circle cx="235" cy="335" r="48" fill="#bdeeea"/><text x="235" y="345" text-anchor="middle" font-size="48">🎯</text></g><g class="float" style="animation-delay:.8s"><circle cx="330" cy="245" r="48" fill="#d7cfff"/><text x="330" y="255" text-anchor="middle" font-size="48">💡</text></g><g class="float" style="animation-delay:1.2s"><circle cx="435" cy="210" r="48" fill="#ffd8bf"/><text x="435" y="220" text-anchor="middle" font-size="48">📦</text></g><g class="float" style="animation-delay:1.6s"><circle cx="505" cy="115" r="48" fill="#c9efd8"/><text x="505" y="125" text-anchor="middle" font-size="48">🧪</text></g><text x="300" y="420" text-anchor="middle" font-size="24" font-weight="700" fill="#4638a8">Predict → Choose → Check → Explain → Improve</text></svg>
+    </div>
+  </div>
+</section>
+<section id="dashboardScreen" class="screen hidden"><div class="dashboard-head"><div><div class="eyebrow">Your design journey</div><h2 id="welcomeTitle">Kia ora, designer!</h2><p style="color:var(--muted);margin:0">Choose any open learning zone. Your aim is understanding, not perfection.</p></div><div class="button-row"><button class="btn btn-primary" id="dashMixed">Mixed Challenge</button><button class="btn btn-secondary" id="dashRapid">Rapid Fire</button><button class="btn btn-ghost" id="dashMissed">Practice Missed Skills</button></div></div><section class="mission-panel" aria-labelledby="missionTitle"><div><div class="eyebrow">Mission build</div><h3 id="missionTitle">Complete the design-thinking circuit</h3><p id="missionMessage">Each secured skill powers another part of the circuit.</p></div><div class="mission-track" id="missionTrack" aria-label="Design thinking progress"></div></section><div class="zone-grid" id="zoneGrid"></div></section>
+<section id="activityScreen" class="screen hidden"><div class="activity-wrap"><div class="activity-head"><div><div class="crumb" id="activityCrumb"></div><strong id="activityCount"></strong></div><button class="btn btn-ghost" data-nav="dashboard">Leave zone</button></div><div class="activity-card" id="activityCard"></div></div></section>
+<section id="vocabularyScreen" class="screen hidden"><div class="dashboard-head"><div><div class="eyebrow">Reference library</div><h2>Design Thinking Vocabulary</h2><p style="color:var(--muted)">Search, read and hear the technical words used across the activities.</p></div><div class="button-row"><button class="btn btn-primary" id="vocabPracticeBtn">Start vocabulary practice</button><button class="btn btn-secondary" id="vocabTestBtn">Take vocabulary test</button><button class="btn btn-ghost" onclick="window.print()">Print vocabulary</button></div></div><div class="vocab-test-status panel" id="vocabTestStatus" aria-live="polite"></div><input class="search" id="vocabSearch" aria-label="Search vocabulary" placeholder="Search a term, example or definition"><div class="vocab-grid" id="vocabGrid"></div></section>
+<section id="progressScreen" class="screen hidden"><div class="dashboard-head"><div><div class="eyebrow">Local learning record</div><h2>Progress Summary</h2><p style="color:var(--muted)">This is practice information, not an official assessment result.</p></div><button class="btn btn-ghost" onclick="window.print()">Print summary</button></div><div class="summary-grid" id="summaryGrid"></div><h3>Badges</h3><div class="badge-grid" id="badgeGrid"></div><h3>Learning-area certificates</h3><p style="color:var(--muted)">A certificate unlocks after the required number of successful checks in that area.</p><div class="certificate-grid" id="certificateGrid"></div><h3>Skills needing more practice</h3><div class="panel" id="missedPanel"></div></section>
+</main>
+<div id="modalRoot"></div><div id="live" class="sr-only" aria-live="polite"></div>
+<script>
+
+'use strict';
+const STORAGE='dtMission_v2';
+const DEFAULT={student:'',className:'',partner:'',xp:0,streak:0,bestStreak:0,answered:0,correct:0,history:[],zoneStats:{},assistStats:{},missed:{},badges:[],certificates:{},vocabTests:{attempts:0,bestPercent:0,lastPercent:0,lastCorrect:0,lastTotal:0,lastAssisted:0,lastDate:'',passed:false},currentZone:null,settings:{difficulty:'all',questionsPerZone:8,locked:false,rapid:true,sound:true,animations:true,xp:true,badges:true,saving:true,reduced:false,pin:'',enabledZones:[],practiceMode:'mixed',startingZone:'foundations'}};
+let state=loadState(), current={mode:null,zone:null,index:0,total:0,question:null,errors:{},multi:[]}, audioCtx=null;
+const zones=[
+{id:'foundations',icon:'🧭',title:'Design Thinking Decoder',purpose:'Understand why designers learn about people and improve ideas step by step.',badge:'Process Pathfinder'},
+{id:'empathise',icon:'👂',title:'Empathy Detective',purpose:'Observe, ask and listen so you understand the user instead of guessing.',badge:'Empathy Detective'},
+{id:'define',icon:'🎯',title:'Problem Framing Studio',purpose:'Clearly explain who has the problem, what is happening and why it matters.',badge:'Problem Framer'},
+{id:'ideate',icon:'💡',title:'Idea Generator',purpose:'Create many possible ideas before judging or choosing.',badge:'Idea Explorer'},
+{id:'prototype',icon:'📦',title:'Prototype Workshop',purpose:'Choose quick models that help answer useful design questions.',badge:'Prototype Builder'},
+{id:'test',icon:'🧪',title:'Testing & Evidence Lab',purpose:'Use user feedback, observations and results to decide what to improve.',badge:'Evidence Investigator'},
+{id:'iteration',icon:'🔁',title:'Iteration Challenge',purpose:'Use the cycle Test → Improve → Test again and learn from mistakes.',badge:'Iteration Expert'},
+{id:'mistakes',icon:'🔎',title:'Design Mistake Inspector',purpose:'Spot guessing, first-idea fixation and ignored feedback.',badge:'Design Decision Maker'}];
+const vocabArea={id:'vocabulary',icon:'Aa',title:'Design Thinking Vocabulary Test',purpose:'Show understanding of the key words used in design thinking.',badge:'Vocabulary Builder'};
+function certificateAreas(){return [...zones,vocabArea]}
+const vocab=[
+['Design thinking','A people-focused way to solve problems by learning and improving ideas.','A class investigates crowded bag hooks, models options and tests them.','Picking a favourite design without learning about users.','iteration','The team used design thinking instead of guessing.'],
+['Empathise','Understand the user by watching, asking questions and listening.','Observing where students place bags at lunchtime.','Assuming every student has the same problem.','user','The designer empathised by interviewing students.'],
+['User','A person who will use or experience the outcome.','A student who uses a bag-storage system.','A random person with no connection to the outcome.','stakeholder','The user tried the prototype.'],
+['Stakeholder','A person or group affected by, interested in or able to influence the outcome.','Students, teachers and caretakers affected by bag storage.','Only the person who pays for an outcome.','user','The caretaker is a stakeholder because cleaning access matters.'],
+['Observe','Watch carefully and record what actually happens.','Counting how many bags block a walkway.','Remembering what you think happened last month.','evidence','The team observed the hooks during interval.'],
+['Interview','Ask planned questions and listen to a user’s responses.','Asking students where and why bag storage fails.','Telling the user what answer to give.','feedback','An interview revealed that wet bags were a concern.'],
+['Evidence','Information that supports a design decision.','Photos, sketches, feedback and testing results.','An unsupported opinion such as “I just like it”.','testing result','The evidence showed the shelf was too narrow.'],
+['Define','State the problem clearly, including who is affected and why it matters.','Students need safer bag storage because bags block the walkway.','We need to make something cool.','problem statement','The group defined the problem before sketching.'],
+['Problem statement','A clear explanation of the design problem.','Year 9 students need accessible bag storage because hooks are overcrowded.','Make a box.','define','Their problem statement identified the user and reason.'],
+['Need','Something important the user requires from the design.','Easy access to a school bag.','A colour chosen only because the designer likes it.','requirement','The user needs storage that does not block the exit.'],
+['Ideate','Generate many possible ideas without judging too early.','Sketching six different storage concepts.','Choosing the first idea immediately.','brainstorm','They ideated before selecting a concept.'],
+['Brainstorm','Quickly generate many possible ideas or connections.','Listing wall, floor and mobile storage possibilities.','Explaining why every idea will fail before recording it.','ideate','The brainstorm produced several unusual options.'],
+['Sketch','A quick visual used to communicate or explore an idea.','A labelled drawing of a fold-down rack.','A finished product that has already been tested.','prototype','A sketch helped the team compare layouts.'],
+['Prototype','A quick model or representation used to learn about an idea.','A cardboard model of a bag organiser.','A final outcome assumed to be perfect.','model','The prototype tested size and access.'],
+['Model','A representation that helps explore or communicate part of an idea.','A paper layout showing where hooks may fit.','Proof that the full-sized outcome is definitely safe.','prototype','The model helped test spacing.'],
+['Test','Try a prototype in a planned way to collect useful evidence.','Users place bags into the cardboard model while observers record problems.','Ask “Do you like it?” and ignore all other results.','feedback','The group tested access and stability.'],
+['Feedback','Information from users or stakeholders about an idea or prototype.','A student explains that the lower shelf is difficult to reach.','The designer’s own opinion repeated as fact.','evidence','User feedback suggested moving the handle.'],
+['Testing result','An observation or measurement produced by a test.','Four of five users could not reach the top hook.','The designer says it seems good.','evidence','The testing result supported a lower hook position.'],
+['Iteration','Repeating a cycle of testing and improvement.','Test, change the spacing, then test again.','Making one version and refusing to change it.','refinement','Iteration made the idea easier to use.'],
+['Improve','Make a purposeful change based on learning or evidence.','Widening a slot after bags did not fit.','Changing colour randomly without a reason.','refinement','They improved the prototype after testing.'],
+['Refinement','A specific change that develops an idea in response to evidence.','Adding a brace because the model wobbled.','Starting an unrelated idea with no connection to evidence.','iteration','The brace was a supported refinement.'],
+['Constraint','A limit or boundary that affects possible solutions.','The organiser must fit a narrow corridor.','A user saying they like blue.','requirement','Limited wall space was a constraint.'],
+['Requirement','Something the outcome needs to do or include.','The storage must keep the walkway clear.','A vague wish that it should be awesome.','need','The team tested whether the requirement was met.'],
+['Trade-off','A compromise where improving one feature may reduce another.','Making a unit smaller saves space but holds fewer bags.','A change with no effect on anything else.','constraint','The team discussed the capacity–size trade-off.'],
+['Common mistake','A repeated error that weakens the design process.','Ignoring user feedback because the first idea looks good.','Testing and improving an idea.','evidence','Guessing was the common mistake they corrected.']
+].map((v,i)=>({id:'v'+i,term:v[0],definition:v[1],example:v[2],non:v[3],related:v[4],context:v[5]}));
+const banks={
+foundations:[
+q('foundation','mc','Which description best explains design thinking?',['A way to solve problems by designing for people and learning as you go','A rule that every first idea must be built','A drawing style used only by architects','A competition to make the most expensive product'],0,'Design thinking focuses on people, evidence and improvement rather than instant perfection.','Look for the option that includes people and learning.'),
+q('foundation','order','Put the five design thinking steps in order.',[['Empathise','Define','Ideate','Prototype','Test']],0,'The sequence moves from understanding people to clarifying the problem, creating ideas, making a model and testing it.','Start by understanding the user.'),
+q('developing','mc','Why does design thinking help designers avoid guessing?',['It asks them to gather evidence from users and tests','It lets them skip the problem','It guarantees the first idea is correct','It removes the need to improve'],0,'Observation, interviews, feedback and testing replace unsupported assumptions with evidence.','Which option creates useful evidence?'),
+q('challenge','mc','A team follows all five steps once. Why might the design still need more work?',['Design problems often need repeated testing and improvement','The five steps always create a perfect outcome','Only the prototype step matters','Users should not influence later changes'],0,'The process is iterative. One cycle can reveal new needs, limitations or trade-offs.','Think about Test → Improve → Test again.')],
+empathise:[
+q('foundation','mc','Which action is part of empathising?',['Watching how students use an overcrowded bag area','Drawing the final idea immediately','Choosing a material before asking questions','Ignoring comments that challenge your idea'],0,'Empathising means understanding users through watching, asking and listening.','Which choice helps you understand what users actually experience?'),
+q('foundation','tf','True or false: Empathising means imagining what users probably want without talking to them.',['False','True'],0,'False. Imagination can start a question, but designers need observations, questions and listening.','The PowerPoint warns designers not to guess.'),
+q('developing','mc','A student says, “The hooks are bad.” Which follow-up question is most useful?',['When and how do the hooks cause problems for you?','Do you agree my shelf idea is best?','What is your favourite colour?','Can I stop asking questions now?'],0,'The open question seeks specific experiences and causes without pushing the user toward an answer.','Choose the question that gathers detailed evidence.'),
+q('challenge','mc','Students say the bag walkway is always blocked, but observations show it is mainly blocked when sports teams return with extra gear. What should the designer do?',['Investigate both the comments and the time-specific observation','Ignore the observation because interviews are always stronger','Ignore the students because observation is always stronger','Choose a solution before collecting more evidence'],0,'Different evidence can reveal different parts of the problem. The designer should investigate the context and pattern.','Good designers compare evidence instead of automatically rejecting one source.')],
+define:[
+q('foundation','mc','Which problem statement is clearest?',['Year 9 students need safer bag storage because crowded hooks block the walkway','Make something for bags','The hooks look ugly','I want to build a large cupboard'],0,'A clear problem statement identifies the user, need or problem, and why it matters.','Look for who, what problem and why.'),
+q('foundation','sort','Sort each statement as Useful problem detail or Vague idea.',[{bins:['Useful problem detail','Vague idea'],items:[['Students cannot reach the highest hooks',0],['Make a cool box',1],['Bags block the doorway after sport',0],['Use blue paint',1]]}],0,'Useful problem details describe users, situations, causes or effects. Vague ideas jump toward a solution.','Details explain what is happening, not just what to make.'),
+q('developing','mc','Why is “Students need a better place to hang bags because hooks are crowded” stronger than “Make more hooks”?',['It explains the user problem before committing to one solution','It contains more words','It guarantees hooks are the best answer','It avoids mentioning users'],0,'The stronger statement keeps several possible solutions open and explains why the problem matters.','A good definition should not lock the team into one idea too soon.'),
+q('challenge','mc','Which missing information would most improve this definition: “Students need better storage because the area is messy”?',['Where, when and how the mess causes difficulty','The designer’s favourite shape','The final material and colour','The price of a finished product not yet designed'],0,'Specific context helps the team understand the real effect and later judge whether ideas address it.','What evidence would make “messy” more precise?')],
+ideate:[
+q('foundation','mc','What is the main goal during early ideation?',['Generate many different possibilities without judging too soon','Select the first idea and defend it','Build a polished final product','Prove every idea will work'],0,'Early ideation values variety. Judgement and selection happen after possibilities have been explored.','The slide says “Think of lots of ideas” and “No judging”.'),
+q('foundation','tf','True or false: Sketches can be used to communicate ideas during ideation.',['True','False'],0,'True. Quick sketches make ideas visible so they can be discussed and compared.','Sketch is listed as an ideation method.'),
+q('developing','mc','A team has drawn four bag-storage ideas that all look nearly identical. What is the best next move?',['Use a prompt such as wall-mounted, mobile, foldable or shared to create more variety','Choose one immediately because four is enough','Make each drawing neater but keep the same idea','Stop listening to users'],0,'Changing the prompt or viewpoint encourages genuinely different possibilities rather than minor copies.','Look for a way to increase variety.'),
+q('challenge','mc','Why can delaying judgement improve ideation?',['Unusual ideas may contain useful features that early criticism would remove','Every unusual idea should become the final design','Evidence is unnecessary during later selection','Constraints should never be considered'],0,'Separating idea generation from evaluation protects creativity; later, evidence and constraints guide selection.','Creative generation and evidence-based selection happen at different moments.')],
+prototype:[
+q('foundation','mc','Which is the best example of a quick prototype from the source?',['A cardboard model used to explore an idea','A fully manufactured final outcome','A written guess about what users want','A mark awarded before testing'],0,'A prototype is a quick model made to learn, not a guaranteed final outcome.','The source lists cardboard, paper and simple drawings.'),
+q('foundation','mc','A paper layout is most useful for testing which question?',['Does the arrangement and spacing seem workable?','Will the full-sized structure survive every possible load?','What will the final material cost exactly?','Will every future user like it?'],0,'Simple models answer limited questions. A paper layout can explore arrangement and spacing but cannot prove full-scale performance.','Match the test question to what paper can actually show.'),
+q('developing','mc','A student spends three lessons making a perfect-looking model before any user sees it. What is the main risk?',['Too much time is invested before learning whether the idea works for users','The model will automatically collect more evidence','A polished model cannot be tested','Users only understand rough models'],0,'Quick prototypes make it easier to learn early and change direction without wasting effort.','The source says the process focuses on learning, not being perfect.'),
+q('challenge','mc','A small cardboard prototype remains upright. Which conclusion is justified?',['It may show the shape can stand at model scale, but full-scale stability still needs suitable testing','The final structure is definitely safe','Cardboard is the only suitable final material','No more user testing is needed'],0,'Models have limitations. Evidence should only support conclusions that the model can reasonably test.','Do not treat a small model as professional engineering proof.')],
+test:[
+q('foundation','mc','What should happen during the Test step?',['Users try the prototype and the team collects feedback','The designer hides the model','The first idea is declared perfect','All earlier evidence is deleted'],0,'Testing lets users try an idea so the team can observe, gather feedback and identify improvements.','The slide lists users, feedback and improvements.'),
+q('foundation','mc','Which statement is useful evidence from a prototype test?',['Three users struggled to reach the top compartment','I know it is good because I designed it','It looks perfect to me','Nobody tested it, but it should work'],0,'A recorded testing result is evidence; unsupported confidence is not.','Choose the statement based on an observed result.'),
+q('developing','mc','Which test is most useful for a prototype intended to reduce blocked walkways?',['Observe users storing bags and record whether the walkway remains clear','Ask only whether they like the colour','Show a drawing without letting anyone use it','Measure the designer’s drawing speed'],0,'The test directly checks the problem the design is meant to address.','Connect the test to the defined problem.'),
+q('challenge','mc','Four users can reach every compartment, but one shorter user cannot reach the top section. What is the strongest response?',['Record the limitation and investigate a more accessible option','Ignore one user because most succeeded','Claim the design works for everyone','Remove the user from the test results'],0,'Testing should reveal who the design does and does not work for. A limitation can guide a meaningful refinement.','Designing for people includes noticing different user needs.')],
+iteration:[
+q('foundation','order','Put this improvement cycle in order.',[['Test the prototype','Record what happened','Explain what the evidence shows','Make one purposeful improvement','Test the changed version']],0,'Iteration uses evidence from one test to make a purposeful change, then checks whether that change helped.','First test and record the result. Then improve the design and test the changed version.'),
+q('foundation','tf','True or false: Needing to change a prototype means the designer has failed.',['False','True'],0,'False. A prototype is built to reveal what can be learned and improved.','The source says process matters more than perfection.'),
+q('developing','mc','A hook model bends when loaded. What is the best next step?',['Record what happened, make one supported change and retest','Hide the result and keep the design unchanged','Change five unrelated features so the cause is unclear','Move directly to a final outcome'],0,'A controlled refinement makes it easier to see whether the change addressed the observed problem.','Use evidence, improve, then test again.'),
+q('challenge','mc','A refinement improves stability but makes the organiser harder to move. What has the team discovered?',['A trade-off that should be evaluated against user needs','Proof that improvement is impossible','A reason to ignore stability','Evidence that heavier is always better'],0,'Changes can improve one feature while weakening another. Designers compare the trade-off with the context and user priorities.','One improvement can create a new limitation.')],
+mistakes:[
+q('foundation','mc','Which is a common design-thinking mistake from the source?',['Choosing the first idea without exploring alternatives','Talking to users','Making a quick model','Writing down testing results'],0,'Choosing the first idea too early limits exploration and may ignore better responses to the problem.','The source lists choosing the first idea.'),
+q('foundation','mc','Which student is using feedback correctly?',['Aroha records a user’s difficulty and changes the handle position','Ben ignores comments that disagree with him','Mia asks only friends who already like her idea','Leo deletes the failed test photo'],0,'Aroha treats feedback as evidence for a purposeful refinement.','Look for the student who listens and improves.'),
+q('developing','mc','A team asks users questions only after the final product is finished. What opportunity did they miss?',['Using early feedback to shape and improve ideas while changes were easier','Making the final product impossible to photograph','Avoiding all constraints','Proving that interviews are useless'],0,'User understanding and feedback are most useful throughout the process, not only after decisions are fixed.','Design thinking learns early and often.'),
+q('challenge','mc','A designer says, “Users disliked my idea, so their feedback is wrong.” What is the best evaluation?',['The designer should examine the evidence and reasons rather than reject inconvenient feedback','The designer is correct because designers always know best','All feedback must be followed without question','The project should end immediately'],0,'Feedback must be interpreted, but dismissing it simply because it challenges the idea is not evidence-based.','Relevant feedback should be investigated, not obeyed blindly or ignored.')]
+};
+function q(level,type,prompt,data,answer,explanation,hint){return {level,type,prompt,data,answer,explanation,hint}}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function loadState(){try{const base=clone(DEFAULT),saved=JSON.parse(localStorage.getItem(STORAGE)||'{}');return Object.assign(base,saved,{settings:Object.assign(base.settings,saved.settings||{}),certificates:saved.certificates||{},assistStats:saved.assistStats||{},vocabTests:Object.assign(base.vocabTests,saved.vocabTests||{})})}catch(e){return clone(DEFAULT)}}
+
+
+function announce(t){document.getElementById('live').textContent=t}
+function tone(ok=true){if(!state.settings.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=ok?520:240;g.gain.value=.035;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);o.stop(audioCtx.currentTime+.2)}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById(id+'Screen').classList.remove('hidden');document.getElementById('topbar').classList.toggle('hidden',id==='start');document.getElementById('navActions').classList.remove('open');updateNav();window.scrollTo(0,0)}
+
+
+
+
+
+
+
+function shuffleKeep(options){return options}
+
+
+
+
+
+
+
+
+
+
+
+function checkBadges(zone){const z=zones.find(x=>x.id===zone),st=state.zoneStats[zone]||{};if(state.settings.badges&&z&&st.correct>=4&&!state.badges.includes(z.badge)){state.badges.push(z.badge);announce('Badge earned: '+z.badge)}}
+
+
+
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}else alert('Speech synthesis is not available in this browser.')}
+
+
+function openModal(content){document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><strong>Design Thinking Mission Control</strong><button class="icon-btn" id="closeModal" aria-label="Close">✕</button></div>${content}</div></div>`;document.getElementById('closeModal').onclick=closeModal;document.getElementById('backdrop').onclick=e=>{if(e.target.id==='backdrop')closeModal()}}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+// ---- Enhancements generated from the second learning-game prompt ----
+function save(){try{if(state.settings.saving)localStorage.setItem(STORAGE,JSON.stringify(state))}catch(e){}}
+function safeRemoveStorage(){try{localStorage.removeItem(STORAGE)}catch(e){}}
+state.settings=Object.assign({},DEFAULT.settings,state.settings||{});
+if(!Array.isArray(state.settings.enabledZones))state.settings.enabledZones=[];
+
+banks.foundations.push(
+  q('foundation','match','Match each design thinking step to its main purpose.',[
+    ['Empathise','Understand the user'],['Define','Explain the problem clearly'],['Ideate','Generate many possible ideas'],['Prototype','Make a quick model to learn'],['Test','Let users try it and collect evidence']
+  ],null,'Each step has a different purpose, but the steps work together as a learning cycle.','Start with what each action helps the designer learn.'),
+  q('developing','multi','Select every statement that explains why design thinking is useful.',[
+    'It helps designers avoid unsupported guessing','It helps ideas improve step by step','It guarantees the first idea will be perfect','It keeps the focus on people who experience the problem','It removes the need to collect evidence'
+  ],[0,1,3],'Design thinking is useful because it focuses on people, evidence and improvement rather than instant perfection.','Choose all statements connected to people, learning and improvement.')
+);
+banks.empathise.push(
+  q('foundation','multi','Which actions help a designer empathise with users? Select all that apply.',[
+    'Watch users in the real situation','Ask open questions and listen','Choose a solution before meeting anyone','Record repeated problems','Tell users what they should want'
+  ],[0,1,3],'Empathising uses observation, questions and listening to understand what users actually experience.','Select actions that gather information rather than impose an answer.'),
+  q('developing','match','Match each empathy method to the evidence it can provide.',[
+    ['Observation','What users actually do'],['Interview','What users say and explain'],['Photo evidence','A visual record of the situation'],['Repeated count','How often a problem occurs']
+  ],null,'Different methods reveal different parts of the user experience. Combining them can strengthen understanding.','Think about whether each method shows actions, explanations, visuals or frequency.')
+);
+banks.define.push(
+  q('foundation','sort','Sort each statement into a clear problem definition or a weak/vague statement.',[{
+    bins:['Clear problem definition','Weak or vague statement'],items:[
+      ['Year 9 students need easier bag storage because crowded hooks block access.',0],
+      ['Make something awesome.',1],
+      ['Art students need protected drying space because wet work is being damaged.',0],
+      ['Build a cool box.',1]
+    ]
+  }],0,'A useful definition identifies who has the problem, what they need and why it matters.','Look for a user, a need and a reason.'),
+  q('challenge','multi','Which details belong in a strong problem statement? Select all that apply.',[
+    'Who is affected','What problem or need exists','Why the problem matters','The designer’s final solution','Evidence that the problem is real'
+  ],[0,1,2,4],'A strong problem statement is grounded in users and evidence without locking the team into one final solution too early.','Include the problem and its importance, but not a predetermined answer.')
+);
+banks.ideate.push(
+  q('foundation','match','Match each ideation action to its purpose.',[
+    ['Brainstorm','Generate many possibilities quickly'],['Sketch','Show an idea visually'],['No judging yet','Keep unusual possibilities open'],['Compare later','Use evidence after the idea pool is broad']
+  ],null,'Ideation first expands possibilities, then later uses evidence to compare them.','Separate idea generation from idea selection.'),
+  q('developing','multi','Which actions would strengthen an ideation session? Select all that apply.',[
+    'Draw several genuinely different concepts','Build on another person’s suggestion','Reject unusual ideas immediately','Use quick labels to explain sketches','Spend the whole time perfecting one drawing'
+  ],[0,1,3],'Strong ideation creates range and communicates possibilities without judging too early.','Choose actions that increase variety or make ideas easier to understand.')
+);
+banks.prototype.push(
+  q('foundation','match','Match each prototype to the question it could help explore.',[
+    ['Paper layout','Where parts could be positioned'],['Cardboard model','Approximate size and access'],['Simple drawing','How an idea might look or connect'],['Role-play','How a user might move through a process']
+  ],null,'A prototype should be chosen for the question the team needs to investigate.','Match the model type to the kind of learning it can provide.'),
+  q('challenge','multi','Which statements correctly describe a useful early prototype? Select all that apply.',[
+    'It is quick enough to change','It focuses on a question the team needs to answer','It proves the full-sized outcome is safe','It can reveal limitations','It must look like a polished final product'
+  ],[0,1,3],'Early prototypes are learning tools. They help reveal limitations but do not automatically prove full-scale performance or safety.','Choose statements about learning and change, not final proof.')
+);
+banks.test.push(
+  q('foundation','match','Match each type of evidence to the example.',[
+    ['Observation','Three users hesitate before finding the handle'],['User feedback','The lower shelf is difficult for me to reach'],['Testing result','Four of five bags fit without blocking the walkway'],['Unsupported opinion','I just know my design is best']
+  ],null,'Evidence comes from what is observed, reported or measured. Unsupported confidence is not evidence.','Ask where each statement came from.'),
+  q('developing','multi','Which actions belong in a useful prototype test? Select all that apply.',[
+    'Let intended users try the prototype','Record what happens','Ask relevant follow-up questions','Hide results that challenge the idea','Identify what should be improved'
+  ],[0,1,2,4],'A useful test involves users, records evidence and identifies improvements. Challenging results are valuable information.','Choose actions that help the team learn honestly.')
+);
+banks.iteration.push(
+  q('foundation','match','Match each part of iteration to its purpose.',[
+    ['Test','Collect new evidence'],['Observe','Notice what happened'],['Explain','Connect the result to a likely reason'],['Improve','Make a purposeful change'],['Retest','Check whether the change helped']
+  ],null,'Iteration turns evidence into a change and then checks the change rather than assuming it worked.','Follow the path from evidence to a checked improvement.'),
+  q('challenge','multi','A change fixes one problem but creates another. What should the team do? Select all sensible actions.',[
+    'Record the new limitation','Compare the trade-off with user needs','Pretend the new problem does not exist','Refine and retest','Claim every improvement is automatically better'
+  ],[0,1,3],'Iteration includes evaluating trade-offs. A change is only useful when its wider effects are understood and retested.','Choose actions that investigate both the improvement and its cost.')
+);
+banks.mistakes.push(
+  q('foundation','multi','Select every common design-thinking mistake.',[
+    'Guessing instead of gathering evidence','Choosing the first idea immediately','Ignoring useful feedback','Testing a quick prototype','Improving after a test'
+  ],[0,1,2],'The source identifies guessing, choosing the first idea and ignoring feedback as common mistakes.','Select actions that stop the team learning from people and evidence.'),
+  q('developing','match','Match the mistake to the best correction.',[
+    ['Guessing','Observe and ask users'],['First-idea fixation','Generate several alternatives'],['Ignoring feedback','Investigate the evidence'],['No retest','Check the refined version']
+  ],null,'Each correction restores a missing part of the design-thinking learning process.','Match the missing learning action to the mistake.')
+);
+
+const scenarioPeople=['Aroha','Wiremu','Mia','Noah','Sione','Leilani','Hana','Jack','Anahera','Tama','Mei','Luca'];
+const scenarioContexts=[
+  {id:'bags',place:'bag-storage area',users:'Year 9 students',problem:'bags block a busy walkway',need:'safe, easy-to-reach storage',newNeed:'space for large sports bags as well as school bags',prototype:'cardboard mock-up of the storage layout'},
+  {id:'charge',place:'classroom charging station',users:'students sharing devices',problem:'cables become tangled and devices are hard to identify',need:'organised, accessible charging',newNeed:'a clear way to identify each device without exposing personal information',prototype:'paper-and-cardboard layout with labelled device spaces'},
+  {id:'courtyard',place:'lunch courtyard',users:'students eating outdoors',problem:'wind moves loose food wrappers',need:'a simple way to keep the area tidy',newNeed:'a solution that is still easy for cleaners to empty',prototype:'small mock-up showing possible bin or wrapper-holder positions'},
+  {id:'art',place:'art room',users:'students carrying wet paintings',problem:'work is damaged while drying',need:'protected drying space',newNeed:'enough separation to stop wet paintings touching each other',prototype:'cardboard model of the drying-space layout'},
+  {id:'sports',place:'sports shed',users:'teams collecting equipment',problem:'small items are difficult to find quickly',need:'clear, visible organisation',newNeed:'a simple way to notice when equipment has not been returned',prototype:'cardboard organiser with temporary labels'},
+  {id:'library',place:'library return area',users:'students returning books',problem:'queues block the entrance',need:'a smoother return process',newNeed:'clear signs showing where different books should be placed',prototype:'taped floor layout and role-play of the return process'},
+  {id:'water',place:'water-bottle refill point',users:'students refilling bottles',problem:'bags and bottles gather around the tap',need:'a clearer flow of movement',newNeed:'a dry place to put bottle lids and small belongings while filling',prototype:'taped floor layout and role-play of movement around the tap'},
+  {id:'models',place:'DVC model-storage shelf',users:'students storing fragile models',problem:'models are knocked or crushed',need:'protected, easy-to-identify spaces',newNeed:'spaces that can adjust for models of different sizes',prototype:'cardboard model of an adjustable shelf layout'}
+];
+function withKey(qn,key,skill){qn.key=key;qn.skill=skill;return qn}
+function activeZones(){const enabled=state.settings.enabledZones||[];const list=enabled.length?zones.filter(z=>enabled.includes(z.id)):zones.slice();return list.length?list:zones.slice()}
+function applyPreferences(){document.body.classList.toggle('no-animations',!state.settings.animations);document.body.classList.toggle('reduced-motion',!!state.settings.reduced);document.getElementById('rapidBtnStart').classList.toggle('hidden',!state.settings.rapid);const d=document.getElementById('dashRapid');if(d)d.classList.toggle('hidden',!state.settings.rapid)}
+function fingerprint(zone,qn){return [zone,qn.skill||zone,qn.level,qn.type,qn.key||qn.prompt,JSON.stringify(qn.data),JSON.stringify(qn.answer)].join('|')}
+function difficultyLabel(){return state.settings.difficulty==='foundation'?'Foundation':state.settings.difficulty==='developing'?'Foundation + Developing':'Foundation + Developing + Challenge'}
+function eligible(zone){const arr=banks[zone]||[],d=state.settings.difficulty;return arr.filter(x=>d==='all'||x.level==='foundation'||(d==='developing'&&['foundation','developing'].includes(x.level)))}
+function generateFreshQuestion(zone){
+  const person=scenarioPeople[Math.floor(Math.random()*scenarioPeople.length)],c=scenarioContexts[Math.floor(Math.random()*scenarioContexts.length)],v=Math.floor(Math.random()*3);
+  const key=`${zone}|${person}|${c.id}|${v}`;
+  const make={
+    foundations:()=>v===0?q('developing','mc',`${person}'s team is working on the ${c.place}. Which plan best follows design thinking?`,[`Learn about ${c.users}, define why ${c.problem}, explore ideas, model one and test it`,`Copy the first online image they find`,`Build immediately and ask questions later`,`Focus only on making a polished final drawing`],0,'The strongest plan learns about people before deciding, then explores, models, tests and improves.','Look for the full people-focused learning process.'):
+      v===1?q('foundation','mc',`${person} has collected user evidence and clearly explained the problem. Which step should normally generate many possible design ideas next?`,['Ideate','Test','Ignore the evidence','Finish the final outcome'],0,'Ideation comes after the problem is understood and defined. It opens up several possible responses.','Which step is about lots of ideas?'):
+      q('challenge','mc',`After testing a first prototype at the ${c.place}, ${c.users} explain that they also need ${c.newNeed}. What should the team do next?`,['Use this new evidence to revisit earlier thinking, improve the idea and test again','Ignore the new need because the team has already completed the five steps once','Hide the result because it means the first prototype was a failure','Finish the original design without making changes'],0,'Design thinking is iterative. Testing can reveal new information, so the team may return to Empathise, Define or Ideate before improving and testing again.','New evidence should guide the next version of the design.'),
+    empathise:()=>v===0?q('developing','mc',`At the ${c.place}, which action would give ${person} the strongest starting evidence about ${c.problem}?`,[`Observe ${c.users} and ask open questions about what happens`,`Assume every user has the same experience`,`Choose a solution before visiting the area`,`Ask users to agree with the designer’s favourite idea`],0,'Observation and open questions reveal what users actually do, think and experience.','Choose the action that watches, asks and listens.'):
+      v===1?q('foundation','mc',`${person} watches the ${c.place} but writes no notes. What would make the observation more useful?`,['Record specific repeated actions or problems','Decide the answer from memory later','Stop users from behaving normally','Only record evidence that supports the first idea'],0,'Specific records make observations usable as evidence and easier to compare later.','Evidence needs a clear record.'):
+      q('challenge','mc',`Some users say the ${c.place} works well, but observation shows ${c.problem}. What should ${person} do?`,['Investigate both forms of evidence and ask follow-up questions','Discard the observation automatically','Assume users are being dishonest','Choose whichever evidence supports the favourite idea'],0,'Different evidence can reveal different parts of an experience. Designers investigate the difference rather than choosing conveniently.','Use the disagreement to ask a better question.'),
+    define:()=>v===0?q('developing','mc',`Which problem statement gives ${person}'s team the clearest direction?`,[`${c.users} need ${c.need} because ${c.problem}.`,`Make an impressive object for the ${c.place}.`,`Use the designer’s favourite colour.`,`Build the largest possible solution.`],0,'A clear definition identifies users, their need and why the problem matters without fixing one solution too early.','Look for who, what is needed and why.'):
+      v===1?q('foundation','mc',`Which important detail is missing from “The ${c.place} needs to be better”?`,['Who experiences the problem and why it matters','The final colour scheme','The exact finished solution','The designer’s favourite material'],0,'A useful problem definition identifies the affected users and the reason the issue matters.','A vague statement needs people and purpose.'):
+      q('challenge','mc',`${person}'s definition already demands one exact product before any ideas are explored. What is the main risk?`,['It may close off better solutions too early','It guarantees a stronger evidence base','It makes empathy unnecessary','It ensures all users agree'],0,'A problem statement should guide design without predetermining the only possible answer.','Define the problem, not the final object.'),
+    ideate:()=>v===0?q('developing','mc',`${person} has drawn one design idea for ${c.need}. What should happen next during ideation?`,['Generate several genuinely different possibilities before judging them','Perfect the first sketch for the rest of the lesson','Reject unusual suggestions immediately','Treat the first drawing as the final outcome'],0,'Ideation widens the range of possibilities before evidence is used to compare them.','The source says lots of ideas and no judging.'):
+      v===1?q('foundation','mc',`Which action is most likely to produce variety for the ${c.place}?`,['Sketch ideas that use different layouts, forms or ways of working','Draw the same idea four times with different colours','Copy one idea exactly','Choose materials before deciding what the design must do'],0,'Variety comes from changing how the idea could work, not only its decoration.','Look for genuinely different concepts.'):
+      q('challenge','mc',`A wild idea from ${person}'s brainstorm seems impractical but suggests a useful new feature. What is the best response?`,['Keep the useful feature and adapt it into a more workable concept','Delete the whole idea immediately','Build it as the final outcome without testing','Ban unusual ideas from the session'],0,'Unusual ideas can contribute valuable parts even when the whole concept is not suitable.','Separate the useful insight from the impractical parts.'),
+    prototype:()=>v===0?q('developing','mc',`Which quick prototype would help ${person} investigate ${c.need}?`,[`Use a ${c.prototype} to answer one specific question`,'Make a costly final outcome before collecting feedback','Promise that the idea will work without modelling it','Create a polished poster that users cannot try'],0,'A quick, focused prototype helps answer a design question while changes are still easy.','Choose a model made for learning, not perfection.'):
+      v===1?q('foundation','mc',`${person} needs to compare two possible arrangements at the ${c.place}. Which is the most efficient first prototype?`,[`Create two quick alternatives using this method: ${c.prototype}`,'Build two fully finished products','Write a claim that one arrangement is better','Do not make a model'],0,'Quick models make comparison possible without spending final-outcome time and materials.','Use the simplest model that can answer the question.'):
+      q('challenge','mc',`Testing with a ${c.prototype} suggests the proposed arrangement fits the available space at the ${c.place}. What can the team safely conclude?`,['The layout looks promising, but full-scale use and safety still need testing','The final outcome is proven safe','All materials will behave exactly like cardboard','No further user evidence is needed'],0,'A model provides evidence about selected features and has limitations. It is not full-scale proof.','State what the model tested and what it could not prove.'),
+    test:()=>v===0?q('developing','mc',`Which test gives the strongest evidence about whether the prototype provides ${c.need}?`,[`Let ${c.users} try it and record what works, what does not and why`,`Ask only whether the colour looks good`,`Photograph it without anyone using it`,`Measure how quickly the designer can explain it`],0,'The strongest test directly involves intended users and records evidence related to the defined need.','Match the test to the problem.'):
+      v===1?q('foundation','mc',`During testing, three users cannot use one feature. What should ${person} record?`,['What users tried, where difficulty occurred and what they said','Only the one successful attempt','A claim that the feature is perfect','Nothing, because the result is inconvenient'],0,'Specific observations and feedback turn a problem into useful evidence for improvement.','Record what happened, not what the designer hoped would happen.'):
+      q('challenge','mc',`Most users complete the test successfully, but one user cannot use an important feature without help. What is the strongest response?`,['Record the limitation and investigate a more accessible option','Ignore one user because most succeeded','Claim the design works for everyone','Remove that result from the evidence'],0,'Testing should reveal who an idea does and does not work for. A limitation can guide a meaningful refinement.','Designing for people includes different user needs.'),
+    iteration:()=>v===0?q('developing','mc',`Testing shows a change improves ${c.need} but creates a different problem for users. What should ${person}'s team do?`,['Record the trade-off, refine the design and test the changed version','Ignore the new problem','Return to the untouched first idea without explanation','Claim the prototype is perfect'],0,'Iteration uses new evidence, including trade-offs, to guide another purposeful change and retest.','Test → improve → test again.'):
+      v===1?q('foundation','mc',`A refined version has been made. What is the next important action?`,['Test the changed version','Assume the change worked','Delete the earlier results','Begin an unrelated project'],0,'Retesting checks whether the refinement helped and whether it caused another issue.','An improvement still needs checking.'):
+      q('challenge','mc',`The team changes four features at once, and the overall result is better in the next test. What makes this evidence difficult to interpret?`,['They cannot easily tell which change caused the improvement','The result automatically proves all four changes were useful','The better result means no more testing is needed','The users must guess which change caused it'],0,'Changing many variables at once makes cause and effect difficult to interpret.','A fair comparison needs controlled changes.'),
+    mistakes:()=>v===0?q('developing','mc',`${person} receives feedback that challenges the team’s favourite idea. Which action avoids a common mistake?`,['Investigate the feedback and compare it with observations and tests','Delete the feedback because the idea is popular','Ask only people who agree','Finish before considering changes'],0,'Designers investigate relevant feedback instead of rejecting inconvenient evidence.','Avoid ignoring feedback.'):
+      v===1?q('foundation','mc',`${person} chooses the first idea before brainstorming. Which correction best restores the process?`,['Pause and generate several different possibilities','Make the first drawing more colourful','Avoid talking to users','Skip straight to a final outcome'],0,'Generating alternatives reduces first-idea fixation and creates options to compare.','The missing action is lots of ideas.'):
+      q('challenge','mc',`A team follows user feedback blindly even when it conflicts with repeated test evidence. What is the better approach?`,['Evaluate the relevance of all evidence and investigate the conflict','Ignore every user comment','Treat one opinion as a command','Choose the easiest result to follow'],0,'Feedback matters, but designers still compare its relevance with other evidence and the project context.','Use evidence thoughtfully rather than blindly.')
+  };
+  return withKey((make[zone]||make.foundations)(),key,zone)
+}
+function nextQuestion(zone){
+  const unused=eligible(zone).filter(x=>!state.history.includes(fingerprint(zone,x)));
+  if(unused.length){const picked=clone(unused[Math.floor(Math.random()*unused.length)]);picked.skill=zone;return picked}
+  for(let i=0;i<400;i++){const fresh=generateFreshQuestion(zone);if(!state.history.includes(fingerprint(zone,fresh)))return fresh}
+  return withKey(q('challenge','mc','You have explored a large number of unique situations. Which principle should still guide your next design decision?',['Use relevant user and testing evidence','Return to unsupported guessing','Ignore limitations','Assume the first idea is perfect'],0,'Even in a new context, design thinking remains people-focused, evidence-based and iterative.','Choose the principle that still supports learning.'),`${zone}|deep-review|${state.history.length}`,zone)
+}
+function makeVocabQuestion(){
+  const templates=['definition','example','context','misuse'];
+  for(let tries=0;tries<300;tries++){
+    const v=vocab[Math.floor(Math.random()*vocab.length)],kind=templates[Math.floor(Math.random()*templates.length)];
+    const related=String(v.related||'').toLowerCase();const others=shuffle(vocab.filter(x=>x.id!==v.id&&x.term.toLowerCase()!==related&&String(x.related||'').toLowerCase()!==v.term.toLowerCase()).slice()).slice(0,3);
+    let qn;
+    if(kind==='definition')qn=q('foundation','mc',`Which term matches this definition? “${v.definition}”`,shuffle([v,...others]).map(x=>x.term),null,`The correct term is ${v.term}. ${v.context}`,'Look for the term whose meaning matches every part of the definition.');
+    if(kind==='example')qn=q('developing','mc',`Which term best fits this example? “${v.example}”`,shuffle([v,...others]).map(x=>x.term),null,`${v.term} fits because ${v.definition.toLowerCase()}`,'Connect the action in the example to the most precise term.');
+    if(kind==='context'){const escaped=v.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const blanked=v.context.replace(new RegExp('\\b'+escaped+'(?:d|ed|s|ing)?\\b','ig'),'_____');qn=q('developing','mc',`The blank hides a form of which technical term? “${blanked}”`,shuffle([v,...others]).map(x=>x.term),null,`The missing term is ${v.term}. ${v.definition}`,'Choose the base technical term represented by the missing word or phrase.');}
+    if(kind==='misuse')qn=q('challenge','tf',`True or false: Does this statement correctly demonstrate the term “${v.term}”? ${v.non}`,['False','True'],0,`False. This statement does not demonstrate ${v.term.toLowerCase()}. ${v.definition}`,'Compare the statement with the definition of the term.');
+    qn.key=`vocab|${v.id}|${kind}|${qn.prompt}`;qn.skill='vocabulary';
+    if(kind!=='misuse')qn.answer=qn.data.indexOf(v.term);
+    if(!state.history.includes(fingerprint('vocabulary',qn)))return qn
+  }
+  return withKey(q('challenge','mc','Which idea is central to design thinking?',['Learn from people and improve using evidence','Protect the first idea from feedback','Avoid testing','Aim for perfection before learning'],0,'Design thinking focuses on people, evidence and improvement.','Choose the people-focused learning approach.'),`vocab|review|${state.history.length}`,'vocabulary')
+}
+function updateNav(){
+  document.getElementById('navName').textContent=state.student||'Designer';
+  document.getElementById('navXp').textContent=state.xp;
+  document.getElementById('navStreak').textContent=state.streak;
+  document.getElementById('navZone').textContent=current.zone?(zones.find(z=>z.id===current.zone)?.title||'Vocabulary'):'Home';
+  const skills=Object.values(state.zoneStats).filter(x=>(x.correct||0)>=4).length;
+  document.getElementById('navSkills').textContent=skills;
+  document.getElementById('navBadges').textContent=state.badges.length;
+  const complete=Object.values(state.zoneStats).reduce((sum,z)=>sum+(z.correct||0),0),target=Math.max(1,activeZones().length*state.settings.questionsPerZone);
+  document.getElementById('overallFill').style.width=Math.min(100,(complete/target)*100)+'%';
+  document.getElementById('soundBtn').textContent=state.settings.sound?'🔊 Sound':'🔇 Muted';
+  document.getElementById('soundBtn').setAttribute('aria-pressed',String(!state.settings.sound));
+  applyPreferences()
+}
+
+function renderMissionTrack(){
+  const track=document.getElementById('missionTrack');if(!track)return;
+  const steps=[['👂','Empathise'],['🎯','Define'],['💡','Ideate'],['📦','Prototype'],['🧪','Test']];
+  const correct=Object.values(state.zoneStats).reduce((sum,z)=>sum+(z.correct||0),0),powered=Math.min(5,Math.floor(correct/Math.max(2,state.settings.questionsPerZone)));
+  track.innerHTML=steps.map((s,i)=>`<div class="mission-node ${i<powered?'powered':''}"><span class="node-icon">${s[0]}</span><small>${s[1]}</small></div>`).join('');
+  document.getElementById('missionMessage').textContent=powered===5?'Circuit complete — keep iterating through new challenges.':`${powered} of 5 circuit stages powered. Each secured skill adds energy.`
+}
+function certificateTarget(){return Math.max(1,Number(state.settings.questionsPerZone)||8)}
+
+
+function certificateDate(zone){const raw=state.certificates?.[zone]?.earnedAt;if(!raw)return '';try{return new Intl.DateTimeFormat('en-NZ',{day:'numeric',month:'long',year:'numeric'}).format(new Date(raw))}catch(e){return raw.slice(0,10)}}
+
+
+
+
+
+function renderDashboard(){
+  current={mode:null,zone:null,index:0,total:0,question:null,errors:{},multi:[],sessionStats:{}};
+  document.getElementById('welcomeTitle').textContent='Kia ora, '+state.student+'!';const grid=document.getElementById('zoneGrid');grid.innerHTML='';const list=activeZones();
+  list.forEach((z,i)=>{checkCertificate(z.id);const st=state.zoneStats[z.id]||{answered:0,correct:0},target=certificateTarget(),cert=certificateEarned(z.id);const pct=Math.min(100,(st.correct/target)*100);const previous=list[i-1];const locked=state.settings.locked&&i>0&&!((state.zoneStats[previous.id]||{}).correct>=state.settings.questionsPerZone);const card=document.createElement('article');card.className='zone-card';card.innerHTML=`<div class="zone-icon">${z.icon}</div><span class="tag">${cert?'🏅 Certificate earned':locked?'🔒 Locked':difficultyLabel()}</span><h3>${z.title}</h3><p>${z.purpose}</p><div class="zone-progress"><span style="width:${pct}%"></span></div><small>${Math.min(st.correct||0,target)} of ${target} successful checks towards the certificate</small><div class="zone-card-actions"><button class="btn ${locked?'btn-ghost':'btn-primary'}" data-enter-zone ${locked?'disabled':''}>${locked?'Complete the previous zone':'Enter zone'}</button><button class="btn ${cert?'btn-secondary':'btn-ghost'}" data-certificate ${cert?'':'disabled'}>${cert?'View or print certificate':`Certificate locked · ${Math.min(st.correct||0,target)}/${target}`}</button>${cert?`<small>${escapeHtml(certificateSupportShort(z.id))}</small>`:''}</div>`;card.querySelector('[data-enter-zone]').onclick=()=>startZone(z.id);if(cert)card.querySelector('[data-certificate]').onclick=()=>openCertificate(z.id);grid.appendChild(card)});
+  document.getElementById('dashRapid').classList.toggle('hidden',!state.settings.rapid);renderMissionTrack();show('dashboard')
+}
+function pickMixedZone(){const list=current.missedZones&&current.missedZones.length?current.missedZones:activeZones().map(z=>z.id);return list[Math.floor(Math.random()*list.length)]}
+function newCurrent(mode,zone,total,extra={}){return Object.assign({mode,zone,index:0,total,question:null,errors:{},multi:[],sessionStats:{},assistUsed:false,startedAt:Date.now()},extra)}
+function startZone(zone){if(zone!=='vocabulary'&&!activeZones().some(z=>z.id===zone)){alert('This zone is disabled in Teacher Settings.');return}current=zone==='vocabulary'?newCurrent('zone','foundations',state.settings.questionsPerZone,{vocabOnly:true}):newCurrent('zone',zone,state.settings.questionsPerZone);show('activity');renderNext()}
+function startMixed(length){current=newCurrent('mixed',null,length<0?999999:length,{endless:length<0});show('activity');renderNext()}
+function startRapid(seconds){current=newCurrent('rapid',null,999999,{seconds,untimed:seconds===0});show('activity');if(seconds>0)runTimer();renderNext()}
+function startMissedPractice(){const missed=Object.keys(state.missed).filter(k=>state.missed[k]>0&&activeZones().some(z=>z.id===k));if(!missed.length){alert('No missed skills are recorded yet. Complete some activities first.');return}current=newCurrent('mixed',null,Math.min(12,missed.length*3),{missedZones:missed});show('activity');renderNext()}
+
+function nextFreshScenario(zone){for(let i=0;i<400;i++){const qn=generateFreshQuestion(zone);if(!state.history.includes(fingerprint(zone,qn)))return qn}return nextQuestion(zone)}
+function displayLevel(level){return ({foundation:'FOUNDATION',developing:'DEVELOPING',challenge:'CHALLENGE'}[level]||String(level).toUpperCase())}
+function simplifyWords(text){
+  let t=String(text||'').replace(/\s+/g,' ').trim();
+  const swaps=[
+    [/unsupported assumptions/gi,'guesses with no proof'],
+    [/unsupported guessing/gi,'guessing with no proof'],
+    [/gather evidence/gi,'collect proof'],
+    [/collect evidence/gi,'collect proof'],
+    [/testing evidence/gi,'test results'],
+    [/test evidence/gi,'test results'],
+    [/evidence and reasons/gi,'proof and reasons'],
+    [/evidence from users and tests/gi,'proof from users and tests'],
+    [/evidence is unnecessary/gi,'proof is not needed'],
+    [/repeated test evidence/gi,'results from several tests'],
+    [/observations and test results/gi,'what the team saw and the test results'],
+    [/observations and feedback/gi,'what the team saw and what users said'],
+    [/observations/gi,'what the team saw'],
+    [/observation/gi,'watching'],
+    [/feedback/gi,'user comments'],
+    [/intended users/gi,'people who will use it'],
+    [/users’ actual experiences/gi,'what users really experience'],
+    [/user needs/gi,'what users need'],
+    [/user need/gi,'what the user needs'],
+    [/genuinely different possibilities/gi,'several clearly different ideas'],
+    [/genuinely different concepts/gi,'clearly different ideas'],
+    [/quick prototype/gi,'quick model'],
+    [/prototype/gi,'model'],
+    [/iteration/gi,'test, change, and test again'],
+    [/refinement/gi,'change'],
+    [/ideation session/gi,'idea-making time'],
+    [/during ideation/gi,'while making ideas'],
+    [/ideation/gi,'idea-making'],
+    [/empathising/gi,'learning about users'],
+    [/empathise/gi,'learn about users'],
+    [/investigate/gi,'check'],
+    [/interpret/gi,'understand'],
+    [/relevant/gi,'useful'],
+    [/constraint/gi,'limit'],
+    [/trade-off/gi,'gain and drawback'],
+    [/evaluate/gi,'judge'],
+    [/evaluation/gi,'judgement'],
+    [/conclusion is justified/gi,'can the team say from this test'],
+    [/strongest evidence/gi,'best proof'],
+    [/clearest direction/gi,'clearest problem'],
+    [/most efficient/gi,'quickest useful'],
+    [/purposeful/gi,'made for a clear reason'],
+    [/provides/gi,'gives'],
+    [/demonstrated/gi,'shown'],
+    [/produce variety/gi,'make different ideas'],
+    [/impractical/gi,'hard to use or build'],
+    [/conflicts with/gi,'does not match'],
+    [/generate/gi,'make'],
+    [/clarify/gi,'make clear'],
+    [/compartment/gi,'section'],
+    [/arrangement/gi,'layout'],
+    [/proposed/gi,'planned'],
+    [/available space/gi,'space there is'],
+    [/inconvenient/gi,'hard to accept'],
+    [/immediately/gi,'straight away'],
+    [/all available time/gi,'all their time'],
+    [/final outcome/gi,'final product'],
+    [/outcome/gi,'design'],
+    [/limitations/gi,'limits'],
+    [/limitation/gi,'limit'],
+    [/technical term/gi,'design word']
+  ];
+  swaps.forEach(([a,b])=>t=t.replace(a,b));
+  return t.replace(/^select /i,'Choose ').replace(/select all that apply/gi,'choose all that are correct').replace(/\s+([?.!,])/g,'$1')
+}
+function easyPrompt(qn){
+  const p=String(qn.prompt||'').trim();
+  const exact={
+    'Which description best explains design thinking?':'What is design thinking?',
+    'Put the five design thinking steps in order.':'Put the 5 design thinking steps from first to last.',
+    'Why does design thinking help designers avoid guessing?':'How does design thinking stop designers from guessing?',
+    'A team follows all five steps once. Why might the design still need more work?':'The team used all 5 steps once. Why might they still need to change the design?',
+    'Which action is part of empathising?':'Which action helps a designer learn about users?',
+    'What is the main goal during early ideation?':'What should designers do when they first start making ideas?',
+    'What should happen during the Test step?':'What should the team do when they test the quick model?',
+    'Put this improvement cycle in order.':'Put these steps from first to last.',
+    'Which is a common design-thinking mistake from the source?':'Which choice is a design thinking mistake?',
+    'Match each design thinking step to its main purpose.':'Match each design thinking step to what it does.',
+    'Select every statement that explains why design thinking is useful.':'Choose all the reasons design thinking is useful.',
+    'A student says, “The hooks are bad.” Which follow-up question is most useful?':'A student says the hooks are bad. What is the best question to ask next?',
+    'Students say the bag walkway is always blocked, but observations show it is mainly blocked when sports teams return with extra gear. What should the designer do?':'Students say the walkway is always blocked. Watching shows it mainly happens when sports teams return. What should the designer do?',
+    'Why is “Students need a better place to hang bags because hooks are crowded” stronger than “Make more hooks”?':'Why does the first sentence explain the problem better?',
+    'A team has drawn four bag-storage ideas that all look nearly identical. What is the best next move?':'The team has 4 ideas that are almost the same. What should they do next?',
+    'Why can delaying judgement improve ideation?':'Why should the team wait before saying an idea is bad?',
+    'A paper layout is most useful for testing which question?':'What can a paper layout help the team check?',
+    'A student spends three lessons making a perfect-looking model before any user sees it. What is the main risk?':'A student spends a long time making a neat model before users see it. What could go wrong?',
+    'Four users can reach every compartment, but one shorter user cannot reach the top section. What is the strongest response?':'One shorter user cannot reach the top section. What should the team do?',
+    'A hook model bends when loaded. What is the best next step?':'The hook model bends. What should the team do next?',
+    'A refinement improves stability but makes the organiser harder to move. What has the team discovered?':'A change makes the organiser steadier but harder to move. What did the team learn?',
+    'Which student is using feedback correctly?':'Which student uses user comments well?',
+    'A team asks users questions only after the final product is finished. What opportunity did they miss?':'The team asks users only after the final product is finished. What should they have done earlier?',
+    'A designer says, “Users disliked my idea, so their feedback is wrong.” What is the best evaluation?':'Users do not like the idea. The designer says the users are wrong. Which judgement is best?',
+    'Sort each statement as Useful problem detail or Vague idea.':'Put each sentence in the right group: useful detail or vague idea.',
+    'Sort each statement into a clear problem definition or a weak/vague statement.':'Put each sentence in the right group: clear problem or unclear problem.',
+    'Match each empathy method to the evidence it can provide.':'Match each way of learning about users to what it can show.',
+    'Match each ideation action to its purpose.':'Match each idea-making action to why it is used.',
+    'Match each prototype to the question it could help explore.':'Match each quick model to what it can test.',
+    'Match each type of evidence to the example.':'Match each type of proof to its example.',
+    'Match each part of iteration to its purpose.':'Match each test-change-retest step to what it does.',
+    'Match the mistake to the best correction.':'Match each mistake to the best way to fix it.'
+  };
+  if(exact[p])return exact[p];
+  let t=p;
+  const rules=[
+    [/^Which term matches this definition\?/i,'Which design word means this?'],
+    [/^Which term best fits this example\?/i,'Which design word fits this example?'],
+    [/^The blank hides a form of which technical term\?/i,'Which design word is missing?'],
+    [/^True or false: Does this statement correctly demonstrate the term/i,'True or false: Is this a correct example of the word'],
+    [/^Which problem statement is clearest\?/i,'Which sentence explains the problem best?'],
+    [/^Which missing information would most improve/i,'What important information is missing from'],
+    [/^Which important detail is missing from/i,'What important information is missing from'],
+    [/^What is the strongest response\?/i,'What should the team do?'],
+    [/^Which action avoids a common mistake\?/i,'What should the team do to avoid a mistake?'],
+    [/^Which action would give (.+) the strongest starting evidence about/i,'What should $1 do first to learn about'],
+    [/^Which quick prototype would help/i,'Which quick model would help'],
+    [/^Which test gives the strongest evidence about whether/i,'Which test best shows whether'],
+    [/^Which statement is useful evidence/i,'Which sentence gives useful proof'],
+    [/^Which actions help a designer empathise with users\?/i,'Which actions help a designer learn about users?'],
+    [/^Which actions would strengthen an ideation session\?/i,'Which actions help the team make better and more different ideas?'],
+    [/^Which actions belong in a useful prototype test\?/i,'Which actions belong in a good quick-model test?'],
+    [/^Which statements correctly describe a useful early prototype\?/i,'Which sentences describe a useful early quick model?'],
+    [/^Which details belong in a strong problem statement\?/i,'Which details should be in a clear problem sentence?'],
+    [/^Select every common design-thinking mistake\./i,'Choose all the design thinking mistakes.'],
+    [/^A change fixes one problem but creates another\. What should the team do\?/i,'A change helps one thing but causes a new problem. What should the team do?'],
+    [/^After testing a first prototype at (.+), (.+) explain that they also need (.+)\. What should the team do next\?/i,'The team tests a quick model at $1. The users say they also need $3. What should the team do next?'],
+    [/^Testing at (.+) shows one change improves (.+) but creates a different problem for users\. What should (.+) do\?/i,'A test shows a change helps $2 but causes a new problem. What should $3 do?'],
+    [/^A refined version has been made\. What is the next important action\?/i,'The team changed the design. What should they do next?'],
+    [/^A team follows user feedback blindly even when it conflicts with repeated test evidence\. What is the better approach\?/i,'Users say one thing, but several tests show something different. What should the team do?'],
+    [/^(.+) receives feedback that challenges the team’s favourite idea\. Which action avoids a common mistake\?/i,'Users do not agree with $1’s favourite idea. What should the team do?'],
+    [/^(.+) has drawn one design idea for (.+)\. What should happen next during ideation\?/i,'$1 has one idea for $2. What should they do next to make more ideas?'],
+    [/^(.+) has drawn one idea for (.+)\. What should happen next during ideation\?/i,'$1 has one idea for $2. What should they do next to make more ideas?'],
+    [/^(.+)'s team is designing for the (.+)\. Which action best shows design thinking\?/i,'What should the team do to use design thinking at the $2?'],
+    [/^At the (.+), which evidence would best help (.+) empathise with (.+)\?/i,'At the $1, what should $2 do to learn what $3 need?'],
+    [/^Which definition gives (.+)'s team the clearest direction for the (.+)\?/i,'Which sentence explains the user problem at the $2 most clearly?'],
+    [/^Which plan best follows design thinking\?/i,'Which plan uses the design thinking steps?'],
+    [/^Which action is most likely to produce variety for/i,'What will help the team make different ideas for'],
+    [/^What is the main risk\?/i,'What could go wrong?'],
+    [/^What has the team discovered\?/i,'What did the team learn?'],
+    [/^What makes this evidence difficult to interpret\?/i,'Why is it hard to know which change helped?'],
+    [/^What opportunity did they miss\?/i,'What did they miss the chance to do?'],
+    [/^What is the best evaluation\?/i,'Which judgement is best?'],
+    [/^Which correction best restores the process\?/i,'What should the team do to fix the steps?'],
+    [/^Which principle should still guide your next design decision\?/i,'What main idea should guide the next choice?']
+  ];
+  for(const [a,b] of rules)if(a.test(t)){t=t.replace(a,b);break}
+  return simplifyWords(t)
+}
+function easyAnswer(text){
+  let t=String(text||'');
+  const termHelp={
+    'Empathise':'Empathise — learn about users',
+    'Define':'Define — explain the problem',
+    'Ideate':'Ideate — make many ideas',
+    'Prototype':'Prototype — make a quick model',
+    'Test':'Test — let users try it',
+    'Observe':'Observe — watch carefully',
+    'Interview':'Interview — ask users questions',
+    'Evidence':'Evidence — useful proof',
+    'Feedback':'Feedback — user comments',
+    'Iteration':'Iteration — test, change, and test again',
+    'Refinement':'Refinement — a useful change',
+    'Constraint':'Constraint — a limit',
+    'Requirement':'Requirement — something the design must do',
+    'Trade-off':'Trade-off — a gain and a drawback'
+  };
+  if(termHelp[t])return termHelp[t];
+  const phrases=[
+    [/A way to solve problems by designing for people and learning as you go/gi,'Learn about people, make ideas, test them, and improve.'],
+    [/It asks them to gather evidence from users and tests/gi,'They learn from users and tests instead of guessing.'],
+    [/Design problems often need repeated testing and improvement/gi,'A design often needs more tests and changes.'],
+    [/Watching how students use/gi,'Watch students use'],
+    [/Generate several genuinely different possibilities before judging them/gi,'Make several different ideas before choosing.'],
+    [/Spend all available time decorating the first sketch/gi,'Only decorate the first idea.'],
+    [/Reject every unusual suggestion immediately/gi,'Say no to unusual ideas straight away.'],
+    [/Build the first sketch as the final outcome/gi,'Build the first idea as the final product.'],
+    [/A simple model or role-play chosen to test the user need/gi,'A quick model or practice run that checks what users need.'],
+    [/A costly final outcome made before any feedback/gi,'An expensive final product made before asking users.'],
+    [/A promise that the idea will work/gi,'Just saying the idea will work.'],
+    [/A polished poster that cannot be tried/gi,'A neat poster that users cannot test.'],
+    [/Let (.+) try it and record what works, what does not and why/gi,'Let $1 try it. Write down what works, what does not, and why.'],
+    [/Ask the designer whether it looks good/gi,'Only ask the designer if it looks good.'],
+    [/Photograph it without anyone using it/gi,'Take a photo but do not let anyone try it.'],
+    [/Record the trade-off, refine the design and test the changed version/gi,'Write down the new problem, change the design, and test it again.'],
+    [/Investigate the feedback and compare it with observations and test results/gi,'Check what users said against what the team saw and tested.'],
+    [/Learn about (.+), define why (.+), explore ideas, model one and test it/gi,'Learn about $1, explain the problem, make ideas, build a quick model, and test it.'],
+    [/Choose a favourite object online and copy it/gi,'Copy a favourite design from online.'],
+    [/Build the first idea before investigating the problem/gi,'Build the first idea before learning about the problem.'],
+    [/Focus only on making the drawing look perfect/gi,'Only make the drawing look perfect.'],
+    [/Observe when (.+) and ask users what makes it difficult/gi,'Watch when $1. Ask users what is hard.'],
+    [/Decide that (.+) is unnecessary/gi,'Decide users do not need $1.'],
+    [/Sketch a final solution without visiting the area/gi,'Draw the final answer without seeing the area.'],
+    [/Ask one leading question that promotes the designer’s idea/gi,'Ask a question that pushes users to agree.'],
+    [/Make an impressive object for the area/gi,'Make something that looks impressive.'],
+    [/Use the designer’s favourite colour/gi,'Use the designer’s favourite colour.'],
+    [/Build the largest possible solution/gi,'Build the biggest design possible.'],
+    [/Ignore the new problem because one feature improved/gi,'Ignore the new problem.'],
+    [/Return to the untouched first idea without explanation/gi,'Go back to the first idea without a reason.'],
+    [/Claim the prototype is perfect/gi,'Say the quick model is perfect.'],
+    [/Delete the feedback because the idea is already popular/gi,'Delete comments that disagree with the idea.'],
+    [/Ask only people who agree with the team/gi,'Only ask people who agree.'],
+    [/Finish the outcome before considering any changes/gi,'Finish the design before thinking about changes.']
+  ];
+  const exact={
+    'It helps designers avoid unsupported guessing':'It helps designers stop guessing and use proof.',
+    'Evidence is unnecessary during later selection':'The team does not need proof when choosing later.',
+    'A trade-off that should be evaluated against user needs':'A gain and drawback that should be checked against what users need.',
+    'Record the limitation':'Write down the new problem.',
+    'Compare the trade-off with user needs':'Compare the gain and drawback with what users need.',
+    'Testing a quick prototype':'Testing a quick model.',
+    'Using early feedback to shape and improve ideas while changes were easier':'Use user comments early, while ideas are easy to change.',
+    'The designer should examine the evidence and reasons rather than reject inconvenient feedback':'The designer should check the proof and reasons instead of rejecting user comments.',
+    'All feedback must be followed without question':'The team must follow every user comment without checking it.',
+    'Gather many possibilities without judging too soon':'Make many ideas before choosing.',
+    'A trade-off that should be evaluated against user needs':'A gain and drawback that should be checked against what users need.'
+  };
+  if(exact[t])return exact[t];
+  phrases.forEach(([a,b])=>t=t.replace(a,b));
+  return simplifyWords(t)
+}
+
+function assistanceZone(){return current.vocabOnly||state.settings.practiceMode==='vocabulary'?'vocabulary':current.zone}
+function markAssistanceUsed(){
+  if(current.assistUsed)return;current.assistUsed=true;const zone=assistanceZone();
+  const a=state.assistStats[zone]||(state.assistStats[zone]={opened:0});a.opened++;save()
+}
+function simpleReadText(easy,qn){
+  let parts=[`Easy question. ${easy.prompt}`];
+  if(['mc','tf','multi'].includes(qn.type))parts.push('Answer choices. '+easy.answers.map((x,i)=>`${String.fromCharCode(65+i)}. ${x}`).join(' '));
+  else if(qn.type==='order')parts.push(easy.instruction+' '+easy.answers.join('. '));
+  else if(qn.type==='sort')parts.push(easy.instruction+' Statements. '+easy.items.join('. ')+' Groups. '+easy.bins.join('. '));
+  else if(qn.type==='match')parts.push(easy.instruction+' Items. '+easy.left.join('. ')+' Meanings. '+easy.right.join('. '));
+  return parts.join(' ')
+}
+function toggleEasyDisplay(qn,easy,on){
+  const prompt=document.getElementById('questionPrompt');if(prompt)prompt.textContent=on?easy.prompt:qn.prompt;
+  if(['mc','tf'].includes(qn.type))document.querySelectorAll('[data-option]').forEach(b=>{const i=+b.dataset.option;b.innerHTML=`<span>${b.dataset.letter}.</span> ${escapeHtml(on?easy.answers[i]:qn.data[i])}`;b.classList.toggle('easy-words',on)});
+  if(qn.type==='multi')document.querySelectorAll('[data-multi]').forEach(b=>{const i=+b.dataset.multi;b.textContent=on?easy.answers[i]:qn.data[i];b.classList.toggle('easy-words',on)});
+  if(qn.type==='order')document.querySelectorAll('[data-order-index]').forEach(b=>{const i=+b.dataset.orderIndex;b.textContent=on?easy.answers[i]:qn.data[0][i];b.classList.toggle('easy-words',on)});
+  if(qn.type==='sort'){document.querySelectorAll('[data-sort-item]').forEach(b=>{const i=+b.dataset.sortItem;b.textContent=on?easy.items[i]:qn.data[0].items[i][0];b.classList.toggle('easy-words',on)});document.querySelectorAll('[data-bin]').forEach(b=>{const i=+b.dataset.bin;b.querySelector('h4').textContent=on?easy.bins[i]:qn.data[0].bins[i];b.classList.toggle('easy-words',on)})}
+  if(qn.type==='match'){document.querySelectorAll('.match-row').forEach((row,i)=>{row.querySelector('strong').textContent=on?easy.left[i]:qn.data[i][0];row.classList.toggle('easy-words',on)});const rights=window.__matchRights||[];document.querySelectorAll('[data-match] option:not(:first-child)').forEach(o=>{const idx=+o.value,original=rights[idx]||o.textContent;o.textContent=on?easyAnswer(original):original})}
+  const instruction=document.querySelector('[data-easy-instruction]');if(instruction&&easy.instruction)instruction.textContent=on?easy.instruction:instruction.dataset.original
+}
+function simpleQuestionHelp(qn,easy){
+  return `<span class="easy-label">Easy words</span><p><strong>This is the same question:</strong> ${escapeHtml(easy.prompt)}</p><p class="support-note">The question and answer choices will use shorter, simpler words while this box is open.</p><button class="btn btn-ghost" id="readSimpleBtn" type="button">🔊 Read the easy version</button>`
+}
+function renderQuestion(qn){
+  const card=document.getElementById('activityCard'),easy=simpleVersion(qn),cycle=['PREDICT','CHOOSE','CHECK','EXPLAIN','IMPROVE'];let html=`<div class="activity-type">${displayLevel(qn.level)} · ${labelType(qn.type)}</div><div class="mini-cycle">${cycle.map((x,i)=>`<span class="cycle-step ${i<2?'active':''}">${x}</span>`).join('')}</div><h2 id="questionPrompt">${escapeHtml(qn.prompt)}</h2><div class="question-support-row"><button class="btn btn-secondary" id="simpleExplainBtn" type="button" aria-expanded="false" aria-controls="simpleExplanation">🧩 Make this question easier</button></div><div class="simple-explanation hidden" id="simpleExplanation" role="note">${simpleQuestionHelp(qn,easy)}</div>`;
+  if(['mc','tf'].includes(qn.type)){const indexed=qn.data.map((text,i)=>({text,correct:i===qn.answer,original:i})),shuffled=shuffle(indexed);html+=`<div class="answers">${shuffled.map((a,i)=>`<button class="answer" data-correct="${a.correct}" data-option="${a.original}" data-letter="${String.fromCharCode(65+i)}"><span>${String.fromCharCode(65+i)}.</span> ${escapeHtml(a.text)}</button>`).join('')}</div>`}
+  else if(qn.type==='multi'){const indexed=shuffle(qn.data.map((text,i)=>({text,original:i})));html+=`<p class="multi-help" data-easy-instruction data-original="Select every answer that applies, then press Check selections.">Select every answer that applies, then press Check selections.</p><div class="answers">${indexed.map(a=>`<button class="answer" aria-pressed="false" data-multi="${a.original}">${escapeHtml(a.text)}</button>`).join('')}</div><div class="button-row"><button class="btn btn-primary" id="multiCheck">Check selections</button></div>`}
+  else if(qn.type==='order'){const indexed=shuffle(qn.data[0].map((text,i)=>({text,original:i})));html+=`<p class="scenario" data-easy-instruction data-original="Select the items in the correct order. Your sequence will appear below.">Select the items in the correct order. Your sequence will appear below.</p><div class="answers" id="orderChoices">${indexed.map(a=>`<button class="answer" data-order="${escapeHtml(a.text)}" data-order-index="${a.original}">${escapeHtml(a.text)}</button>`).join('')}</div><div class="scenario"><strong>Your order:</strong> <span id="orderResult">None selected</span></div><div class="button-row"><button class="btn btn-ghost" id="orderReset">Reset</button><button class="btn btn-primary" id="orderCheck">Check order</button></div>`}
+  else if(qn.type==='sort'){const cfg=qn.data[0];html+=`<p class="scenario" data-easy-instruction data-original="Select a statement, then select the group where it belongs.">Select a statement, then select the group where it belongs.</p><div class="answers" id="sortItems">${cfg.items.map((it,i)=>`<button class="answer" data-sort-item="${i}">${escapeHtml(it[0])}</button>`).join('')}</div><div class="sort-board">${cfg.bins.map((b,i)=>`<button class="sort-bin" data-bin="${i}"><h4>${escapeHtml(b)}</h4><div></div></button>`).join('')}</div><div class="button-row"><button class="btn btn-primary" id="sortCheck">Check sorting</button></div>`}
+  else if(qn.type==='match'){const pairs=qn.data,rights=shuffle([...new Set(pairs.map(p=>p[1]))]);window.__matchRights=rights;html+=`<p class="scenario" data-easy-instruction data-original="Choose the matching meaning or purpose for each item.">Choose the matching meaning or purpose for each item.</p><div class="match-list">${pairs.map((p,i)=>`<label class="match-row"><strong>${escapeHtml(p[0])}</strong><select data-match="${i}" data-correct="${rights.indexOf(p[1])}"><option value="">Choose a match</option>${rights.map((r,j)=>`<option value="${j}">${escapeHtml(r)}</option>`).join('')}</select></label>`).join('')}</div><div class="button-row"><button class="btn btn-primary" id="matchCheck">Check matches</button></div>`}
+  card.innerHTML=html;const simpleBtn=document.getElementById('simpleExplainBtn'),simpleBox=document.getElementById('simpleExplanation'),readBtn=document.getElementById('readSimpleBtn');
+  simpleBtn.onclick=()=>{const opening=simpleBox.classList.contains('hidden');simpleBox.classList.toggle('hidden');simpleBtn.setAttribute('aria-expanded',String(opening));simpleBtn.textContent=opening?'Show the original words':'🧩 Make this question easier';toggleEasyDisplay(qn,easy,opening);if(opening){markAssistanceUsed();announce('Easy version opened. The question and answers now use simpler words.')}else announce('Original wording restored.')};
+  readBtn.onclick=()=>{markAssistanceUsed();speak(simpleReadText(easy,qn));announce('Reading the easy version aloud.')};wireQuestion(qn)
+}
+function labelType(t){return {mc:'Choose the best answer',tf:'True or false',multi:'Select all that apply',order:'Sequence challenge',sort:'Sorting challenge',match:'Match the pairs'}[t]||t}
+function wireQuestion(qn){
+  if(['mc','tf'].includes(qn.type))document.querySelectorAll('.answer[data-correct]').forEach(b=>b.onclick=()=>grade(b.dataset.correct==='true',b,qn));
+  if(qn.type==='multi'){const selected=new Set();document.querySelectorAll('[data-multi]').forEach(b=>b.onclick=()=>{const n=+b.dataset.multi;if(selected.has(n))selected.delete(n);else selected.add(n);b.setAttribute('aria-pressed',String(selected.has(n)))});document.getElementById('multiCheck').onclick=()=>{const wanted=[...qn.answer].sort((a,b)=>a-b),got=[...selected].sort((a,b)=>a-b);grade(JSON.stringify(wanted)===JSON.stringify(got),null,qn)}}
+  if(qn.type==='order'){let selected=[];document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>{if(b.disabled)return;selected.push(b.dataset.order);b.disabled=true;b.classList.add('selected');document.getElementById('orderResult').textContent=selected.join(' → ')});document.getElementById('orderReset').onclick=()=>{selected=[];document.querySelectorAll('[data-order]').forEach(b=>{b.disabled=false;b.classList.remove('selected')});document.getElementById('orderResult').textContent='None selected'};document.getElementById('orderCheck').onclick=()=>grade(JSON.stringify(selected)===JSON.stringify(qn.data[0]),null,qn)}
+  if(qn.type==='sort'){let selected=null,placed={};document.querySelectorAll('[data-sort-item]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sort-item]').forEach(x=>x.classList.remove('selected'));selected=+b.dataset.sortItem;b.classList.add('selected')});document.querySelectorAll('[data-bin]').forEach(bin=>bin.onclick=()=>{if(selected===null)return;placed[selected]=+bin.dataset.bin;const item=document.querySelector(`[data-sort-item="${selected}"]`);bin.querySelector('div').appendChild(item);item.classList.remove('selected');selected=null});document.getElementById('sortCheck').onclick=()=>{const cfg=qn.data[0];grade(cfg.items.every((it,i)=>placed[i]===it[1]),null,qn)}}
+  if(qn.type==='match')document.getElementById('matchCheck').onclick=()=>{const sels=[...document.querySelectorAll('[data-match]')];grade(sels.every(s=>s.value!==''&&+s.value===+s.dataset.correct),null,qn)}
+}
+
+
+function finishMode(){
+  const entries=Object.entries(current.sessionStats||{}),total=entries.reduce((s,[,v])=>s+v.answered,0),correct=entries.reduce((s,[,v])=>s+v.correct,0),accuracy=total?Math.round(correct/total*100):0;
+  const breakdown=entries.length?entries.map(([id,v])=>{const title=id==='vocabulary'?'Vocabulary':(zones.find(z=>z.id===id)?.title||id);const pct=v.answered?Math.round(v.correct/v.answered*100):0;return `<div class="summary-card"><small>${escapeHtml(title)}</small><h2>${pct}%</h2><p>${v.correct} of ${v.answered} correct</p></div>`}).join(''):'<p>No activities were completed.</p>';
+  document.getElementById('activityCard').innerHTML=`<div class="activity-type">Session complete</div><h2>Mission debrief, ${escapeHtml(state.student)}.</h2><p>You completed ${total} attempts with ${accuracy}% accuracy during this session.</p><div class="summary-grid">${breakdown}</div><div class="notice">This is practice information, not an official curriculum grade or assessment result.</div><div class="button-row"><button class="btn btn-primary" id="finishHome">Return home</button><button class="btn btn-secondary" id="practiceMissed">Practise missed skills</button></div>`;document.getElementById('finishHome').onclick=renderDashboard;document.getElementById('practiceMissed').onclick=startMissedPractice
+}
+function runTimer(){if(current.seconds<=0)return;const end=Date.now()+current.seconds*1000;const tick=()=>{if(current.mode!=='rapid')return;const left=Math.max(0,Math.ceil((end-Date.now())/1000));let el=document.getElementById('rapidTimer');if(!el){el=document.createElement('div');el.id='rapidTimer';el.className='timer';document.querySelector('.activity-head').appendChild(el)}el.textContent=left+'s';if(left<=0){current.mode='finished';finishMode();el.remove()}else setTimeout(tick,250)};tick()}
+
+function openLengthModal(mode){const rapid=mode==='rapid';openModal(`<h2>${rapid?'Rapid Fire':'Mixed Challenge'}</h2><p>${rapid?'Choose a time. Speed is optional and does not affect normal learning.':'Choose a challenge length drawing from all enabled learning zones.'}</p><div class="button-row">${(rapid?[[60,'60 seconds'],[90,'90 seconds'],[0,'Untimed rapid practice']]:[[10,'10 activities'],[20,'20 activities'],[30,'30 activities'],[-1,'Endless practice']]).map(x=>`<button class="btn btn-primary length" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`);document.querySelectorAll('.length').forEach(b=>b.onclick=()=>{closeModal();rapid?startRapid(+b.dataset.v):startMixed(+b.dataset.v)})}
+
+function openSettingsGate(){if(!state.settings.pin){openSettings();return}openModal(`<h2>Teacher Settings</h2><p>Enter the local classroom PIN.</p><div class="field"><label for="pinAttempt">PIN</label><input id="pinAttempt" type="password" inputmode="numeric" maxlength="8"></div><div class="button-row"><button class="btn btn-primary" id="pinSubmit">Open settings</button></div><p id="pinError" role="alert"></p>`);const input=document.getElementById('pinAttempt');input.focus();const submit=()=>{if(input.value===state.settings.pin){closeModal();openSettings()}else{document.getElementById('pinError').textContent='That PIN did not match.';input.select()}};document.getElementById('pinSubmit').onclick=submit;input.onkeydown=e=>{if(e.key==='Enter')submit()}}
+function openSettings(){
+  const s=state.settings,enabled=s.enabledZones.length?s.enabledZones:zones.map(z=>z.id);openModal(`<h2>Teacher Settings</h2><div class="notice">This PIN is only a simple local classroom barrier. It is not secure authentication.</div><div class="settings-grid"><div class="field"><label for="setDiff">Thinking levels</label><select id="setDiff"><option value="foundation">Foundation only</option><option value="developing">Foundation + Developing</option><option value="all">Foundation + Developing + Challenge</option></select></div><div class="field"><label for="setCount">Questions per zone</label><select id="setCount"><option>5</option><option>8</option><option>10</option><option>12</option></select></div><div class="field"><label for="setMode">Practice mode</label><select id="setMode"><option value="mixed">Mixed activities</option><option value="vocabulary">Vocabulary only</option><option value="scenario">Scenario only</option></select></div><div class="field"><label for="setStart">Starting zone</label><select id="setStart">${zones.map(z=>`<option value="${z.id}">${z.title}</option>`).join('')}</select></div><label class="check"><input type="checkbox" id="setLocked"> Locked progression</label><label class="check"><input type="checkbox" id="setRapid"> Enable Rapid Fire</label><label class="check"><input type="checkbox" id="setSound"> Enable sound</label><label class="check"><input type="checkbox" id="setAnim"> Enable animations</label><label class="check"><input type="checkbox" id="setXP"> Enable XP</label><label class="check"><input type="checkbox" id="setBadges"> Enable badges</label><label class="check"><input type="checkbox" id="setSave"> Save local progress</label><label class="check"><input type="checkbox" id="setReduced"> Reduced motion</label><div class="field full"><label>Enabled learning zones</label><div class="zone-toggle-list">${zones.map(z=>`<label class="check"><input type="checkbox" data-zone-setting="${z.id}" ${enabled.includes(z.id)?'checked':''}> ${z.icon} ${z.title}</label>`).join('')}</div></div><div class="field full"><label for="setPin">Optional local PIN</label><input id="setPin" type="password" maxlength="8" placeholder="Leave blank for no PIN"></div></div><div class="button-row"><button class="btn btn-primary" id="saveSettings">Save settings</button><button class="btn btn-danger" id="resetStudent">Reset current student</button><button class="btn btn-danger" id="resetAll">Reset all local data</button></div>`);
+  document.getElementById('setDiff').value=s.difficulty;document.getElementById('setCount').value=s.questionsPerZone;document.getElementById('setMode').value=s.practiceMode;document.getElementById('setStart').value=s.startingZone;[['setLocked','locked'],['setRapid','rapid'],['setSound','sound'],['setAnim','animations'],['setXP','xp'],['setBadges','badges'],['setSave','saving'],['setReduced','reduced']].forEach(([id,k])=>document.getElementById(id).checked=s[k]);document.getElementById('setPin').value=s.pin||'';
+  document.getElementById('saveSettings').onclick=()=>{const selected=[...document.querySelectorAll('[data-zone-setting]:checked')].map(x=>x.dataset.zoneSetting);if(!selected.length){alert('Enable at least one learning zone.');return}state.settings={difficulty:document.getElementById('setDiff').value,questionsPerZone:+document.getElementById('setCount').value,locked:document.getElementById('setLocked').checked,rapid:document.getElementById('setRapid').checked,sound:document.getElementById('setSound').checked,animations:document.getElementById('setAnim').checked,xp:document.getElementById('setXP').checked,badges:document.getElementById('setBadges').checked,saving:document.getElementById('setSave').checked,reduced:document.getElementById('setReduced').checked,pin:document.getElementById('setPin').value,enabledZones:selected,practiceMode:document.getElementById('setMode').value,startingZone:document.getElementById('setStart').value};if(state.settings.saving)save();else safeRemoveStorage();applyPreferences();closeModal();renderDashboard()};
+  document.getElementById('resetStudent').onclick=()=>{if(confirm('Reset this student’s progress, XP, badges and question history?')){const settings=state.settings;state=clone(DEFAULT);state.settings=settings;if(settings.saving)save();location.reload()}};document.getElementById('resetAll').onclick=()=>{if(confirm('Delete all Design Thinking Mission Control data stored in this browser?')){safeRemoveStorage();location.reload()}}
+}
+
+
+// ---- Vocabulary test and final quality-control upgrades ----
+function getCertificateArea(id){return certificateAreas().find(x=>x.id===id)}
+function vocabTestPassed(){return Boolean(state.certificates?.vocabulary)}
+function vocabularyTestSummary(){
+  const r=state.vocabTests||DEFAULT.vocabTests;
+  if(!r.attempts)return '<h3>Vocabulary test</h3><p>No test attempt yet. Choose 10, 20 or all vocabulary words. A practice certificate unlocks at 80% or higher on a test of at least 10 questions.</p>';
+  const cls=r.passed?'test-pass':'test-retry';
+  return `<div class="${cls}"><h3>Vocabulary test</h3><p><strong>Best score:</strong> ${r.bestPercent}% · <strong>Last score:</strong> ${r.lastPercent}% (${r.lastCorrect}/${r.lastTotal})</p><div class="test-meter" aria-label="Best vocabulary test score ${r.bestPercent} percent"><span style="width:${r.bestPercent}%"></span></div><p>${r.passed?'🏅 Vocabulary certificate earned.':'Reach 80% or higher on a test of at least 10 questions to earn the vocabulary certificate.'}${r.lastAssisted?` Easy support was used on ${r.lastAssisted} question${r.lastAssisted===1?'':'s'} in the last test.`:' The easy support was not used in the last test.'}</p></div>`
+}
+function beginSession(mode){
+  const n=document.getElementById('studentName').value.trim();if(!n){alert('Please enter a student name.');document.getElementById('studentName').focus();return}
+  state.student=n;state.className=document.getElementById('studentClass').value.trim();state.partner=document.getElementById('partnerName').value.trim();save();
+  if(mode==='guided'){const list=activeZones(),start=list.some(z=>z.id===state.settings.startingZone)?state.settings.startingZone:list[0].id;startZone(start)}
+  if(mode==='mixed')openLengthModal('mixed');
+  if(mode==='rapid'){if(state.settings.rapid)openLengthModal('rapid');else alert('Rapid Fire is disabled in Teacher Settings.')}
+  if(mode==='vocab')startZone('vocabulary');
+  if(mode==='vocabTest')openVocabTestModal()
+}
+function openVocabTestModal(){
+  openModal(`<h2>Vocabulary Test</h2><p>Choose a test length. Each word appears no more than once in a test. You may use the easy-word and read-aloud support; the result and certificate will record that support was used.</p><div class="button-row"><button class="btn btn-primary vocab-test-length" data-v="10">10 questions</button><button class="btn btn-primary vocab-test-length" data-v="20">20 questions</button><button class="btn btn-secondary vocab-test-length" data-v="${vocab.length}">All ${vocab.length} words</button></div><div class="notice">Practice benchmark: 80% or higher on at least 10 questions unlocks the vocabulary certificate. This is not an official grade.</div>`);
+  document.querySelectorAll('.vocab-test-length').forEach(b=>b.onclick=()=>{closeModal();startVocabTest(+b.dataset.v)})
+}
+function safeVocabDistractors(target,count=3){
+  const related=String(target.related||'').toLowerCase();
+  return shuffle(vocab.filter(v=>v.id!==target.id&&v.term.toLowerCase()!==related&&String(v.related||'').toLowerCase()!==target.term.toLowerCase()).slice()).slice(0,count)
+}
+function makeVocabTestItem(v,index){
+  const others=safeVocabDistractors(v),kind=index%3;let prompt,data,answer,explanation,hint,easyPrompt,easyData;
+  if(kind===0){data=shuffle([v,...others]).map(x=>x.term);answer=data.indexOf(v.term);prompt=`Which design-thinking term matches this meaning? “${v.definition}”`;easyPrompt=`Pick the word that means this: “${simplifyWords(v.definition)}”`;easyData=data.slice();explanation=`${v.term} is correct. ${v.definition}`;hint='Match the whole meaning, not just one familiar word.'}
+  if(kind===1){data=shuffle([v,...others]).map(x=>x.definition);answer=data.indexOf(v.definition);prompt=`Which meaning best explains “${v.term}”?`;easyPrompt=`What does “${v.term}” mean?`;easyData=data.map(simplifyWords);explanation=`${v.term} means: ${v.definition}`;hint='Choose the meaning that fits how the word is used in design thinking.'}
+  if(kind===2){data=shuffle([v,...others]).map(x=>x.term);answer=data.indexOf(v.term);prompt=`Which term best fits this example? “${v.example}”`;easyPrompt=`Which word matches this example? “${simplifyWords(v.example)}”`;easyData=data.slice();explanation=`The example shows ${v.term.toLowerCase()}. ${v.definition}`;hint='Think about the action shown in the example.'}
+  const item=q(kind===0?'foundation':'developing','mc',prompt,data,answer,explanation,hint);item.easyPrompt=easyPrompt;item.easyData=easyData;item.testTerm=v.term;item.key=`vocab-test|${v.id}|${kind}`;return item
+}
+function buildVocabTest(count,terms=null){
+  const selected=terms&&terms.length?terms.map(t=>vocab.find(v=>v.term===t)).filter(Boolean):shuffle(vocab.slice()).slice(0,Math.min(count,vocab.length));
+  return selected.map((v,i)=>makeVocabTestItem(v,i))
+}
+function startVocabTest(count,terms=null){
+  const questions=buildVocabTest(count,terms);current=newCurrent('vocabTest','vocabulary',questions.length,{testQuestions:questions,testCorrect:0,testAssisted:0,testMissed:[],sessionStats:{},assistUsed:false});show('activity');renderNext()
+}
+function renderNext(){
+  if(current.mode==='vocabTest'){
+    if(current.index>=current.total){finishVocabTest();return}
+    current.zone='vocabulary';current.question=current.testQuestions[current.index];current.assistUsed=false;
+    const fp=fingerprint('vocabulary-test',current.question);if(!state.history.includes(fp))state.history.push(fp);save();
+    document.getElementById('activityCrumb').textContent='Vocabulary Test';document.getElementById('activityCount').textContent=`Question ${current.index+1} of ${current.total}`;
+    const leave=document.querySelector('#activityScreen [data-nav="dashboard"]');leave.textContent='End test';leave.onclick=()=>{if(confirm('End this vocabulary test now? Your completed answers will be shown as an unfinished result.'))finishVocabTest(true)};
+    renderQuestion(current.question);return
+  }
+  if(current.mode!=='rapid'&&!current.endless&&current.index>=current.total){finishMode();return}
+  current.zone=current.mode==='zone'?current.zone:pickMixedZone();const vocabMode=current.vocabOnly||state.settings.practiceMode==='vocabulary';current.question=vocabMode?makeVocabQuestion():(state.settings.practiceMode==='scenario'?nextFreshScenario(current.zone):nextQuestion(current.zone));current.assistUsed=false;
+  const fp=fingerprint(vocabMode?'vocabulary':current.zone,current.question);if(!state.history.includes(fp))state.history.push(fp);save();
+  document.getElementById('activityCrumb').textContent=(current.mode==='mixed'?'Mixed Challenge · ':current.mode==='rapid'?'Rapid Fire · ':'')+(vocabMode?'Vocabulary':(zones.find(z=>z.id===current.zone)?.title||'Learning zone'));
+  document.getElementById('activityCount').textContent=current.mode==='rapid'?'Answer as many as you can':current.endless?`Activity ${current.index+1} · Endless practice`:`Activity ${current.index+1} of ${current.total}`;
+  const leave=document.querySelector('#activityScreen [data-nav="dashboard"]');if(current.mode==='rapid'||current.endless){leave.textContent='Finish practice';leave.onclick=finishMode}else{leave.textContent='Leave zone';leave.onclick=renderDashboard}renderQuestion(current.question)
+}
+function simpleVersion(qn){
+  const out={prompt:qn.easyPrompt||easyPrompt(qn),answers:[],instruction:''};
+  if(['mc','tf','multi'].includes(qn.type))out.answers=qn.easyData?qn.easyData.slice():qn.data.map(easyAnswer);
+  if(qn.type==='order'){out.answers=qn.data[0].map(easyAnswer);out.instruction='Choose the steps from first to last.'}
+  if(qn.type==='sort'){out.items=qn.data[0].items.map(x=>easyAnswer(x[0]));out.bins=qn.data[0].bins.map(easyAnswer);out.instruction='Choose a statement, then choose its group.'}
+  if(qn.type==='match'){out.left=qn.data.map(x=>easyAnswer(x[0]));out.right=qn.data.map(x=>easyAnswer(x[1]));out.instruction='Choose the meaning that goes with each item.'}return out
+}
+function grade(ok,button,qn){
+  if(document.querySelector('.feedback'))return;
+  if(current.mode==='vocabTest'){
+    state.answered++;const zone='vocabulary',zs=state.zoneStats[zone]||(state.zoneStats[zone]={answered:0,correct:0}),ss=current.sessionStats[zone]||(current.sessionStats[zone]={answered:0,correct:0});zs.answered++;ss.answered++;
+    if(ok){state.correct++;zs.correct++;ss.correct++;current.testCorrect++;if(current.assistUsed){zs.assistedCorrect=(zs.assistedCorrect||0)+1;ss.assistedCorrect=(ss.assistedCorrect||0)+1;current.testAssisted++}else{zs.independentCorrect=(zs.independentCorrect||0)+1;ss.independentCorrect=(ss.independentCorrect||0)+1}state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);if(state.settings.xp)state.xp+=10;if(button)button.classList.add('correct');tone(true)}
+    else{state.streak=0;state.missed.vocabulary=(state.missed.vocabulary||0)+1;current.testMissed.push(qn.testTerm);if(button)button.classList.add('incorrect');tone(false)}
+    save();updateNav();showFeedback(ok,qn,false);return
+  }
+  state.answered++;const zone=current.vocabOnly||state.settings.practiceMode==='vocabulary'?'vocabulary':current.zone,zs=state.zoneStats[zone]||(state.zoneStats[zone]={answered:0,correct:0}),ss=current.sessionStats[zone]||(current.sessionStats[zone]={answered:0,correct:0});zs.answered++;ss.answered++;
+  if(ok){state.correct++;zs.correct++;ss.correct++;if(current.assistUsed){zs.assistedCorrect=(zs.assistedCorrect||0)+1;ss.assistedCorrect=(ss.assistedCorrect||0)+1}else{zs.independentCorrect=(zs.independentCorrect||0)+1;ss.independentCorrect=(ss.independentCorrect||0)+1}state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);if(state.settings.xp)state.xp+=10+(state.streak%5===0?5:0);if(state.missed[zone]>0)state.missed[zone]--;if(button)button.classList.add('correct');const newCertificate=checkCertificate(zone);tone(true);showFeedback(true,qn,newCertificate);checkBadges(zone)}else{state.streak=0;state.missed[zone]=(state.missed[zone]||0)+1;current.errors[zone]=(current.errors[zone]||0)+1;if(button)button.classList.add('incorrect');tone(false);showFeedback(false,qn,false)}save();updateNav()
+}
+function showFeedback(ok,qn,newCertificate=false){
+  const card=document.getElementById('activityCard'),box=document.createElement('div');box.className='feedback '+(ok?'good':'try');
+  if(current.mode==='vocabTest'){
+    box.innerHTML=`<h3>${ok?'Correct.':'Not yet.'}</h3><p>${escapeHtml(qn.explanation)}</p><div class="next-row"><button class="btn btn-primary" id="continueBtn">${current.index+1>=current.total?'See test result':'Next test question'}</button></div>`;card.appendChild(box);announce((ok?'Correct. ':'Not yet. ')+qn.explanation);document.getElementById('continueBtn').onclick=()=>{current.index++;renderNext()};return
+  }
+  const zone=current.vocabOnly||state.settings.practiceMode==='vocabulary'?'vocabulary':current.zone,errors=current.errors[zone]||0;let support='';if(!ok){support=`<p><strong>Hint:</strong> ${escapeHtml(qn.hint)}</p>`;if(errors>=2)support+=`<p><strong>Key vocabulary:</strong> ${escapeHtml(qn.explanation)}</p>`;if(errors>=3)support+=`<p><strong>Worked example:</strong> If users cannot reach a feature, record what happened, change the position and test again.</p>`}
+  const certificateNotice=newCertificate?`<div class="notice"><strong>🏅 Learning-area certificate unlocked!</strong><p>You completed the required successful checks for this area.</p><button class="btn btn-secondary" id="viewNewCertificate">View or print certificate</button></div>`:'';box.innerHTML=`<h3>${ok?'Correct — learning secured!':'Not yet.'}</h3><p>${ok?escapeHtml(qn.explanation):'This choice does not best match the design-thinking purpose in this situation.'}</p>${support}${certificateNotice}<div class="next-row"><button class="btn btn-primary" id="continueBtn">${ok?'Continue':'Try a fresh question on this skill'}</button></div>`;card.appendChild(box);if(newCertificate)document.getElementById('viewNewCertificate').onclick=()=>openCertificate(zone);announce(newCertificate?'Correct. Certificate unlocked for this learning area.':ok?'Correct. '+qn.explanation:'Not yet. '+qn.hint);document.getElementById('continueBtn').onclick=()=>{if(ok){current.index++;renderNext()}else{const vocabMode=current.vocabOnly||state.settings.practiceMode==='vocabulary';current.question=vocabMode?makeVocabQuestion():(state.settings.practiceMode==='scenario'?nextFreshScenario(current.zone):nextQuestion(current.zone));current.assistUsed=false;const fp=fingerprint(vocabMode?'vocabulary':current.zone,current.question);if(!state.history.includes(fp))state.history.push(fp);save();renderQuestion(current.question)}}
+}
+function updateVocabTestRecord(result){
+  const r=state.vocabTests||(state.vocabTests=clone(DEFAULT.vocabTests));r.attempts=(r.attempts||0)+1;r.lastPercent=result.percent;r.lastCorrect=result.correct;r.lastTotal=result.total;r.lastAssisted=result.assisted;r.lastDate=new Date().toISOString();r.bestPercent=Math.max(r.bestPercent||0,result.percent);if(result.total>=10&&result.percent>=80)r.passed=true
+}
+function checkVocabCertificate(result){
+  if(result.total<10||result.percent<80||state.certificates?.vocabulary)return false;if(!state.certificates)state.certificates={};state.certificates.vocabulary={earnedAt:new Date().toISOString(),score:result.correct,total:result.total,percent:result.percent,assistedCorrect:result.assisted,independentCorrect:Math.max(0,result.correct-result.assisted),assistOpens:result.assisted,assistanceRecorded:true,target:result.total,testCertificate:true};announce('Vocabulary certificate earned.');return true
+}
+function finishVocabTest(unfinished=false){
+  const answered=current.index+(document.querySelector('.feedback')?1:0),total=unfinished?Math.max(1,answered):current.total,correct=current.testCorrect||0,percent=Math.round(correct/total*100),result={correct,total,percent,assisted:current.testAssisted||0};updateVocabTestRecord(result);const newCert=!unfinished&&checkVocabCertificate(result);save();
+  const missed=[...new Set(current.testMissed||[])],review=missed.length?`<h3>Words to review</h3><div class="word-review">${missed.map(t=>{const v=vocab.find(x=>x.term===t);return v?`<article><h4>${escapeHtml(v.term)}</h4><p>${escapeHtml(v.definition)}</p><button class="btn btn-ghost read-missed" data-term="${escapeHtml(v.term)}">🔊 Read</button></article>`:''}).join('')}</div>`:'<div class="notice">No missed words in this test.</div>';
+  document.getElementById('activityCrumb').textContent='Vocabulary Test result';document.getElementById('activityCount').textContent='';document.getElementById('activityCard').innerHTML=`<div class="activity-type">${unfinished?'Test ended':'Test complete'}</div><h2>${percent}% — ${correct} of ${total} correct</h2><div class="test-meter"><span style="width:${percent}%"></span></div><p>${percent>=80&&!unfinished?'You reached the 80% practice benchmark.':'Review the missed words, then try a fresh test.'}</p><p><strong>Support record:</strong> The easy version was used on ${result.assisted} correct answer${result.assisted===1?'':'s'}.</p>${newCert?'<div class="notice"><strong>🏅 Vocabulary certificate unlocked!</strong></div>':''}${review}<div class="button-row"><button class="btn btn-primary" id="testAgain">Take another test</button>${missed.length?'<button class="btn btn-secondary" id="retestMissed">Retest missed words</button>':''}${certificateEarned('vocabulary')?'<button class="btn btn-secondary" id="viewVocabCertificate">View certificate</button>':''}<button class="btn btn-ghost" id="testHome">Return home</button></div>`;
+  document.querySelectorAll('.read-missed').forEach(b=>b.onclick=()=>{const v=vocab.find(x=>x.term===b.dataset.term);if(v)speak(`${v.term}. ${v.definition}`)});document.getElementById('testAgain').onclick=openVocabTestModal;if(missed.length)document.getElementById('retestMissed').onclick=()=>startVocabTest(missed.length,missed);if(certificateEarned('vocabulary'))document.getElementById('viewVocabCertificate').onclick=()=>openCertificate('vocabulary');document.getElementById('testHome').onclick=renderDashboard
+}
+function certificateEarned(id){return Boolean(state.certificates&&state.certificates[id])}
+function checkCertificate(zone){
+  if(zone==='vocabulary')return false;const z=getCertificateArea(zone);if(!z)return false;if(!state.certificates)state.certificates={};const st=state.zoneStats[zone]||{},target=certificateTarget();if(!state.certificates[zone]&&(st.correct||0)>=target){const assisted=Math.min(target,st.assistedCorrect||0),independent=Math.min(target-assisted,st.independentCorrect||0),untracked=Math.max(0,target-assisted-independent);state.certificates[zone]={earnedAt:new Date().toISOString(),target,assistedCorrect:assisted,independentCorrect:independent,untrackedCorrect:untracked,assistOpens:(state.assistStats?.[zone]?.opened||0),assistanceRecorded:untracked===0};announce(`Certificate earned for ${z.title}.`);return true}return false
+}
+function certificateSupportText(record){
+  if(record.testCertificate){const assisted=record.assistedCorrect||0;return assisted?`The vocabulary test score was ${record.score} out of ${record.total}. The easy version was used on ${assisted} correct answer${assisted===1?'':'s'}.`:`The vocabulary test score was ${record.score} out of ${record.total}. All correct answers were completed using the original wording.`}
+  const total=record.target||certificateTarget();if(record.assistedCorrect===undefined&&record.independentCorrect===undefined)return 'Support use was not recorded when this certificate was earned.';const assisted=record.assistedCorrect||0,independent=record.independentCorrect||0,untracked=record.untrackedCorrect||0,opens=record.assistOpens||0;let useText=opens===0?'The simpler-question support was not opened in this learning area.':`The simpler-question support was opened for ${opens} ${opens===1?'question':'questions'} in this learning area.`;let successText=assisted===0?' None of the recorded successful checks used the easy version.':` The easy version was used on ${assisted} of the ${total} successful checks counted for this certificate.`;if(untracked>0)successText+=` Support use was not recorded for ${untracked} earlier ${untracked===1?'check':'checks'}.`;else if(assisted===0&&independent===total)successText=` All ${total} successful checks counted for this certificate were completed with the original wording.`;return useText+successText
+}
+function certificateSupportShort(id){const record=state.certificates?.[id];if(!record)return '';if(record.testCertificate)return `${record.percent}% test score · ${record.assistedCorrect||0} supported correct`;if(record.assistedCorrect===undefined)return 'Support record unavailable';const opens=record.assistOpens||0,n=record.assistedCorrect||0;if(opens===0)return 'Original wording used throughout';return `Easy support opened for ${opens} ${opens===1?'question':'questions'} · used on ${n} successful ${n===1?'check':'checks'}`}
+function certificateMarkup(id){
+  const z=getCertificateArea(id),record=state.certificates?.[id];if(!z||!record)return '';const achievement=record.testCertificate?`scored <strong>${record.score} out of ${record.total} (${record.percent}%)</strong> in the vocabulary test`:`demonstrated developing understanding through at least <strong>${record.target||certificateTarget()} successful skill checks</strong>`;
+  return `<section class="certificate-sheet" aria-label="Certificate for ${escapeHtml(z.title)}"><div class="certificate-kicker">Year 9 Design Thinking Mission Control</div><div class="certificate-seal">${z.icon}</div><h2>${record.testCertificate?'Vocabulary Test Certificate':'Learning Area Certificate'}</h2><p>This certificate recognises that</p><div class="certificate-name">${escapeHtml(state.student||'Student')}</div><p>has completed</p><div class="certificate-area">${escapeHtml(z.title)}</div><p>and ${achievement}.</p><div class="certificate-support"><strong>Learning support record</strong><br>${escapeHtml(certificateSupportText(record))}</div><div class="certificate-meta"><span><strong>Class:</strong> ${escapeHtml(state.className||'—')}</span><span><strong>Date earned:</strong> ${escapeHtml(certificateDate(id))}</span></div><p class="certificate-note">Practice achievement only — this certificate is not an official assessment grade, standard or credit.</p></section>`
+}
+function openCertificate(id){if(!certificateEarned(id)){alert('This certificate has not been unlocked yet.');return}const z=getCertificateArea(id);openModal(`${certificateMarkup(id)}<div class="button-row"><button class="btn btn-primary" id="printCertificateBtn">🖨 Print or save as PDF</button><button class="btn btn-ghost" id="closeCertificateBtn">Close</button></div>`);document.getElementById('printCertificateBtn').onclick=()=>printCertificate(id);document.getElementById('closeCertificateBtn').onclick=closeModal;announce(`Certificate opened for ${z.title}.`)}
+function printCertificate(id){const z=getCertificateArea(id),markup=certificateMarkup(id);if(!z||!markup)return;const win=window.open('','_blank','width=1050,height=760');if(!win){alert('The certificate window was blocked. Allow pop-ups for this page, then try again.');return}win.document.write(`<!DOCTYPE html><html lang="en-NZ"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(z.title)} Certificate</title><style>body{margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif;color:#172033;background:#eef1f7}.certificate-sheet{position:relative;overflow:hidden;border:10px double #5a45d6;border-radius:18px;padding:36px 38px;text-align:center;background:linear-gradient(145deg,#fff,#f7f4ff);min-height:520px;max-width:960px;margin:auto;box-sizing:border-box}.certificate-kicker{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#6b4eff}.certificate-sheet h2{font-size:2.7rem;margin:.25em 0;color:#34228e}.certificate-name{font-size:2.4rem;font-weight:900;border-bottom:2px solid #8b80c8;display:inline-block;min-width:60%;padding:6px 18px;margin:10px 0}.certificate-area{font-size:1.45rem;font-weight:900;color:#006f6b}.certificate-seal{width:82px;height:82px;margin:14px auto 6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6b4eff,#00a7a0);color:white;font-size:2.1rem}.certificate-support{max-width:760px;margin:18px auto 0;padding:12px 15px;border:2px solid #89c9c4;border-radius:14px;background:#eefaf8;font-size:.9rem;line-height:1.45}.certificate-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:18px;font-size:.92rem}.certificate-note{font-size:.78rem;color:#5a6477;margin-top:18px}@page{size:landscape;margin:10mm}@media print{body{background:white;padding:0}.certificate-sheet{max-width:none;min-height:170mm}}</style></head><body>${markup}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));<\/script></body></html>`);win.document.close()}
+function renderProgress(){
+  zones.forEach(z=>checkCertificate(z.id));const areas=certificateAreas(),summary=document.getElementById('summaryGrid'),acc=state.answered?Math.round(state.correct/state.answered*100):0,certCount=areas.filter(a=>certificateEarned(a.id)).length;summary.innerHTML=`<div class="summary-card"><small>Learning XP</small><h2>${state.xp}</h2></div><div class="summary-card"><small>Activities answered</small><h2>${state.answered}</h2></div><div class="summary-card"><small>Practice accuracy</small><h2>${acc}%</h2></div><div class="summary-card"><small>Best streak</small><h2>${state.bestStreak}</h2></div><div class="summary-card"><small>Vocabulary test best</small><h2>${state.vocabTests.bestPercent||0}%</h2></div><div class="summary-card"><small>Certificates earned</small><h2>${certCount} / ${areas.length}</h2></div>`;
+  const bg=document.getElementById('badgeGrid');bg.innerHTML='';zones.forEach(z=>{const got=state.badges.includes(z.badge);bg.innerHTML+=`<div class="badge ${got?'':'locked'}"><div class="badge-icon">${z.icon}</div><strong>${z.badge}</strong><p>${got?'Earned':'Keep practising'}</p></div>`});
+  const cg=document.getElementById('certificateGrid');cg.innerHTML='';const target=certificateTarget();areas.forEach(z=>{const st=state.zoneStats[z.id]||{},got=certificateEarned(z.id),isVocab=z.id==='vocabulary',status=got?'🏅 Certificate earned':isVocab?(state.vocabTests.attempts?`Best test: ${state.vocabTests.bestPercent}%`:'Take a vocabulary test'):`${Math.min(st.correct||0,target)} of ${target} successful checks`,card=document.createElement('article');card.className='certificate-card '+(got?'':'locked');card.innerHTML=`<div class="zone-icon">${z.icon}</div><h4>${escapeHtml(z.title)}</h4><div class="certificate-status">${status}</div>${got?`<small>${escapeHtml(certificateSupportShort(z.id))}</small>`:''}<button class="btn ${got?'btn-secondary':'btn-ghost'}" ${got?'':'disabled'}>${got?'View or print':'Locked'}</button>`;if(got)card.querySelector('button').onclick=()=>openCertificate(z.id);cg.appendChild(card)});
+  const missed=Object.entries(state.missed).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);document.getElementById('missedPanel').innerHTML=missed.length?missed.map(([id,n])=>`<p><strong>${id==='vocabulary'?'Vocabulary':(zones.find(z=>z.id===id)?.title||id)}:</strong> ${n} answer${n===1?'':'s'} to revisit</p>`).join(''):'<p>No missed skills recorded yet.</p>';save();show('progress')
+}
+function renderVocabulary(filter=''){
+  const status=document.getElementById('vocabTestStatus');if(status)status.innerHTML=vocabularyTestSummary();const grid=document.getElementById('vocabGrid');grid.innerHTML='';const found=vocab.filter(v=>(v.term+' '+v.definition+' '+v.example+' '+v.context).toLowerCase().includes(filter.toLowerCase()));found.forEach(v=>{const c=document.createElement('article');c.className='vocab-card';c.innerHTML=`<h3>${v.term}</h3><dl><dt>Meaning</dt><dd>${v.definition}</dd><dt>Example</dt><dd>${v.example}</dd><dt>Non-example</dt><dd>${v.non}</dd><dt>Related term</dt><dd>${v.related}</dd><dt>Use in context</dt><dd>${v.context}</dd></dl><button class="btn btn-ghost speak" style="margin-top:10px">🔊 Read this to me</button>`;c.querySelector('.speak').onclick=()=>speak(`${v.term}. ${v.definition}. Example: ${v.example}. In context: ${v.context}`);grid.appendChild(c)});if(!found.length)grid.innerHTML='<p>No vocabulary terms match that search.</p>'
+}
+function openHelp(){openModal(`<h2>How to play</h2><div class="summary-grid"><div class="summary-card"><strong>1. Choose</strong><p>Select an answer or build a sequence.</p></div><div class="summary-card"><strong>2. Check</strong><p>Read why the result is correct or not yet.</p></div><div class="summary-card"><strong>3. Improve</strong><p>Try a fresh situation using the same skill.</p></div></div><ul><li><strong>Easy support:</strong> changes the question and choices into shorter words and can read them aloud.</li><li><strong>Vocabulary test:</strong> choose 10, 20 or all words. A score of 80% or higher on at least 10 questions unlocks the practice certificate.</li><li><strong>Matching and sorting:</strong> use the menus or select an item, then its group.</li><li><strong>Keyboard:</strong> Tab moves, Enter or Space selects, Escape closes menus.</li><li><strong>Saving:</strong> progress stays only in this browser when local saving is enabled.</li></ul><p>Certificates record whether the simpler-question support was used. They are practice achievements, not official grades or credits.</p>`)}
+
+// Events
+document.getElementById('guidedBtn').onclick=()=>beginSession('guided');document.getElementById('mixedBtnStart').onclick=()=>beginSession('mixed');document.getElementById('rapidBtnStart').onclick=()=>beginSession('rapid');document.getElementById('vocabBtnStart').onclick=()=>beginSession('vocab');document.getElementById('vocabTestBtnStart').onclick=()=>beginSession('vocabTest');document.getElementById('missedBtnStart').onclick=startMissedPractice;document.getElementById('dashMixed').onclick=()=>openLengthModal('mixed');document.getElementById('dashRapid').onclick=()=>openLengthModal('rapid');document.getElementById('dashMissed').onclick=startMissedPractice;document.getElementById('vocabPracticeBtn').onclick=()=>startZone('vocabulary');document.getElementById('vocabTestBtn').onclick=()=>{if(!state.student){alert('Start a session and enter your name first.');show('start');return}openVocabTestModal()};document.getElementById('vocabSearch').oninput=e=>renderVocabulary(e.target.value);document.getElementById('helpBtn').onclick=openHelp;document.getElementById('settingsBtn').onclick=openSettingsGate;document.getElementById('soundBtn').onclick=()=>{state.settings.sound=!state.settings.sound;save();updateNav()};document.getElementById('fullBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();document.getElementById('menuBtn').onclick=()=>{const n=document.getElementById('navActions');n.classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',n.classList.contains('open'))};document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const d=b.dataset.nav;if(d==='dashboard')renderDashboard();if(d==='vocabulary'){renderVocabulary();show('vocabulary')}if(d==='progress')renderProgress()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();document.getElementById('navActions').classList.remove('open')}});document.addEventListener('click',e=>{const nav=document.getElementById('navActions'),btn=document.getElementById('menuBtn');if(!nav.contains(e.target)&&!btn.contains(e.target))nav.classList.remove('open')});
+if(state.student){document.getElementById('studentName').value=state.student;document.getElementById('studentClass').value=state.className;document.getElementById('partnerName').value=state.partner;document.getElementById('resumeBtn').classList.remove('hidden');document.getElementById('newBtn').classList.remove('hidden');document.getElementById('resumeBtn').onclick=renderDashboard;document.getElementById('newBtn').onclick=()=>{if(confirm('Start a new session? This will reset current progress and question history.')){const settings=state.settings;state=clone(DEFAULT);state.settings=settings;save();location.reload()}}}
+renderVocabulary();applyPreferences();updateNav();
+
+</script>
+</body>
+</html>
