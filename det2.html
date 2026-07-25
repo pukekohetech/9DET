@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Thinking Mission Studio — Year 9</title>
+<style>
+:root{
+  --ink:#344044;
+  --slate:#4d595b;
+  --slate-dark:#364144;
+  --blue:#9fb5bd;
+  --blue-dark:#6f8f99;
+  --orange:#cc652e;
+  --olive:#9ba482;
+  --sand:#a99d7d;
+  --paper:#f5f4f0;
+  --white:#ffffff;
+  --line:#d8dcda;
+  --success:#2e7659;
+  --warning:#9a6819;
+  --danger:#a23d39;
+  --purple:#745a8e;
+  --shadow:0 12px 30px rgba(37,49,52,.13);
+  --radius:18px;
+  --focus:0 0 0 4px rgba(204,101,46,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 5%,rgba(159,181,189,.24),transparent 30%),
+    radial-gradient(circle at 95% 90%,rgba(155,164,130,.22),transparent 32%),
+    var(--paper);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.45;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:var(--focus)}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:12px;top:-80px;z-index:1000;background:var(--ink);color:white;padding:10px 14px;border-radius:8px}
+.skip-link:focus{top:12px}
+
+/* Start screen */
+#startScreen{min-height:100vh;display:grid;place-items:center;padding:28px}
+.start-shell{width:min(1180px,100%);display:grid;grid-template-columns:1.08fr .92fr;background:rgba(255,255,255,.94);border:1px solid rgba(77,89,91,.14);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.start-visual{position:relative;min-height:640px;padding:44px;background:linear-gradient(155deg,var(--slate-dark),var(--slate) 58%,#667375);color:white;overflow:hidden}
+.start-visual::before,.start-visual::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.start-visual::before{width:310px;height:310px;right:-90px;top:-90px}
+.start-visual::after{width:190px;height:190px;left:-55px;bottom:-55px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:inherit;opacity:.86}
+.start-title{font-size:clamp(2.3rem,6vw,4.7rem);line-height:.95;margin:22px 0 12px;letter-spacing:-.045em;max-width:720px}
+.start-sub{font-size:1.35rem;max-width:580px;margin:0;color:#eef3f4}
+.motto{display:inline-block;margin-top:18px;border:1px solid rgba(255,255,255,.35);padding:9px 13px;border-radius:999px;font-weight:700;background:rgba(255,255,255,.08)}
+.studio-svg{display:block;width:100%;max-height:330px;margin-top:24px;filter:drop-shadow(0 15px 22px rgba(0,0,0,.18))}
+.start-form{padding:44px;display:flex;flex-direction:column;justify-content:center}
+.start-form h2{font-size:2rem;margin:0 0 6px}
+.start-form p{margin:0 0 22px;color:#5f696b}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-weight:800;font-size:.9rem}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid #bcc5c4;border-radius:12px;background:white;color:var(--ink)}
+.primary-btn,.secondary-btn,.ghost-btn,.danger-btn,.small-btn{
+  border:0;border-radius:12px;padding:12px 16px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.primary-btn{background:var(--orange);color:white;box-shadow:0 7px 16px rgba(204,101,46,.24)}
+.primary-btn:hover{transform:translateY(-2px)}
+.secondary-btn{background:var(--blue);color:#263538}
+.ghost-btn{background:#edf0ee;color:var(--ink);border:1px solid #d5dad8}
+.danger-btn{background:#f4dfdd;color:var(--danger);border:1px solid #e6b8b4}
+.small-btn{padding:8px 11px;background:#eef1ef;color:var(--ink);font-size:.88rem}
+.start-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.start-actions .primary-btn{grid-column:1/-1;font-size:1.05rem;padding:15px}
+.resume-note{margin-top:14px;padding:12px;border-radius:12px;background:#eef5f3;color:#355d50;font-size:.9rem}
+.privacy-note{margin-top:14px;font-size:.82rem;color:#6b7577}
+
+/* App shell */
+#appShell{min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(54,65,68,.96);backdrop-filter:blur(10px);color:white;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.brand-btn{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:white;font-weight:900;padding:5px 8px;border-radius:10px;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:var(--slate-dark);font-size:1.15rem}
+.top-progress{display:flex;align-items:center;gap:10px;min-width:220px;flex:1}
+.progress-track{height:9px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;flex:1;min-width:80px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),#e6a05b);border-radius:inherit;transition:width .35s ease}
+.top-stat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:.88rem;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:7px}
+.icon-btn{width:39px;height:39px;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:rgba(255,255,255,.08);color:white;display:grid;place-items:center;font-size:1rem}
+.student-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:7px 10px;border-radius:12px;max-width:190px}
+.student-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:.86rem}
+.mobile-menu-btn{display:none}
+
+main{width:min(1180px,calc(100% - 28px));margin:0 auto;padding:30px 0 60px}
+.hero-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:stretch;margin-bottom:24px}
+.hero-copy,.build-card{background:white;border:1px solid rgba(77,89,91,.14);border-radius:var(--radius);box-shadow:0 7px 22px rgba(42,53,56,.08)}
+.hero-copy{padding:30px;position:relative;overflow:hidden}
+.hero-copy::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;bottom:-90px;background:rgba(159,181,189,.24)}
+.hero-copy h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.02;margin:9px 0 12px;letter-spacing:-.03em}
+.hero-copy p{font-size:1.08rem;max-width:690px;color:#5d686a;margin:0 0 18px}
+.key-message{display:flex;flex-wrap:wrap;gap:10px}
+.key-pill{padding:8px 12px;border-radius:999px;background:#edf2f1;font-weight:800;font-size:.9rem}
+.key-pill.orange{background:#f9e8df;color:#8c421e}
+.build-card{padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.build-card h3{margin:0 0 4px}.build-card p{margin:0 0 10px;color:#657073;font-size:.88rem}
+.progress-build{width:min(330px,100%);height:auto}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 0 14px}
+.section-head h2{margin:0;font-size:1.55rem}.section-head p{margin:3px 0 0;color:#667174}
+.mode-actions{display:flex;flex-wrap:wrap;gap:8px}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.zone-card{position:relative;display:flex;flex-direction:column;min-height:220px;padding:20px;background:white;border:1px solid rgba(77,89,91,.14);border-radius:16px;box-shadow:0 6px 18px rgba(42,53,56,.07);transition:transform .16s ease,box-shadow .16s ease}
+.zone-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(42,53,56,.12)}
+.zone-card.locked{opacity:.55;filter:grayscale(.5)}
+.zone-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--zone-color,var(--blue));font-size:1.35rem;color:white;margin-bottom:12px}
+.zone-card h3{margin:0 0 5px;font-size:1.14rem}.zone-card p{margin:0 0 15px;color:#667174;font-size:.9rem;flex:1}
+.zone-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:800;color:#657073}
+.zone-bar{height:7px;background:#e7ebe9;border-radius:999px;overflow:hidden;margin:10px 0 12px}.zone-bar span{display:block;height:100%;background:var(--zone-color,var(--blue));width:0;border-radius:inherit}
+.badge-mini{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#edf1ef;color:#526064}
+.zone-card .primary-btn{margin-top:12px;width:100%}
+
+/* Activity */
+.activity-shell{max-width:920px;margin:0 auto}
+.activity-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.activity-head-left{display:flex;align-items:center;gap:12px}
+.back-btn{border:1px solid #d4dad8;background:white;border-radius:11px;padding:9px 12px;font-weight:800;color:var(--ink)}
+.activity-meta{font-size:.84rem;color:#687376}.activity-meta strong{color:var(--ink)}
+.activity-card{background:white;border:1px solid rgba(77,89,91,.14);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.activity-ribbon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px;background:linear-gradient(90deg,var(--slate-dark),var(--slate));color:white}
+.level-chip{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.15)}
+.activity-body{padding:28px}
+.context-box{padding:15px 17px;border-left:5px solid var(--blue-dark);background:#eef3f3;border-radius:0 12px 12px 0;margin-bottom:18px;color:#445154}
+.activity-prompt{font-size:clamp(1.35rem,3vw,2rem);line-height:1.18;margin:0 0 20px;letter-spacing:-.02em}
+.key-term-row{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 18px}
+.term-tag{font-size:.78rem;font-weight:800;padding:5px 8px;border-radius:999px;background:#f1ede7;color:#6b563f}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer-btn{position:relative;display:flex;align-items:flex-start;gap:11px;text-align:left;padding:16px;border:2px solid #dce1df;border-radius:14px;background:white;color:var(--ink);font-weight:700;min-height:68px}
+.answer-btn:hover{border-color:var(--blue-dark);background:#f7faf9}.answer-btn.selected{border-color:var(--orange);background:#fff5ef}
+.answer-letter{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#edf1ef;display:grid;place-items:center;font-weight:900}
+.multi-list{display:grid;gap:10px}
+.check-option{display:flex;align-items:flex-start;gap:11px;padding:14px;border:2px solid #dce1df;border-radius:13px;background:white;font-weight:700}
+.check-option:has(input:checked){border-color:var(--orange);background:#fff5ef}.check-option input{margin-top:4px;transform:scale(1.2)}
+.submit-row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.match-col{display:grid;gap:9px;align-content:start}.match-col h3{font-size:.88rem;text-transform:uppercase;letter-spacing:.08em;color:#6c7779;margin:0 0 3px}
+.match-btn{padding:13px 14px;border:2px solid #dce1df;border-radius:12px;background:white;text-align:left;font-weight:750;color:var(--ink);min-height:54px}
+.match-btn.active{border-color:var(--orange);background:#fff2e9}.match-btn.used{border-color:var(--success);background:#edf7f2}
+.match-summary{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.match-chip{padding:7px 9px;border-radius:9px;background:#edf5f2;color:#385d50;font-size:.82rem;font-weight:800}
+
+.order-list{display:grid;gap:10px}.order-item{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:12px;border:2px solid #dce1df;border-radius:13px;background:white}.order-number{width:34px;height:34px;border-radius:10px;background:var(--slate);color:white;display:grid;place-items:center;font-weight:900}.order-controls{display:flex;gap:5px}.order-controls button{width:34px;height:34px;border:1px solid #d2d8d6;border-radius:9px;background:#eef1ef;color:var(--ink);font-weight:900}
+.categorise-list{display:grid;gap:10px}.cat-row{display:grid;grid-template-columns:1fr minmax(180px,.45fr);gap:12px;align-items:center;padding:12px 14px;border:2px solid #dce1df;border-radius:13px}.cat-row select{padding:10px;border:1px solid #bdc7c4;border-radius:10px;background:white}
+
+.feedback{margin-top:18px;padding:17px;border-radius:14px;border:1px solid transparent;animation:feedbackIn .22s ease}
+.feedback.correct{background:#edf7f2;border-color:#b7dacb;color:#285d48}.feedback.wrong{background:#fff4e9;border-color:#ebc99e;color:#734d18}
+.feedback h3{margin:0 0 5px;font-size:1.08rem}.feedback p{margin:4px 0}.feedback .hint{font-weight:800}
+.feedback-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:13px}
+@keyframes feedbackIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.completion-card{max-width:760px;margin:25px auto;background:white;border-radius:22px;padding:34px;box-shadow:var(--shadow);text-align:center}.completion-icon{width:94px;height:94px;margin:0 auto 15px;border-radius:28px;background:linear-gradient(145deg,var(--orange),#e89d5a);color:white;display:grid;place-items:center;font-size:2.8rem;transform:rotate(-3deg)}.completion-card h2{font-size:2rem;margin:0 0 8px}.completion-card p{color:#667174}.completion-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat-box{padding:14px;border-radius:13px;background:#eef2f1}.stat-box strong{display:block;font-size:1.4rem}.stat-box span{font-size:.8rem;color:#687376;font-weight:800}
+
+/* Rapid fire */
+.rapid-shell{max-width:850px;margin:0 auto}.rapid-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.timer{font-size:1.5rem;font-weight:900;padding:8px 13px;border-radius:12px;background:var(--slate-dark);color:white}.rapid-score{font-weight:900}.rapid-feedback{min-height:30px;margin-top:10px;font-weight:800;text-align:center}
+
+/* Modals and toast */
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(30,39,41,.58);display:grid;place-items:center;padding:18px}
+.modal{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;background:white;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 20px;background:white;border-bottom:1px solid #e0e4e2}.modal-head h2{margin:0;font-size:1.35rem}.close-btn{width:38px;height:38px;border:0;border-radius:10px;background:#eef1ef;font-size:1.15rem}
+.modal-body{padding:20px}.modal-foot{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;background:white;border-top:1px solid #e0e4e2}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting-card{padding:14px;border:1px solid #dbe0de;border-radius:13px}.setting-card label{font-weight:800}.setting-card p{font-size:.82rem;color:#6b7678;margin:4px 0 9px}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.toggle-row input{width:20px;height:20px}.zone-checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.zone-checks label{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.88rem}
+.vocab-tools{display:flex;gap:8px;margin-bottom:14px}.vocab-tools input{flex:1;padding:11px 12px;border:1px solid #bdc6c4;border-radius:11px}.vocab-list{display:grid;gap:10px}.vocab-item{padding:14px;border:1px solid #dbe0de;border-radius:13px}.vocab-item h3{margin:0 0 5px}.vocab-item p{margin:4px 0;color:#526064}.vocab-item .non-example{color:#795452}.speak-btn{float:right;border:0;background:#eef2f1;border-radius:9px;padding:7px 9px}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.help-card{padding:15px;border:1px solid #dbe0de;border-radius:13px}.help-card h3{margin:0 0 6px}.help-card p{margin:0;color:#657073;font-size:.9rem}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice-btn{padding:16px;border:2px solid #dce1df;border-radius:13px;background:white;text-align:left;font-weight:800}.choice-btn:hover{border-color:var(--orange)}
+.toast{position:fixed;right:18px;bottom:18px;z-index:400;max-width:360px;padding:14px 17px;background:var(--slate-dark);color:white;border-radius:13px;box-shadow:var(--shadow);transform:translateY(120px);opacity:0;transition:.25s ease}.toast.show{transform:none;opacity:1}
+
+/* Print */
+#printArea{display:none}
+@media print{
+  body{background:white!important;color:black}
+  #startScreen,#appShell,.modal-backdrop,.toast{display:none!important}
+  #printArea{display:block!important;padding:20mm;font-family:Arial,sans-serif}
+  .print-title{border-bottom:3px solid #555;padding-bottom:10px}.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.print-card{border:1px solid #999;padding:10px;border-radius:8px}.print-list li{margin:4px 0}
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .start-shell{grid-template-columns:1fr}.start-visual{min-height:auto;padding:32px}.studio-svg{max-height:260px}.start-form{padding:32px}
+  .hero-panel{grid-template-columns:1fr}.zone-grid{grid-template-columns:repeat(2,1fr)}
+  .top-progress{display:none}.student-chip{margin-left:auto}.top-stat.optional{display:none}
+  .settings-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  #startScreen{padding:0}.start-shell{border-radius:0;min-height:100vh}.start-visual{padding:26px 22px}.start-title{font-size:2.65rem}.start-form{padding:26px 22px}.field-grid,.start-actions{grid-template-columns:1fr}.start-actions .primary-btn{grid-column:auto}
+  .topbar{padding:8px 10px}.brand-btn .brand-text{display:none}.student-chip{display:none}.top-actions{position:fixed;right:10px;top:58px;background:var(--slate-dark);padding:8px;border-radius:12px;box-shadow:var(--shadow);display:none;flex-direction:column}.top-actions.open{display:flex}.mobile-menu-btn{display:grid}.top-stat{font-size:.8rem}
+  main{width:min(100% - 18px,1180px);padding-top:18px}.hero-copy{padding:22px}.build-card{padding:15px}.section-head{align-items:flex-start;flex-direction:column}.zone-grid{grid-template-columns:1fr}.zone-card{min-height:190px}
+  .activity-body{padding:20px 16px}.option-grid{grid-template-columns:1fr}.match-board{grid-template-columns:1fr}.match-summary{grid-column:auto}.cat-row{grid-template-columns:1fr}.completion-stats{grid-template-columns:1fr}.help-grid{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}.zone-checks{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}}
+body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+<div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+<section id="startScreen" aria-labelledby="startTitle">
+  <div class="start-shell">
+    <div class="start-visual">
+      <div class="eyebrow">Year 9 Design &amp; Technology</div>
+      <h1 class="start-title" id="startTitle">Design Thinking Mission Studio</h1>
+      <p class="start-sub">A people-first challenge game about how designers understand, define, imagine, model, test and improve.</p>
+      <div class="motto">Design for people. Learn by doing.</div>
+      <svg class="studio-svg" viewBox="0 0 760 340" role="img" aria-label="Animated design thinking cycle showing five steps">
+        <defs>
+          <filter id="softShadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".24"/></filter>
+        </defs>
+        <g filter="url(#softShadow)">
+          <path d="M120 170 C145 55 285 18 380 70" fill="none" stroke="#9fb5bd" stroke-width="18" stroke-linecap="round"/>
+          <path d="M380 70 C510 20 640 90 638 194" fill="none" stroke="#cc652e" stroke-width="18" stroke-linecap="round"/>
+          <path d="M638 194 C630 300 492 330 386 280" fill="none" stroke="#9ba482" stroke-width="18" stroke-linecap="round"/>
+          <path d="M386 280 C260 335 122 275 120 170" fill="none" stroke="#a99d7d" stroke-width="18" stroke-linecap="round"/>
+        </g>
+        <g font-family="Arial" text-anchor="middle" font-weight="700">
+          <g class="float-step"><circle cx="124" cy="167" r="53" fill="#9fb5bd"/><text x="124" y="163" fill="#273538" font-size="20">1</text><text x="124" y="188" fill="#273538" font-size="13">EMPATHISE</text></g>
+          <g class="float-step"><circle cx="291" cy="68" r="53" fill="#fff"/><text x="291" y="64" fill="#364144" font-size="20">2</text><text x="291" y="89" fill="#364144" font-size="13">DEFINE</text></g>
+          <g class="float-step"><circle cx="515" cy="72" r="53" fill="#cc652e"/><text x="515" y="68" fill="#fff" font-size="20">3</text><text x="515" y="93" fill="#fff" font-size="13">IDEATE</text></g>
+          <g class="float-step"><circle cx="632" cy="219" r="53" fill="#9ba482"/><text x="632" y="215" fill="#fff" font-size="20">4</text><text x="632" y="240" fill="#fff" font-size="13">PROTOTYPE</text></g>
+          <g class="float-step"><circle cx="370" cy="278" r="53" fill="#a99d7d"/><text x="370" y="274" fill="#fff" font-size="20">5</text><text x="370" y="299" fill="#fff" font-size="13">TEST</text></g>
+        </g>
+        <g transform="translate(270 138)">
+          <rect x="0" y="0" width="220" height="80" rx="18" fill="#364144" stroke="rgba(255,255,255,.5)"/>
+          <text x="110" y="34" fill="#fff" font-family="Arial" font-weight="800" text-anchor="middle" font-size="18">PROCESS &gt; PERFECTION</text>
+          <text x="110" y="58" fill="#dce6e8" font-family="Arial" text-anchor="middle" font-size="13">Test → Improve → Test again</text>
+        </g>
+      </svg>
+    </div>
+    <div class="start-form">
+      <div class="eyebrow" style="color:var(--orange)">Enter the studio</div>
+      <h2>Ready to think like a designer?</h2>
+      <p>This game builds the knowledge behind your classwork. Your official drawings, evidence and project work stay in the place your teacher has directed.</p>
+      <div class="field-grid">
+        <div class="field"><label for="studentName">Student name</label><input id="studentName" autocomplete="name" maxlength="40" placeholder="Your name"></div>
+        <div class="field"><label for="className">Class</label><input id="className" maxlength="30" placeholder="e.g. 9DET"></div>
+      </div>
+      <div class="field"><label for="partnerName">Partner name <span style="font-weight:400">(optional)</span></label><input id="partnerName" maxlength="40" placeholder="Leave blank for solo practice"></div>
+      <div class="start-actions">
+        <button class="primary-btn" id="startGuidedBtn">Start Guided Learning</button>
+        <button class="secondary-btn" id="startMixedBtn">Mixed Challenge</button>
+        <button class="ghost-btn" id="startVocabBtn">Vocabulary Practice</button>
+        <button class="ghost-btn" id="startNewBtn">Start New Session</button>
+        <button class="secondary-btn hidden" id="resumeBtn">Resume Previous Session</button>
+      </div>
+      <div id="resumeNote" class="resume-note hidden"></div>
+      <div class="privacy-note">Progress is stored only in this browser using local storage. Nothing is sent online.</div>
+    </div>
+  </div>
+</section>
+
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <button class="brand-btn" id="homeBtn" aria-label="Go to learning zone dashboard"><span class="brand-mark">✦</span><span class="brand-text">Design Thinking Studio</span></button>
+    <div class="top-progress" aria-label="Overall progress"><div class="progress-track"><div class="progress-fill" id="topProgressFill"></div></div><span id="topProgressText" class="top-stat">0%</span></div>
+    <div class="top-stat"><span aria-hidden="true">⚡</span><span id="xpText">0 XP</span></div>
+    <div class="top-stat optional"><span aria-hidden="true">🔥</span><span id="streakText">0</span></div>
+    <div class="student-chip"><span aria-hidden="true">👤</span><span id="studentChipText"></span></div>
+    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="top-actions" id="topActions" aria-label="App tools">
+      <button class="icon-btn" id="mixedBtn" title="Mixed Challenge" aria-label="Mixed Challenge">✣</button>
+      <button class="icon-btn" id="rapidBtn" title="Rapid Fire" aria-label="Rapid Fire">⏱</button>
+      <button class="icon-btn" id="missedBtn" title="Practise missed skills" aria-label="Practise missed skills">↺</button>
+      <button class="icon-btn" id="vocabBtn" title="Vocabulary reference" aria-label="Vocabulary reference">Aa</button>
+      <button class="icon-btn" id="helpBtn" title="Help" aria-label="Help">?</button>
+      <button class="icon-btn" id="soundBtn" title="Mute sound" aria-label="Mute sound">🔊</button>
+      <button class="icon-btn" id="fullscreenBtn" title="Full screen" aria-label="Toggle full screen">⛶</button>
+      <button class="icon-btn" id="settingsBtn" title="Teacher settings" aria-label="Teacher settings">⚙</button>
+    </nav>
+  </header>
+  <main id="mainContent" tabindex="-1"></main>
+</div>
+
+<div id="modalLayer"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+
+const APP_KEY = 'designThinkingMissionStudio_v1';
+const LEVELS = ['foundation','developing','challenge'];
+const LEVEL_NAMES = {foundation:'Foundation',developing:'Developing',challenge:'Challenge'};
+const STEP_DATA = [
+  {id:'empathise',name:'Empathise',short:'Understand the user',actions:['watch users','ask questions','listen carefully','observe problems','collect evidence'],colour:'#9fb5bd'},
+  {id:'define',name:'Define',short:'Clearly explain the problem',actions:['identify who has the problem','explain why it matters','write a clear problem statement','use evidence to frame the need'],colour:'#6f8f99'},
+  {id:'ideate',name:'Ideate',short:'Think of lots of ideas',actions:['brainstorm','sketch many possibilities','delay judging','build on ideas','look for variety'],colour:'#cc652e'},
+  {id:'prototype',name:'Prototype',short:'Make a quick model',actions:['use cardboard','use paper','make a simple drawing','build a rough model','test one idea quickly'],colour:'#9ba482'},
+  {id:'test',name:'Test',short:'Let users try it',actions:['collect user feedback','observe what happens','record improvements','compare results','decide what to change'],colour:'#a99d7d'}
+];
+
+const ZONES = [
+  {id:'process',title:'The 5-Step Mission',desc:'Recognise the steps, purposes and order of design thinking.',icon:'↻',colour:'#667f88',badge:'Process Pathfinder'},
+  {id:'empathy',title:'Empathy Detective',desc:'Watch, ask and listen so decisions are based on people, not guesses.',icon:'◉',colour:'#9fb5bd',badge:'Empathy Detective'},
+  {id:'define',title:'Problem Framer',desc:'Turn evidence into a clear explanation of who needs what and why.',icon:'＋',colour:'#6f8f99',badge:'Problem Framer'},
+  {id:'ideate',title:'Idea Arcade',desc:'Generate many possibilities before judging or choosing.',icon:'✦',colour:'#cc652e',badge:'Idea Explorer'},
+  {id:'prototype',title:'Prototype Workshop',desc:'Choose quick models that answer useful design questions.',icon:'▱',colour:'#9ba482',badge:'Prototype Planner'},
+  {id:'test',title:'Test & Iterate Lab',desc:'Use trials and feedback to improve, then test again.',icon:'✓',colour:'#a99d7d',badge:'Iteration Engineer'},
+  {id:'evidence',title:'Evidence Vault',desc:'Separate useful evidence from guesses and unsupported opinions.',icon:'▥',colour:'#8e9b77',badge:'Evidence Expert'},
+  {id:'mistakes',title:'Mistake Detective',desc:'Catch guessing, first-idea thinking and ignored feedback.',icon:'?',colour:'#b8663e',badge:'Mistake Detective'},
+  {id:'showdown',title:'Design Thinking Showdown',desc:'Use the whole process to solve unfamiliar design situations.',icon:'★',colour:'#745a8e',badge:'People-First Designer'}
+];
+
+const VOCAB = [
+  {term:'Design thinking',definition:'A people-focused way to solve problems by learning, making, testing and improving.',example:'A class observes crowded bag hooks, explores several ideas, models one and tests it.',non:'Choosing a product immediately without learning about users.',related:'Empathise, iteration'},
+  {term:'Empathise',definition:'Understand the user by watching, asking questions and listening.',example:'Observing where students place bags when all hooks are full.',non:'Assuming every student wants the same solution.',related:'User, evidence'},
+  {term:'Define',definition:'Clearly explain who has the problem, what they need and why it matters.',example:'Students need a safer bag-storage option because the hooks are crowded.',non:'Build a metal locker.',related:'Problem statement, evidence'},
+  {term:'Ideate',definition:'Generate lots of possible ideas before judging or choosing.',example:'Sketching twelve different ways to store bags.',non:'Drawing one idea and refusing to consider alternatives.',related:'Brainstorm, sketch'},
+  {term:'Prototype',definition:'A quick model, drawing or mock-up used to explore and learn about an idea.',example:'A cardboard model used to check whether shelves are easy to reach.',non:'A perfect final product presented only for display.',related:'Model, test'},
+  {term:'Test',definition:'Let users try an idea or model, observe what happens and collect feedback.',example:'Students use a mock-up and explain which parts are awkward.',non:'The designer looking at the model alone and saying it is fine.',related:'Feedback, evidence'},
+  {term:'Iteration',definition:'Repeating a cycle of testing, improving and testing again.',example:'Move a handle, retest it, then change its shape after new feedback.',non:'Keeping the first version even when evidence shows a problem.',related:'Improve, refinement'},
+  {term:'Evidence',definition:'Information that helps support a design decision.',example:'Photos, sketches, user feedback and testing results.',non:'A random guess with no observation or test.',related:'Feedback, results'},
+  {term:'User',definition:'A person who uses or is directly affected by the design.',example:'Students who use a classroom bag-storage system.',non:'An imaginary person added only to make a story sound interesting.',related:'Empathise, needs'},
+  {term:'Feedback',definition:'Information from users or testing about what works and what could improve.',example:'The handle is easy to grip but is too close to the edge.',non:'It is cool.',related:'Test, evidence'},
+  {term:'Brainstorm',definition:'Generate many ideas quickly without judging them too early.',example:'A group records every storage idea for four minutes before sorting them.',non:'Rejecting ideas as soon as they are suggested.',related:'Ideate, no judging'},
+  {term:'Problem statement',definition:'A clear description of the user, their need and why the need matters.',example:'Year 9 students need a quicker way to organise tools because lesson time is being lost.',non:'Make a red tool trolley.',related:'Define, user'},
+  {term:'Misconception',definition:'An idea that seems reasonable but is not accurate.',example:'Believing a prototype must look perfect before it can be tested.',non:'Changing an idea after useful evidence.',related:'Mistake, learning'},
+  {term:'Process',definition:'A connected series of actions used to reach an outcome.',example:'Empathise, define, ideate, prototype, test and repeat.',non:'A single untested idea.',related:'Design thinking, iteration'}
+];
+
+const SCENARIOS = [
+  {place:'a Year 9 classroom',users:'students',problem:'bags block the walkway',need:'store bags without crowding the floor'},
+  {place:'the technology room',users:'students',problem:'small tools are difficult to find quickly',need:'organise shared tools clearly'},
+  {place:'the school library',users:'students',problem:'quiet workspaces fill up at lunchtime',need:'find flexible places for focused work'},
+  {place:'a school courtyard',users:'students',problem:'lunch rubbish blows away on windy days',need:'dispose of rubbish more reliably'},
+  {place:'an art room',users:'students',problem:'wet paintings are damaged while drying',need:'keep drying work separated and safe'},
+  {place:'a junior classroom',users:'younger learners',problem:'water bottles fall from crowded shelves',need:'store bottles where they are easy to reach'},
+  {place:'a sports shed',users:'student teams',problem:'balls roll into walkways',need:'store equipment so it stays organised'},
+  {place:'a community garden',users:'volunteers',problem:'labels become unreadable in rain',need:'identify plants in changing weather'},
+  {place:'a bus waiting area',users:'travellers',problem:'people cannot see arrival information from every seat',need:'view useful information more easily'},
+  {place:'a cafeteria',users:'students',problem:'trays pile up at the return station',need:'return trays without creating a queue'},
+  {place:'a music room',users:'musicians',problem:'instrument cases block doorways',need:'store cases away from exits'},
+  {place:'a school entrance',users:'visitors',problem:'directions to offices are unclear',need:'find important locations without asking for help'}
+];
+const NAMES = ['Aroha','Mason','Leilani','Theo','Hana','Noah','Sione','Mia','Wiremu','Sofia','Caleb','Anahera','Lucas','Ruby','Tama','Isla'];
+const PROTOTYPE_QUESTIONS = [
+  {question:'whether users can reach every shelf',best:'a full-size cardboard mock-up of the shelf positions',wrong:['a colour mood board','a finished metal cabinet','a list of favourite colours'],limit:'It can test reach and layout, but not prove final material strength.'},
+  {question:'which handle shape feels easiest to grip',best:'several simple foam or cardboard handle shapes',wrong:['one polished poster','a written guess','a final product made before feedback'],limit:'It can compare comfort, but results depend on who tests it.'},
+  {question:'whether the sign can be read from across the room',best:'a full-size paper print placed at the intended distance',wrong:['a tiny sketch in a notebook','a list of possible fonts','a model hidden on a desk'],limit:'It can test visibility in that setting, but not every lighting condition.'},
+  {question:'whether equipment fits inside a storage idea',best:'a quick cardboard model at an appropriate scale',wrong:['a colour palette','a slogan','a photograph of unrelated storage'],limit:'It can test space and arrangement, but not long-term durability.'},
+  {question:'which bag-hook position causes the least crowding',best:'a temporary full-size layout marked on the wall',wrong:['a perfect rendered drawing only','a popularity vote with no trial','a final permanent installation'],limit:'It can compare positions, but the trial should include realistic users and bags.'},
+  {question:'how users move through a tray-return area',best:'a taped floor layout and moveable cardboard stations',wrong:['a logo design','a single written opinion','a tiny decorative model'],limit:'It can reveal movement patterns, but busy times may produce different evidence.'},
+  {question:'whether a page layout guides the eye clearly',best:'several low-detail paper layout mock-ups',wrong:['one finished poster with no alternatives','a timber model','a list of colours only'],limit:'It can compare visual organisation, but not prove how every audience will respond.'}
+];
+const EVIDENCE_ITEMS = [
+  {text:'A photo showing where bags collect during lunch',kind:'Evidence',why:'It records what is happening in the real situation.'},
+  {text:'Three users say the top shelf is difficult to reach',kind:'Evidence',why:'It is direct user feedback connected to the design.'},
+  {text:'The prototype tipped twice during five realistic trials',kind:'Evidence',why:'It is a recorded testing result.'},
+  {text:'A labelled sketch showing changes after a trial',kind:'Evidence',why:'It records design thinking and improvement.'},
+  {text:'I just know everyone will like it',kind:'Guess',why:'It is an unsupported assumption.'},
+  {text:'My first idea must be the best because it came first',kind:'Guess',why:'Order does not prove quality.'},
+  {text:'The user did not complain, so nothing needs changing',kind:'Guess',why:'Silence is not enough evidence of success.'},
+  {text:'A timed observation shows the queue lasts four minutes',kind:'Evidence',why:'It records measurable information about the problem.'},
+  {text:'A class vote says blue is popular',kind:'Limited evidence',why:'It may support a colour choice, but not whether the design solves the main problem.'},
+  {text:'The designer says the model looks strong',kind:'Guess',why:'Appearance alone does not prove performance.'}
+];
+const MISTAKES = [
+  {name:'Guessing',scenario:'The group decides what users need without watching or asking anyone.',fix:'Talk to users, observe the situation and collect evidence.',effect:'The solution may address the wrong problem.'},
+  {name:'Choosing the first idea',scenario:'The group draws one idea and immediately starts making it.',fix:'Sketch and brainstorm several possibilities before selecting.',effect:'Promising alternatives are never explored.'},
+  {name:'Ignoring feedback',scenario:'Users struggle with the model, but the group keeps it unchanged.',fix:'Record the feedback, decide what it means and improve the design.',effect:'Known problems remain in the next version.'}
+];
+
+const defaultState = () => ({
+  version:1,
+  studentName:'',className:'',partnerName:'',
+  xp:0,streak:0,badges:[],toolbox:[],
+  zoneStats:Object.fromEntries(ZONES.map(z=>[z.id,{correct:0,attempted:0,completed:false,best:0}])),
+  skillStats:{},missedSkills:{},questionHistory:[],mistakeCounts:{},
+  currentZone:'process',currentMode:'dashboard',
+  bestMixed:0,bestRapid:0,
+  settings:{maxLevel:'challenge',questionsPerZone:5,locked:false,rapid:true,sound:true,animations:true,reducedMotion:false,xp:true,badges:true,saveProgress:true,startingZone:'process',enabledZones:ZONES.map(z=>z.id),pin:''}
+});
+let state = defaultState();
+let currentActivity = null;
+let run = null;
+let rapidTimer = null;
+let audioCtx = null;
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const shuffle = arr => {const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const sample = (arr,n) => shuffle(arr).slice(0,n);
+const clamp = (n,min,max)=>Math.min(max,Math.max(min,n));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const announce = text => {const el=$('#liveRegion');el.textContent='';setTimeout(()=>el.textContent=text,20);};
+const allowedLevels = () => LEVELS.slice(0,LEVELS.indexOf(state.settings.maxLevel)+1);
+const randomLevel = () => pick(allowedLevels());
+const formatSkill = s => String(s||'').replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
+
+function saveState(){
+  if(!state.settings.saveProgress) return;
+  try{localStorage.setItem(APP_KEY,JSON.stringify(state));}catch(e){showToast('Progress could not be saved in this browser.');}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(APP_KEY);
+    if(!raw)return false;
+    const saved=JSON.parse(raw);
+    const fresh=defaultState();
+    state={...fresh,...saved,settings:{...fresh.settings,...saved.settings},zoneStats:{...fresh.zoneStats,...saved.zoneStats}};
+    for(const z of ZONES) if(!state.zoneStats[z.id])state.zoneStats[z.id]=fresh.zoneStats[z.id];
+    return !!state.studentName;
+  }catch(e){return false;}
+}
+function resetStudent(keepSettings=true){
+  const settings=keepSettings?state.settings:defaultState().settings;
+  state=defaultState();state.settings=settings;saveState();
+}
+function setReducedMotion(){document.body.classList.toggle('reduced-motion',!!state.settings.reducedMotion)}
+function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)}
+function fingerprint(obj){
+  const base=[obj.zone,obj.skill,obj.level,obj.type,obj.prompt,obj.context||'',obj.key||'',obj.correct||'',Array.isArray(obj.answers)?[...obj.answers].sort().join('~'):'',obj.pairs?obj.pairs.map(p=>p.left+'='+p.right).sort().join('~'):'',obj.order?obj.order.join('~'):'',obj.cards?obj.cards.map(c=>c.text+'='+c.category).sort().join('~'):''].join('|');
+  return hashString(base);
+}
+function registerActivity(activity){
+  activity.fingerprint=fingerprint(activity);
+  if(state.questionHistory.includes(activity.fingerprint))return false;
+  state.questionHistory.push(activity.fingerprint);
+  if(state.questionHistory.length>2500)state.questionHistory=state.questionHistory.slice(-2200);
+  saveState();return true;
+}
+
+function makeMCQ({zone,skill,level=randomLevel(),prompt,context='',correct,wrong,explanation,hint,keyTerms=[]}){
+  const answers=shuffle([correct,...wrong.slice(0,3)]);
+  return {zone,skill,level,type:'mcq',prompt,context,answers,correct,explanation,hint,keyTerms,key:prompt+'|'+context+'|'+correct};
+}
+function makeMulti({zone,skill,level=randomLevel(),prompt,context='',answers,correct,explanation,hint,keyTerms=[]}){
+  return {zone,skill,level,type:'multi',prompt,context,answers:shuffle(answers),correct:[...correct],explanation,hint,keyTerms,key:prompt+'|'+context+'|'+[...correct].sort().join('~')};
+}
+function makeMatch({zone,skill,level=randomLevel(),prompt,context='',pairs,explanation,hint,keyTerms=[]}){
+  return {zone,skill,level,type:'match',prompt,context,pairs:shuffle(pairs),explanation,hint,keyTerms,key:prompt+'|'+context+'|'+pairs.map(p=>p.left+'='+p.right).sort().join('~')};
+}
+function makeSequence({zone,skill,level=randomLevel(),prompt,context='',order,explanation,hint,keyTerms=[]}){
+  return {zone,skill,level,type:'sequence',prompt,context,order:[...order],items:shuffle(order),explanation,hint,keyTerms,key:prompt+'|'+context+'|'+order.join('~')};
+}
+function makeCategorise({zone,skill,level=randomLevel(),prompt,context='',cards,categories,explanation,hint,keyTerms=[]}){
+  return {zone,skill,level,type:'categorise',prompt,context,cards:shuffle(cards),categories,explanation,hint,keyTerms,key:prompt+'|'+context+'|'+cards.map(c=>c.text+'='+c.category).sort().join('~')};
+}
+
+function generateProcess(skill){
+  const selected=skill||pick(['identifyStep','stepPurpose','sequence','missing','processIdea']);
+  if(selected==='identifyStep'){
+    const step=pick(STEP_DATA),action=pick(step.actions);
+    return makeMCQ({zone:'process',skill:selected,prompt:`Which design-thinking step best matches: “${action}”?`,context:pick(['A team is beginning a new classroom design challenge.','A fictional design group is deciding what to do next.','The class wants to avoid guessing.']),correct:step.name,wrong:sample(STEP_DATA.filter(s=>s.id!==step.id).map(s=>s.name),3),explanation:`${step.name} is the step where designers ${step.short.toLowerCase()}. The action “${action}” belongs there.`,hint:`Think about the main purpose of each of the five steps.`,keyTerms:[step.name]});
+  }
+  if(selected==='stepPurpose'){
+    const step=pick(STEP_DATA),wrong=sample(STEP_DATA.filter(s=>s.id!==step.id).map(s=>s.short),3);
+    return makeMCQ({zone:'process',skill:selected,prompt:`What is the main purpose of ${step.name}?`,correct:step.short,wrong,explanation:`${step.name} means: ${step.short}.`,hint:'Match the name of the step to what designers are trying to learn or do.',keyTerms:[step.name]});
+  }
+  if(selected==='sequence'){
+    const variants=['Arrange the five design-thinking steps in their usual starting sequence.','Put the people-first design process in order.','A new challenge begins. What is the sensible order for the five main steps?'];
+    return makeSequence({zone:'process',skill:selected,prompt:pick(variants),order:STEP_DATA.map(s=>s.name),explanation:'A common starting sequence is Empathise → Define → Ideate → Prototype → Test. Designers often loop back when new evidence appears.',hint:'Start by understanding people before defining the problem.',keyTerms:['Design thinking','Iteration']});
+  }
+  if(selected==='missing'){
+    const idx=1+Math.floor(Math.random()*3),missing=STEP_DATA[idx];
+    const shown=STEP_DATA.map((s,i)=>i===idx?'?':s.name).join(' → ');
+    return makeMCQ({zone:'process',skill:selected,prompt:`Which step is missing?`,context:shown,correct:missing.name,wrong:sample(STEP_DATA.filter(s=>s.id!==missing.id).map(s=>s.name),3),explanation:`${missing.name} belongs between ${STEP_DATA[idx-1].name} and ${STEP_DATA[idx+1].name} in this sequence.`,hint:'Look at the steps immediately before and after the gap.',keyTerms:[missing.name]});
+  }
+  const statements=[
+    {correct:'Design thinking focuses on learning and improving, not being perfect immediately.',wrong:['Design thinking means the first idea must be perfect.','Design thinking avoids talking to users.','Design thinking finishes before any testing.']},
+    {correct:'The process helps designers avoid guessing by gathering evidence.',wrong:['The process makes evidence unnecessary.','The process is only for decorating products.','The process works best when feedback is ignored.']},
+    {correct:'A designer may return to an earlier step when testing reveals something new.',wrong:['Every step may be used only once.','Testing is always the final action.','A prototype should never change.']},
+    {correct:'Process matters because each trial can improve the next decision.',wrong:['Only the final appearance matters.','The process is wasted time.','Users should be involved only after everything is finished.']}
+  ];
+  const item=pick(statements);
+  return makeMCQ({zone:'process',skill:selected,level:pick(['foundation','developing']),prompt:'Which statement best explains design thinking?',correct:item.correct,wrong:item.wrong,explanation:item.correct,hint:'Look for the answer that includes learning, people, evidence or improvement.',keyTerms:['Design thinking','Process']});
+}
+
+function generateEmpathy(skill){
+  const selected=skill||pick(['bestAction','evidenceSelect','matchMethods','studentView','guessOrLearn']);
+  const sc=pick(SCENARIOS),name=pick(NAMES);
+  if(selected==='bestAction'){
+    const actions=[`Watch how ${sc.users} currently respond when ${sc.problem}.`,`Ask several ${sc.users} what makes the situation difficult.`,`Listen for different needs rather than assuming everyone is the same.`];
+    const correct=pick(actions);
+    return makeMCQ({zone:'empathy',skill:selected,prompt:'What is the strongest first move for Empathise?',context:`In ${sc.place}, ${sc.problem}.`,correct,wrong:[`Start building the first solution ${name} suggests.`,`Choose the most attractive colour before meeting users.`,`Write the final answer from memory without observing anyone.`],explanation:`Empathise means understanding users through watching, asking and listening. ${correct}`,hint:'Choose the action that learns from people before designing.',keyTerms:['Empathise','User']});
+  }
+  if(selected==='evidenceSelect'){
+    const correct=[`Observe when and where ${sc.problem}.`,`Interview several ${sc.users} about what they need.`];
+    const answers=[...correct,`Assume all ${sc.users} want the same solution.`,`Copy the first design found online without checking the context.`];
+    return makeMulti({zone:'empathy',skill:selected,level:'developing',prompt:'Select the TWO actions that would provide useful empathy evidence.',context:`The design challenge is to help ${sc.users} ${sc.need} in ${sc.place}.`,answers,correct,explanation:'Observation and interviews provide evidence about real users. Assumptions and copied ideas can miss the actual context.',hint:'Select actions that involve watching, asking or listening.',keyTerms:['Evidence','Empathise']});
+  }
+  if(selected==='matchMethods'){
+    return makeMatch({zone:'empathy',skill:selected,prompt:'Match each empathy method to what it helps a designer learn.',pairs:[
+      {left:'Interview users',right:'What people say, need or find difficult'},
+      {left:'Observe the situation',right:'What people actually do in context'},
+      {left:'Collect evidence',right:'What information supports the problem'},
+      {left:'Listen carefully',right:'Details that may be missed by guessing'}
+    ],explanation:'Empathy is built from several kinds of information. What users say and what they do can both matter.',hint:'Think about whether each method collects words, actions or supporting information.',keyTerms:['Interview','Observe','Evidence']});
+  }
+  if(selected==='studentView'){
+    const statements=[
+      {speaker:name,text:`“We should ask ${sc.users} and watch what happens before choosing an idea.”`,correct:true},
+      {speaker:pick(NAMES.filter(n=>n!==name)),text:'“We already know the answer, so users will only slow us down.”',correct:false},
+      {speaker:pick(NAMES.filter(n=>n!==name)),text:'“Empathise means making the prototype look perfect.”',correct:false},
+      {speaker:pick(NAMES.filter(n=>n!==name)),text:'“One person’s guess is stronger than several observations.”',correct:false}
+    ];
+    const right=statements.find(s=>s.correct);
+    return makeMCQ({zone:'empathy',skill:selected,prompt:'Which student is using empathy correctly?',context:`The class is investigating why ${sc.problem}.`,correct:`${right.speaker}: ${right.text}`,wrong:statements.filter(s=>!s.correct).map(s=>`${s.speaker}: ${s.text}`),explanation:'The correct student gathers information from users before choosing a solution.',hint:'Look for watching, asking or listening before deciding.',keyTerms:['Empathise']});
+  }
+  const item=pick([
+    {prompt:`${name} says, “I think ${sc.users} probably want a large screen.” What is missing?`,correct:'Evidence from users and the real situation',wrong:['A finished logo','A paint colour','A final price tag']},
+    {prompt:`A designer observes ${sc.problem} for ten minutes. What has the designer gained?`,correct:'Evidence about what happens in context',wrong:['A guaranteed final solution','Permission to skip defining the problem','Proof that every user has the same need']},
+    {prompt:'Which action is a guess rather than empathy?',correct:'Deciding what users need without asking or observing',wrong:['Listening to several users','Watching the problem occur','Recording what users find difficult']}
+  ]);
+  return makeMCQ({zone:'empathy',skill:selected,prompt:item.prompt,context:sc.place,correct:item.correct,wrong:item.wrong,explanation:`Empathise replaces guessing with information from people and context.`,hint:'Ask whether the designer has learned from real users.',keyTerms:['Guessing','Evidence']});
+}
+
+function generateDefine(skill){
+  const selected=skill||pick(['strongStatement','parts','solutionTrap','whoWhy','matchParts']);
+  const sc=pick(SCENARIOS),name=pick(NAMES);
+  const strong=`${capitalize(sc.users)} need a better way to ${sc.need} because ${sc.problem}.`;
+  if(selected==='strongStatement'){
+    return makeMCQ({zone:'define',skill:selected,prompt:'Which is the strongest problem statement?',context:`Design context: ${sc.place}.`,correct:strong,wrong:[`Make a bright red cabinet with six drawers.`,`There is a problem somewhere in ${sc.place}.`,`I want to build my favourite idea because it looks cool.`],explanation:'A clear Define statement identifies the users, their need and why the problem matters. It does not lock the team into one solution.',hint:'Look for who, need and reason — without a finished solution.',keyTerms:['Define','Problem statement']});
+  }
+  if(selected==='parts'){
+    return makeMatch({zone:'define',skill:selected,prompt:'Match each part of the problem statement to its job.',context:strong,pairs:[
+      {left:capitalize(sc.users),right:'Who has the problem'},
+      {left:`Need to ${sc.need}`,right:'What the users need'},
+      {left:`Because ${sc.problem}`,right:'Why the need matters'}
+    ],explanation:'A strong problem statement makes the user, need and reason clear.',hint:'Find the person, the required change and the evidence-based reason.',keyTerms:['User','Need','Why']});
+  }
+  if(selected==='solutionTrap'){
+    const options=[
+      {text:`${capitalize(sc.users)} need a better way to ${sc.need} because ${sc.problem}.`,solution:false},
+      {text:`Build a wall-mounted steel rack with orange hooks.`,solution:true},
+      {text:`Design a six-compartment wooden unit with a blue sign.`,solution:true},
+      {text:`Make ${name}'s first sketch exactly as drawn.`,solution:true}
+    ];
+    const correct=pick(options.filter(o=>o.solution));
+    return makeMCQ({zone:'define',skill:selected,prompt:'Which statement jumps to a solution instead of defining the problem?',correct:correct.text,wrong:options.filter(o=>o.text!==correct.text).map(o=>o.text),explanation:'A Define statement explains the problem without deciding the exact product too early.',hint:'Find the option that already tells the team exactly what to build.',keyTerms:['Define','Solution']});
+  }
+  if(selected==='whoWhy'){
+    const question=pick(['Who has the problem?','Why does the problem matter?']);
+    const correct=question.startsWith('Who')?capitalize(sc.users):capitalize(sc.problem)+'.';
+    const wrong=question.startsWith('Who')?['The first prototype','A random designer','The colour blue']:[`Because ${name} likes drawing.`,`Because every design must use cardboard.`,`Because the first idea was chosen.`];
+    return makeMCQ({zone:'define',skill:selected,prompt:question,context:strong,correct,wrong,explanation:`The statement makes this clear: ${correct}`,hint:'Use the exact evidence in the problem statement.',keyTerms:['Define']});
+  }
+  return makeCategorise({zone:'define',skill:selected,prompt:'Classify each statement part.',context:strong,cards:[
+    {text:capitalize(sc.users),category:'User'},
+    {text:`Need a better way to ${sc.need}`,category:'Need'},
+    {text:`Because ${sc.problem}`,category:'Reason'},
+    {text:'Build a polished final product immediately',category:'Premature solution'}
+  ],categories:['User','Need','Reason','Premature solution'],explanation:'Defining separates the user, need and reason from possible solutions.',hint:'Ask what job each phrase performs in the statement.',keyTerms:['Problem statement']});
+}
+
+function generateIdeate(skill){
+  const selected=skill||pick(['bestBehaviour','sort','firstIdea','manyIdeas','studentView']);
+  const sc=pick(SCENARIOS),name=pick(NAMES);
+  if(selected==='bestBehaviour'){
+    return makeMCQ({zone:'ideate',skill:selected,prompt:'Which behaviour supports strong ideation?',context:`The team is exploring ways to help ${sc.users} ${sc.need}.`,correct:'Sketch many different possibilities before judging them',wrong:['Reject unusual ideas immediately','Choose the first idea and stop','Only copy one existing product'],explanation:'Ideate means generating lots of ideas. Judging too soon can stop useful possibilities from appearing.',hint:'Look for quantity, variety and delayed judgement.',keyTerms:['Ideate','No judging']});
+  }
+  if(selected==='sort'){
+    return makeCategorise({zone:'ideate',skill:selected,prompt:'Sort each action into “Helps ideation” or “Blocks ideation”.',cards:[
+      {text:'Sketch several different layouts',category:'Helps ideation'},
+      {text:'Say “that will never work” before the idea is explained',category:'Blocks ideation'},
+      {text:'Build on another person’s suggestion',category:'Helps ideation'},
+      {text:'Stop after the first idea',category:'Blocks ideation'},
+      {text:'Brainstorm without judging at first',category:'Helps ideation'}
+    ],categories:['Helps ideation','Blocks ideation'],explanation:'Strong ideation creates space for many ideas before selection and testing.',hint:'Ask whether the action increases or reduces possibilities.',keyTerms:['Brainstorm','Ideate']});
+  }
+  if(selected==='firstIdea'){
+    return makeMCQ({zone:'ideate',skill:selected,prompt:`${name} has drawn one idea and wants to start making it. What is the strongest next move?`,context:`The challenge is in ${sc.place}.`,correct:'Generate and sketch several different ideas first',wrong:['Assume the first idea is best','Hide the idea from users','Finish the product before collecting evidence'],explanation:'The first idea may be useful, but designers compare several possibilities before committing.',hint:'The PowerPoint warns against choosing the first idea.',keyTerms:['Ideate','Choosing first idea']});
+  }
+  if(selected==='manyIdeas'){
+    const count=pick([2,3,4,6,8,10,12]);
+    return makeMCQ({zone:'ideate',skill:selected,prompt:`A group creates ${count} clearly different sketches before selecting. What is the main benefit?`,correct:'They can compare a wider range of possible solutions',wrong:['Every sketch is automatically successful','They no longer need user feedback','The Define step becomes unnecessary'],explanation:'More varied ideas create more options to compare, combine and improve.',hint:'Think about what variety gives the team.',keyTerms:['Ideas','Compare']});
+  }
+  const statements=[
+    `${name}: “Let’s record every idea for three minutes before we evaluate them.”`,
+    `${pick(NAMES)}: “Only sensible ideas are allowed from the first second.”`,
+    `${pick(NAMES)}: “We should make my first sketch because I drew it fastest.”`,
+    `${pick(NAMES)}: “Feedback is not part of design thinking.”`
+  ];
+  return makeMCQ({zone:'ideate',skill:selected,prompt:'Which student is following the “no judging” idea?',correct:statements[0],wrong:statements.slice(1),explanation:'Delaying judgement helps a group generate more possibilities before deciding.',hint:'Find the student who separates idea generation from evaluation.',keyTerms:['No judging','Brainstorm']});
+}
+
+function generatePrototype(skill){
+  const selected=skill||pick(['bestModel','purpose','match','limitation','quickNotPerfect']);
+  const p=pick(PROTOTYPE_QUESTIONS),name=pick(NAMES);
+  if(selected==='bestModel'){
+    return makeMCQ({zone:'prototype',skill:selected,prompt:'Which prototype would best help answer this question?',context:`The team wants to learn ${p.question}.`,correct:p.best,wrong:p.wrong,explanation:`The best prototype is ${p.best}. It is quick enough to learn from before a final outcome is made.`,hint:'Choose the model that directly tests the question.',keyTerms:['Prototype','Model']});
+  }
+  if(selected==='purpose'){
+    return makeMCQ({zone:'prototype',skill:selected,prompt:'What is the main purpose of a prototype?',correct:'To explore or test an idea so the designer can learn',wrong:['To prove the first idea is perfect','To avoid speaking to users','To replace every form of evidence'],explanation:'A prototype is made to learn. It can reveal strengths, problems and useful improvements.',hint:'The PowerPoint says to make a quick model.',keyTerms:['Prototype','Learning']});
+  }
+  if(selected==='match'){
+    const chosen=sample(PROTOTYPE_QUESTIONS,4);
+    return makeMatch({zone:'prototype',skill:selected,prompt:'Match each design question to the most useful quick prototype.',pairs:chosen.map(x=>({left:capitalize(x.question),right:x.best})),explanation:'A useful prototype is chosen to answer a specific question, not simply to look impressive.',hint:'Match the model to the exact thing the team needs to learn.',keyTerms:['Prototype','Question']});
+  }
+  if(selected==='limitation'){
+    return makeMCQ({zone:'prototype',skill:selected,level:'challenge',prompt:'What is an important limitation of this prototype?',context:`Prototype: ${p.best}. Question: ${capitalize(p.question)}.`,correct:p.limit,wrong:['It guarantees the final design will succeed in every context.','It removes the need for user testing.','It proves every material will behave the same way.'],explanation:p.limit, hint:'A model can answer some questions well, but not every question.',keyTerms:['Limitation','Evidence']});
+  }
+  return makeMCQ({zone:'prototype',skill:selected,prompt:`${name} says, “Our prototype looks rough, so it is useless.” What is the best response?`,correct:'A quick prototype can still be useful if it helps answer a design question',wrong:['Every prototype must look like a perfect final product','Appearance is the only evidence that matters','The group should skip testing until the final product is built'],explanation:'The PowerPoint emphasises learning, not perfection. Cardboard, paper and simple drawings can all support useful tests.',hint:'Think about the purpose of a quick model.',keyTerms:['Prototype','Process over perfection']});
+}
+
+function generateTest(skill){
+  const selected=skill||pick(['nextStep','iteration','usefulTest','feedback','sequence']);
+  const sc=pick(SCENARIOS),name=pick(NAMES),p=pick(PROTOTYPE_QUESTIONS);
+  if(selected==='nextStep'){
+    return makeMCQ({zone:'test',skill:selected,prompt:'What should the team do after this feedback?',context:`A user says: “The idea is useful, but I cannot reach the top section.”`,correct:'Record the feedback, improve the design and test the change',wrong:['Ignore it because the prototype is already made','Ask only people who agree with the designer','Move straight to the final product without another trial'],explanation:'Testing produces feedback. Designers use it to improve, then test again.',hint:'Use the iteration loop: Test → Improve → Test again.',keyTerms:['Feedback','Iteration']});
+  }
+  if(selected==='iteration'){
+    return makeMCQ({zone:'test',skill:selected,prompt:'Which statement best describes iteration?',correct:'Testing, improving and testing again',wrong:['Making one idea and never changing it','Collecting feedback after everything is finished','Replacing evidence with a guess'],explanation:'Iteration is a repeated learning loop: Test → Improve → Test again.',hint:'Look for a repeated cycle of learning and change.',keyTerms:['Iteration']});
+  }
+  if(selected==='usefulTest'){
+    return makeMCQ({zone:'test',skill:selected,prompt:'Which test is most useful?',context:`The team wants to learn ${p.question}.`,correct:`Let relevant users try ${p.best} and record what happens`,wrong:['Ask the designer to say whether it looks good','Hide the model so nobody changes the idea','Choose a result before the trial begins'],explanation:'A useful test connects the prototype, the design question, real users and recorded results.',hint:'Choose the option that creates evidence about the question.',keyTerms:['Test','Evidence']});
+  }
+  if(selected==='feedback'){
+    const correct=[`Observe how ${sc.users} use the model.`,`Ask what worked and what was difficult.`,`Record specific improvements suggested by the trial.`];
+    return makeMulti({zone:'test',skill:selected,prompt:'Select the THREE actions that belong in a useful user test.',context:`A model is being tested in ${sc.place}.`,answers:[...correct,'Tell users what answer they must give.','Ignore any feedback that challenges the first idea.'],correct,explanation:'Testing involves letting users try the idea, collecting feedback and recording improvements.',hint:'Choose actions that create honest evidence.',keyTerms:['Test','User feedback']});
+  }
+  return makeSequence({zone:'test',skill:selected,prompt:'Put this iteration cycle in a sensible order.',order:['Let users try the prototype','Collect and record feedback','Choose an improvement','Change the prototype','Test the changed version'],explanation:'The team tests, learns, improves and tests again. New evidence may lead to another cycle.',hint:'Start with a trial and end with another trial.',keyTerms:['Iteration','Feedback']});
+}
+
+function generateEvidence(skill){
+  const selected=skill||pick(['evidenceOrGuess','strongest','match','multi','studentView']);
+  const sc=pick(SCENARIOS),name=pick(NAMES);
+  if(selected==='evidenceOrGuess'){
+    const item=pick(EVIDENCE_ITEMS);
+    return makeMCQ({zone:'evidence',skill:selected,prompt:`How should this information be classified?`,context:item.text,correct:item.kind,wrong:sample(['Evidence','Guess','Limited evidence'].filter(x=>x!==item.kind),2).concat(['Final solution']).slice(0,3),explanation:item.why,hint:'Ask whether the information was observed, recorded, tested or simply assumed.',keyTerms:['Evidence']});
+  }
+  if(selected==='strongest'){
+    const q=pick([
+      {ask:'Which is the strongest evidence that a sign is difficult to read?',correct:'Eight users misread it during a distance test',wrong:['The designer thinks the font is unusual','A friend likes the colour','It took a long time to draw']},
+      {ask:'Which is the strongest evidence that a storage idea reduces crowding?',correct:'Before-and-after observations show fewer items in the walkway',wrong:['The model uses the designer’s favourite material','The first sketch looked neat','One person guessed it would work']},
+      {ask:'Which is the strongest evidence that a handle is uncomfortable?',correct:'Several intended users report pressure in the same area during trials',wrong:['The handle is orange','The prototype was quick to make','The designer prefers another shape']},
+      {ask:'Which evidence best supports an improvement?',correct:'A repeated test result linked to a specific problem',wrong:['A random opinion unrelated to users','A decoration choice','A guess made before any trial']}
+    ]);
+    return makeMCQ({zone:'evidence',skill:selected,level:'developing',prompt:q.ask,correct:q.correct,wrong:q.wrong,explanation:'Strong evidence is relevant to the design question and comes from observation, feedback or testing.',hint:'Choose the information most directly connected to the claim.',keyTerms:['Evidence','Testing results']});
+  }
+  if(selected==='match'){
+    return makeMatch({zone:'evidence',skill:selected,prompt:'Match each evidence type from the PowerPoint to an example.',pairs:[
+      {left:'Photos',right:`Images showing where ${sc.problem}`},
+      {left:'Sketches',right:'Drawings that record possible ideas and changes'},
+      {left:'User feedback',right:`Comments from ${sc.users} after trying an idea`},
+      {left:'Testing results',right:'Recorded observations or measurements from a trial'}
+    ],explanation:'Photos, sketches, user feedback and testing results can each support different design decisions.',hint:'Think about what form each piece of evidence takes.',keyTerms:['Photos','Sketches','Feedback','Results']});
+  }
+  if(selected==='multi'){
+    const correct=['Photos of the problem in context','Sketches showing different ideas','Specific user feedback','Recorded testing results'];
+    return makeMulti({zone:'evidence',skill:selected,prompt:'Select the FOUR evidence types named in the Design Thinking presentation.',answers:[...correct,'A lucky guess','The first answer only'],correct,explanation:'The presentation identifies photos, sketches, user feedback and testing results as useful evidence.',hint:'Recall the four icons on the Evidence slide.',keyTerms:['Evidence']});
+  }
+  const statements=[
+    `${name}: “The test result matters because it directly answers our design question.”`,
+    `${pick(NAMES)}: “My opinion is always stronger than user feedback.”`,
+    `${pick(NAMES)}: “Photos are never evidence.”`,
+    `${pick(NAMES)}: “If the first trial fails, we should hide the result.”`
+  ];
+  return makeMCQ({zone:'evidence',skill:selected,prompt:'Which student is using evidence appropriately?',correct:statements[0],wrong:statements.slice(1),explanation:'Evidence is useful when it is relevant to the question and supports a decision or improvement.',hint:'Find the student who connects a result to the design question.',keyTerms:['Evidence']});
+}
+
+function generateMistakes(skill){
+  const selected=skill||pick(['identify','match','bestFix','consequence','designBetter']);
+  const mistake=pick(MISTAKES),name=pick(NAMES),sc=pick(SCENARIOS);
+  if(selected==='identify'){
+    return makeMCQ({zone:'mistakes',skill:selected,prompt:'Which common design-thinking mistake is happening?',context:mistake.scenario,correct:mistake.name,wrong:MISTAKES.filter(m=>m.name!==mistake.name).map(m=>m.name).concat(['Careful iteration']).slice(0,3),explanation:`This is ${mistake.name.toLowerCase()}. ${mistake.effect}`,hint:'The presentation lists guessing, choosing the first idea and ignoring feedback.',keyTerms:[mistake.name]});
+  }
+  if(selected==='match'){
+    return makeMatch({zone:'mistakes',skill:selected,prompt:'Match each common mistake to a likely consequence.',pairs:MISTAKES.map(m=>({left:m.name,right:m.effect})),explanation:'Each mistake blocks learning at a different point in the process.',hint:'Ask what information or possibility is lost.',keyTerms:['Common mistakes']});
+  }
+  if(selected==='bestFix'){
+    return makeMCQ({zone:'mistakes',skill:selected,prompt:'What is the strongest correction?',context:mistake.scenario,correct:mistake.fix,wrong:['Keep the same approach but work faster','Decorate the final outcome before learning more','Avoid recording what happened'],explanation:mistake.fix,hint:'Choose an action from “Design Better”: talk to users, sketch lots or improve designs.',keyTerms:['Improve']});
+  }
+  if(selected==='consequence'){
+    return makeMCQ({zone:'mistakes',skill:selected,level:'developing',prompt:`What is the most likely consequence of ${mistake.name.toLowerCase()}?`,correct:mistake.effect,wrong:['The process automatically becomes more accurate','Every user need is discovered','The prototype no longer needs testing'],explanation:mistake.effect,hint:'Think about what learning opportunity is lost.',keyTerms:[mistake.name]});
+  }
+  return makeCategorise({zone:'mistakes',skill:selected,prompt:'Sort the actions into “Design better” or “Common mistake”.',cards:[
+    {text:'Talk to users',category:'Design better'},
+    {text:'Sketch lots of ideas',category:'Design better'},
+    {text:'Improve after testing',category:'Design better'},
+    {text:'Guess what users need',category:'Common mistake'},
+    {text:'Choose the first idea immediately',category:'Common mistake'},
+    {text:'Ignore feedback',category:'Common mistake'}
+  ],categories:['Design better','Common mistake'],explanation:'The presentation contrasts good habits with three common mistakes.',hint:'Good design actions increase evidence, possibilities or improvement.',keyTerms:['Design better']});
+}
+
+function generateShowdown(skill){
+  const selected=skill||pick(['nextStep','wholeProcess','compareTeams','evidenceDecision','iterationDecision','scenarioChain']);
+  const sc=pick(SCENARIOS),name=pick(NAMES),other=pick(NAMES.filter(n=>n!==name));
+  if(selected==='nextStep'){
+    const stage=pick(STEP_DATA);
+    const next=STEP_DATA[(STEP_DATA.findIndex(s=>s.id===stage.id)+1)%STEP_DATA.length];
+    const contexts={
+      empathise:`The team has interviewed ${sc.users} and observed that ${sc.problem}.`,
+      define:`The team has written: “${capitalize(sc.users)} need a better way to ${sc.need} because ${sc.problem}.”`,
+      ideate:'The team has produced many varied sketches without judging them too early.',
+      prototype:'The team has built a quick model to answer one design question.',
+      test:'Users have tried the model and given specific feedback.'
+    };
+    const correct=stage.id==='test'?'Use the feedback to improve the idea, then test again':`Move to ${next.name}: ${next.short.toLowerCase()}`;
+    const wrong=stage.id==='test'?['Ignore the feedback and finish immediately','Return to guessing','Delete the test result']:sample(STEP_DATA.filter(s=>s.id!==next.id).map(s=>`Move to ${s.name}: ${s.short.toLowerCase()}`),3);
+    return makeMCQ({zone:'showdown',skill:selected,level:'developing',prompt:'What is the strongest next move?',context:contexts[stage.id],correct,wrong,explanation:stage.id==='test'?'Testing feeds iteration: improve and test again.':`${next.name} is the next useful step in this simplified sequence.`,hint:'Use the five-step process, but remember testing may create a loop.',keyTerms:['Process','Iteration']});
+  }
+  if(selected==='wholeProcess'){
+    return makeSequence({zone:'showdown',skill:selected,level:'challenge',prompt:'Put this fictional design story in a sensible learning sequence.',context:`Challenge: help ${sc.users} ${sc.need} in ${sc.place}.`,order:[
+      `Observe and interview ${sc.users}`,
+      `Define the problem using evidence that ${sc.problem}`,
+      'Sketch several different ideas',
+      'Make a quick model of a promising idea',
+      'Let users try it and record feedback',
+      'Improve the design and test again'
+    ],explanation:'The story follows a people-first cycle from empathy to iteration.',hint:'Start by learning about users; finish with improvement and another test.',keyTerms:['Design thinking']});
+  }
+  if(selected==='compareTeams'){
+    return makeMCQ({zone:'showdown',skill:selected,level:'challenge',prompt:'Which team is using design thinking more effectively?',context:`Both teams are responding to the problem that ${sc.problem}.`,correct:`Team ${name}: observes users, defines the need, sketches several ideas, makes a quick model and changes it after feedback`,wrong:[`Team ${other}: guesses the solution, makes the first idea and ignores testing`,`Team ${pick(NAMES)}: focuses only on colour before defining the problem`,`Team ${pick(NAMES)}: asks one leading question and treats it as final proof`],explanation:'The strongest team uses people, evidence, multiple ideas, modelling, testing and improvement.',hint:'Look for the complete learning cycle, not just a finished object.',keyTerms:['Design thinking','Evidence']});
+  }
+  if(selected==='evidenceDecision'){
+    return makeMCQ({zone:'showdown',skill:selected,level:'challenge',prompt:'Which decision is best supported by evidence?',context:`A model is intended to help ${sc.users} ${sc.need}. During testing, six users succeed quickly but two cannot reach one part.`,correct:'Keep the useful parts, adjust the hard-to-reach part and retest with users',wrong:['Declare the whole design perfect because most users succeeded','Discard every idea without examining the problem','Ignore the two users because their feedback is inconvenient'],explanation:'Evidence can show both strengths and weaknesses. A sensible decision keeps what works and improves the specific problem.',hint:'Use all the evidence, including the minority who experienced difficulty.',keyTerms:['Evidence','Improve']});
+  }
+  if(selected==='iterationDecision'){
+    return makeMCQ({zone:'showdown',skill:selected,level:'challenge',prompt:'Testing reveals a new problem that was not noticed during Empathise. What should the team do?',correct:'Use the new evidence, revisit the problem if needed and continue iterating',wrong:['Pretend the new problem does not exist','Ban any return to earlier steps','Finish immediately because the sequence has already been followed once'],explanation:'Design thinking is not a rigid one-way line. New evidence can send the team back to learn, redefine or ideate again.',hint:'The process focuses on learning, not simply ticking off steps.',keyTerms:['Iteration','Evidence']});
+  }
+  return makeMatch({zone:'showdown',skill:selected,level:'challenge',prompt:'Match each moment in the design story to the thinking it shows.',context:`${name}'s team is working in ${sc.place}.`,pairs:[
+    {left:`They watch when ${sc.problem}.`,right:'Empathise'},
+    {left:`They explain that ${sc.users} need to ${sc.need}.`,right:'Define'},
+    {left:'They create twelve varied sketches.',right:'Ideate'},
+    {left:'They build a rough cardboard version.',right:'Prototype'},
+    {left:'Users try it and the team records improvements.',right:'Test'}
+  ],explanation:'Each action shows one part of the design-thinking process.',hint:'Match the purpose of the action to the step.',keyTerms:['Empathise','Define','Ideate','Prototype','Test']});
+}
+
+function generateActivity(zoneId,forcedSkill=null,rapidOnly=false){
+  const gens={process:generateProcess,empathy:generateEmpathy,define:generateDefine,ideate:generateIdeate,prototype:generatePrototype,test:generateTest,evidence:generateEvidence,mistakes:generateMistakes,showdown:generateShowdown};
+  const enabled=state.settings.enabledZones.includes(zoneId)?zoneId:state.settings.enabledZones[0]||'process';
+  for(let tries=0;tries<400;tries++){
+    const activity=gens[enabled](forcedSkill);
+    if(!allowedLevels().includes(activity.level))continue;
+    if(rapidOnly && activity.type!=='mcq')continue;
+    if(registerActivity(activity))return activity;
+  }
+  // Expand possibilities without silently repeating the same reasoning path.
+  const fallback=gens[enabled](forcedSkill);
+  fallback.context=(fallback.context?fallback.context+' ':'')+`Fresh focus: compare this decision with a different fictional class context ${Date.now()%997}.`;
+  fallback.key=fallback.key+'|fresh'+Date.now();
+  registerActivity(fallback);
+  return fallback;
+}
+
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function initialise(){
+  const hasSaved=loadState();
+  setReducedMotion();
+  if(hasSaved){
+    $('#studentName').value=state.studentName;
+    $('#className').value=state.className;
+    $('#partnerName').value=state.partnerName;
+    $('#resumeBtn').classList.remove('hidden');
+    $('#resumeNote').classList.remove('hidden');
+    $('#resumeNote').textContent=`Saved session found for ${state.studentName}${state.className?' — '+state.className:''}.`;
+  }
+  bindStaticEvents();
+}
+
+function bindStaticEvents(){
+  $('#startGuidedBtn').addEventListener('click',()=>startFromForm('guided'));
+  $('#startMixedBtn').addEventListener('click',()=>startFromForm('mixed'));
+  $('#startVocabBtn').addEventListener('click',()=>startFromForm('vocab'));
+  $('#startNewBtn').addEventListener('click',()=>{
+    if(state.studentName && !confirm('Start a new session and clear the saved student progress?'))return;
+    resetStudent(true);$('#studentName').value='';$('#className').value='';$('#partnerName').value='';$('#resumeBtn').classList.add('hidden');$('#resumeNote').classList.add('hidden');showToast('New session ready.');
+  });
+  $('#resumeBtn').addEventListener('click',()=>enterApp('dashboard'));
+  $('#homeBtn').addEventListener('click',showDashboard);
+  $('#mixedBtn').addEventListener('click',openMixedModal);
+  $('#rapidBtn').addEventListener('click',openRapidModal);
+  $('#missedBtn').addEventListener('click',startMissedPractice);
+  $('#vocabBtn').addEventListener('click',openVocabModal);
+  $('#helpBtn').addEventListener('click',openHelpModal);
+  $('#settingsBtn').addEventListener('click',requestSettingsAccess);
+  $('#soundBtn').addEventListener('click',toggleSound);
+  $('#fullscreenBtn').addEventListener('click',toggleFullscreen);
+  $('#mobileMenuBtn').addEventListener('click',()=>{const nav=$('#topActions');nav.classList.toggle('open');$('#mobileMenuBtn').setAttribute('aria-expanded',nav.classList.contains('open'))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTopModal();});
+}
+
+function startFromForm(mode){
+  const name=$('#studentName').value.trim();
+  if(!name){$('#studentName').focus();showToast('Enter a student name to begin.');return;}
+  if(state.studentName && state.studentName!==name){resetStudent(true);}
+  state.studentName=name;state.className=$('#className').value.trim();state.partnerName=$('#partnerName').value.trim();saveState();
+  enterApp('dashboard');
+  if(mode==='guided')startZone(state.settings.startingZone||'process');
+  if(mode==='mixed')openMixedModal();
+  if(mode==='vocab')startVocabPractice();
+}
+
+function enterApp(view='dashboard'){
+  $('#startScreen').classList.add('hidden');$('#appShell').classList.remove('hidden');updateTopbar();
+  if(view==='dashboard')showDashboard();
+}
+function updateTopbar(){
+  $('#studentChipText').textContent=state.studentName+(state.className?' · '+state.className:'');
+  $('#xpText').textContent=`${state.xp} XP`;$('#streakText').textContent=state.streak;
+  const pct=overallProgress();$('#topProgressFill').style.width=pct+'%';$('#topProgressText').textContent=pct+'%';
+  $('#soundBtn').textContent=state.settings.sound?'🔊':'🔇';$('#soundBtn').setAttribute('aria-label',state.settings.sound?'Mute sound':'Turn sound on');
+}
+function overallProgress(){
+  const enabled=ZONES.filter(z=>state.settings.enabledZones.includes(z.id));
+  if(!enabled.length)return 0;
+  const completed=enabled.filter(z=>state.zoneStats[z.id]?.completed).length;
+  return Math.round(completed/enabled.length*100);
+}
+function isZoneLocked(zoneId){
+  if(!state.settings.locked)return false;
+  const enabled=ZONES.filter(z=>state.settings.enabledZones.includes(z.id));
+  const idx=enabled.findIndex(z=>z.id===zoneId);
+  if(idx<=0)return false;
+  return !state.zoneStats[enabled[idx-1].id].completed;
+}
+
+function showDashboard(){
+  stopRapid();state.currentMode='dashboard';saveState();updateTopbar();closeMobileMenu();
+  const main=$('#mainContent');
+  const enabled=ZONES.filter(z=>state.settings.enabledZones.includes(z.id));
+  main.innerHTML=`
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <div class="eyebrow" style="color:var(--orange)">Welcome, ${esc(state.studentName)}</div>
+        <h1>Design for people.<br>Learn by doing.</h1>
+        <p>Explore the five steps through hypothetical design problems. Predict, choose, check, explain and improve — without replacing your official classwork.</p>
+        <div class="key-message"><span class="key-pill">Avoid guessing</span><span class="key-pill">Sketch lots</span><span class="key-pill">Use evidence</span><span class="key-pill orange">Process matters more than perfection</span></div>
+      </div>
+      <div class="build-card">
+        <h3>Your Design Studio</h3><p>Each completed zone adds another piece.</p>${buildProgressSVG()}
+      </div>
+    </section>
+    <section>
+      <div class="section-head"><div><h2>Learning zones</h2><p>Enter in any order${state.settings.locked?' — progression is currently locked':''}.</p></div><div class="mode-actions"><button class="secondary-btn" data-action="mixed">Mixed Challenge</button>${state.settings.rapid?'<button class="ghost-btn" data-action="rapid">Rapid Fire</button>':''}<button class="ghost-btn" data-action="print">Print Progress</button></div></div>
+      <div class="zone-grid">${enabled.map(zoneCardHTML).join('')}</div>
+    </section>`;
+  $$('[data-zone]').forEach(btn=>btn.addEventListener('click',()=>{if(!isZoneLocked(btn.dataset.zone))startZone(btn.dataset.zone)}));
+  $('[data-action="mixed"]')?.addEventListener('click',openMixedModal);
+  $('[data-action="rapid"]')?.addEventListener('click',openRapidModal);
+  $('[data-action="print"]')?.addEventListener('click',printProgress);
+  main.focus();
+}
+function zoneCardHTML(z,index){
+  const st=state.zoneStats[z.id]||{correct:0,attempted:0,completed:false};
+  const goal=state.settings.questionsPerZone;const pct=st.completed?100:Math.min(95,Math.round(st.correct/goal*100));const locked=isZoneLocked(z.id);
+  return `<article class="zone-card ${locked?'locked':''}" style="--zone-color:${z.colour}">
+    <div class="zone-icon" aria-hidden="true">${z.icon}</div><h3>${index+1}. ${z.title}</h3><p>${z.desc}</p>
+    <div class="zone-meta"><span>${st.correct} secured</span><span class="badge-mini">${st.completed?'✓ '+z.badge:(locked?'🔒 Locked':'Badge: '+z.badge)}</span></div>
+    <div class="zone-bar"><span style="width:${pct}%"></span></div>
+    <button class="primary-btn" data-zone="${z.id}" ${locked?'disabled':''}>${st.completed?'Replay zone':locked?'Complete previous zone':'Enter zone'}</button></article>`;
+}
+function buildProgressSVG(){
+  const done=ZONES.filter(z=>state.zoneStats[z.id]?.completed).length;
+  const op=i=>done>=i?1:.14;
+  return `<svg class="progress-build" viewBox="0 0 360 230" role="img" aria-label="A design studio scene that becomes complete as zones are finished">
+    <rect x="20" y="18" width="320" height="190" rx="18" fill="#edf1ef"/>
+    <g opacity="${op(1)}"><rect x="55" y="56" width="110" height="76" rx="8" fill="#9fb5bd"/><text x="110" y="90" text-anchor="middle" font-weight="800" fill="#334044">USER</text><circle cx="110" cy="108" r="8" fill="#fff"/></g>
+    <g opacity="${op(2)}"><rect x="194" y="47" width="110" height="84" rx="8" fill="#fff" stroke="#748083" stroke-width="3"/><path d="M210 69h77M210 88h64M210 107h70" stroke="#748083" stroke-width="5" stroke-linecap="round"/></g>
+    <g opacity="${op(3)}"><path d="M69 154c22-25 49-25 73 0M77 175c31-22 58-17 75 0" fill="none" stroke="#cc652e" stroke-width="8" stroke-linecap="round"/></g>
+    <g opacity="${op(4)}"><rect x="188" y="148" width="118" height="38" rx="5" fill="#a99d7d"/><path d="M199 186v18M295 186v18" stroke="#685f4b" stroke-width="8"/></g>
+    <g opacity="${op(5)}"><circle cx="176" cy="97" r="17" fill="#9ba482"/><path d="M168 97l6 6 12-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+    <g opacity="${op(6)}"><path d="M314 148l15 13-15 13" fill="none" stroke="#6f8f99" stroke-width="6"/><path d="M329 161h-31" stroke="#6f8f99" stroke-width="6"/></g>
+    <g opacity="${op(7)}"><rect x="35" y="27" width="60" height="18" rx="9" fill="#8e9b77"/><text x="65" y="40" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">EVIDENCE</text></g>
+    <g opacity="${op(8)}"><circle cx="318" cy="33" r="12" fill="#b8663e"/><text x="318" y="38" text-anchor="middle" fill="#fff" font-weight="900">?</text></g>
+    <g opacity="${op(9)}"><path d="M154 24l8 14 16 3-11 12 2 16-15-7-15 7 2-16-11-12 16-3z" fill="#745a8e"/></g>
+  </svg>`;
+}
+
+function startZone(zoneId,forcedSkill=null){
+  if(isZoneLocked(zoneId)){showToast('Complete the previous enabled zone first.');return;}
+  stopRapid();run={type:'zone',zoneId,target:Number(state.settings.questionsPerZone),done:0,correct:0,forcedSkill};state.currentZone=zoneId;state.currentMode='zone';saveState();showNextActivity(forcedSkill);
+}
+function startMixed(target){
+  stopRapid();run={type:'mixed',target,done:0,correct:0};state.currentMode='mixed';saveState();showNextActivity();
+}
+function startVocabPractice(){
+  stopRapid();run={type:'vocab',target:10,done:0,correct:0};state.currentMode='vocab';showNextActivity();
+}
+function startMissedPractice(){
+  const entries=Object.entries(state.missedSkills).filter(([,v])=>v>0);
+  if(!entries.length){showToast('No missed skills yet. Try a learning zone first.');return;}
+  stopRapid();run={type:'missed',target:Math.min(12,Math.max(5,entries.length*2)),done:0,correct:0};state.currentMode='missed';showNextActivity();
+}
+function chooseZoneForRun(){
+  const enabled=state.settings.enabledZones.filter(id=>!isZoneLocked(id));
+  if(run.type==='zone')return run.zoneId;
+  if(run.type==='vocab')return pick(enabled);
+  if(run.type==='missed'){
+    const options=Object.entries(state.missedSkills).filter(([,v])=>v>0).map(([k])=>k.split(':')[0]).filter(z=>enabled.includes(z));
+    return options.length?pick(options):pick(enabled);
+  }
+  return pick(enabled);
+}
+function chooseSkillForRun(zoneId){
+  if(run.type==='zone'&&run.forcedSkill)return run.forcedSkill;
+  if(run.type==='vocab'){
+    const vocabSkills={process:['identifyStep','stepPurpose','processIdea'],empathy:['guessOrLearn','bestAction'],define:['parts','solutionTrap'],ideate:['bestBehaviour','firstIdea'],prototype:['purpose','quickNotPerfect'],test:['iteration','nextStep'],evidence:['evidenceOrGuess','match'],mistakes:['identify','designBetter'],showdown:['scenarioChain','nextStep']};
+    return pick(vocabSkills[zoneId]||[null]);
+  }
+  if(run.type==='missed'){
+    const keys=Object.entries(state.missedSkills).filter(([k,v])=>v>0&&k.startsWith(zoneId+':')).map(([k])=>k.split(':')[1]);
+    return keys.length?pick(keys):null;
+  }
+  return null;
+}
+function showNextActivity(forcedSkill=null){
+  if(!run)return showDashboard();
+  if(Number.isFinite(run.target)&&run.done>=run.target)return finishRun();
+  const zoneId=chooseZoneForRun(),skill=forcedSkill||chooseSkillForRun(zoneId);
+  currentActivity=generateActivity(zoneId,skill,false);
+  renderActivity(currentActivity);
+}
+
+function renderActivity(a){
+  updateTopbar();const zone=ZONES.find(z=>z.id===a.zone);const progress=Number.isFinite(run?.target)?`${run.done+1} of ${run.target}`:`${run?.done||0} completed`;
+  $('#mainContent').innerHTML=`<section class="activity-shell">
+    <div class="activity-head"><div class="activity-head-left"><button class="back-btn" id="activityBack">← Dashboard</button><div><strong>${esc(zone.title)}</strong><div class="activity-meta">${esc(formatSkill(a.skill))} · ${progress}</div></div></div><div class="activity-meta"><strong>${run.type==='zone'?'Zone practice':run.type==='mixed'?'Mixed Challenge':'Missed-skill practice'}</strong></div></div>
+    <article class="activity-card" style="--zone-color:${zone.colour}">
+      <div class="activity-ribbon"><span>${zone.icon} ${esc(zone.title)}</span><span class="level-chip">${LEVEL_NAMES[a.level]}</span></div>
+      <div class="activity-body">
+        ${a.context?`<div class="context-box">${esc(a.context)}</div>`:''}
+        <h1 class="activity-prompt">${esc(a.prompt)}</h1>
+        ${a.keyTerms?.length?`<div class="key-term-row">${a.keyTerms.map(t=>`<span class="term-tag">${esc(t)}</span>`).join('')}</div>`:''}
+        <div id="activityInteraction"></div><div id="feedbackBox"></div>
+      </div>
+    </article></section>`;
+  $('#activityBack').addEventListener('click',()=>{if(confirm('Return to the dashboard? Your completed progress is saved.'))showDashboard();});
+  renderInteraction(a);$('#mainContent').focus();
+}
+
+function renderInteraction(a){
+  const box=$('#activityInteraction');
+  if(a.type==='mcq'){
+    box.innerHTML=`<div class="option-grid">${a.answers.map((ans,i)=>`<button class="answer-btn" data-answer="${esc(ans)}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${esc(ans)}</span></button>`).join('')}</div>`;
+    $$('.answer-btn').forEach(btn=>btn.addEventListener('click',()=>evaluate(a,btn.dataset.answer===a.correct)));
+  }else if(a.type==='multi'){
+    box.innerHTML=`<div class="multi-list">${a.answers.map((ans,i)=>`<label class="check-option"><input type="checkbox" value="${esc(ans)}"><span>${esc(ans)}</span></label>`).join('')}</div><div class="submit-row"><button class="primary-btn" id="submitMulti">Check selections</button></div>`;
+    $('#submitMulti').addEventListener('click',()=>{const chosen=$$('.check-option input:checked').map(x=>x.value).sort();const correct=[...a.correct].sort();evaluate(a,JSON.stringify(chosen)===JSON.stringify(correct));});
+  }else if(a.type==='match')renderMatch(a,box);
+  else if(a.type==='sequence')renderSequence(a,box);
+  else if(a.type==='categorise')renderCategorise(a,box);
+}
+
+function renderMatch(a,box){
+  const left=shuffle(a.pairs.map(p=>p.left)),right=shuffle(a.pairs.map(p=>p.right));let selectedLeft=null;const assignments={};
+  box.innerHTML=`<div class="match-board"><div class="match-col"><h3>Choose a card</h3>${left.map((x,i)=>`<button class="match-btn left-match" data-left="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="match-col"><h3>Then choose its match</h3>${right.map(x=>`<button class="match-btn right-match" data-right="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="match-summary" id="matchSummary" aria-live="polite"></div></div><div class="submit-row"><button class="primary-btn" id="submitMatch" disabled>Check matches</button></div>`;
+  const update=()=>{
+    $$('.left-match').forEach(b=>{b.classList.toggle('active',b.dataset.left===selectedLeft);b.classList.toggle('used',!!assignments[b.dataset.left]);});
+    const usedRights=Object.values(assignments);$$('.right-match').forEach(b=>b.classList.toggle('used',usedRights.includes(b.dataset.right)));
+    $('#matchSummary').innerHTML=Object.entries(assignments).map(([l,r])=>`<span class="match-chip">${esc(l)} ↔ ${esc(r)}</span>`).join('');
+    $('#submitMatch').disabled=Object.keys(assignments).length!==a.pairs.length;
+  };
+  $$('.left-match').forEach(b=>b.addEventListener('click',()=>{selectedLeft=b.dataset.left;update();}));
+  $$('.right-match').forEach(b=>b.addEventListener('click',()=>{if(!selectedLeft){showToast('Choose a card from the left first.');return;}for(const k of Object.keys(assignments))if(assignments[k]===b.dataset.right)delete assignments[k];assignments[selectedLeft]=b.dataset.right;selectedLeft=null;update();}));
+  $('#submitMatch').addEventListener('click',()=>{const ok=a.pairs.every(p=>assignments[p.left]===p.right);evaluate(a,ok);});
+}
+function renderSequence(a,box){
+  let items=[...a.items];
+  const draw=()=>{
+    box.innerHTML=`<div class="order-list">${items.map((item,i)=>`<div class="order-item"><span class="order-number">${i+1}</span><strong>${esc(item)}</strong><span class="order-controls"><button data-up="${i}" aria-label="Move ${esc(item)} up" ${i===0?'disabled':''}>↑</button><button data-down="${i}" aria-label="Move ${esc(item)} down" ${i===items.length-1?'disabled':''}>↓</button></span></div>`).join('')}</div><div class="submit-row"><button class="primary-btn" id="submitSequence">Check order</button></div>`;
+    $$('[data-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.up;[items[i-1],items[i]]=[items[i],items[i-1]];draw();}));
+    $$('[data-down]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.down;[items[i+1],items[i]]=[items[i],items[i+1]];draw();}));
+    $('#submitSequence').addEventListener('click',()=>evaluate(a,JSON.stringify(items)===JSON.stringify(a.order)));
+  };draw();
+}
+function renderCategorise(a,box){
+  box.innerHTML=`<div class="categorise-list">${a.cards.map((card,i)=>`<div class="cat-row"><strong>${esc(card.text)}</strong><select data-cat-index="${i}" aria-label="Category for ${esc(card.text)}"><option value="">Choose a category</option>${a.categories.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>`).join('')}</div><div class="submit-row"><button class="primary-btn" id="submitCat">Check categories</button></div>`;
+  $('#submitCat').addEventListener('click',()=>{const sels=$$('[data-cat-index]');if(sels.some(s=>!s.value)){showToast('Choose a category for every card.');return;}const ok=sels.every(s=>s.value===a.cards[+s.dataset.catIndex].category);evaluate(a,ok);});
+}
+
+function evaluate(a,isCorrect){
+  if($('#feedbackBox').children.length)return;
+  state.zoneStats[a.zone].attempted++;
+  const skillKey=`${a.zone}:${a.skill}`;
+  state.skillStats[skillKey]=state.skillStats[skillKey]||{correct:0,attempted:0};state.skillStats[skillKey].attempted++;
+  if(isCorrect){
+    state.skillStats[skillKey].correct++;state.zoneStats[a.zone].correct++;state.streak++;
+    if(state.missedSkills[skillKey])state.missedSkills[skillKey]=Math.max(0,state.missedSkills[skillKey]-1);
+    const earned=state.settings.xp?(a.level==='challenge'?20:a.level==='developing'?15:10)+Math.min(10,state.streak):0;state.xp+=earned;
+    run.done++;run.correct++;playSound('success');renderFeedback(true,a,earned);
+  }else{
+    state.streak=0;state.missedSkills[skillKey]=(state.missedSkills[skillKey]||0)+1;state.mistakeCounts[skillKey]=(state.mistakeCounts[skillKey]||0)+1;playSound('soft');renderFeedback(false,a,0);
+  }
+  saveState();updateTopbar();
+}
+function renderFeedback(correct,a,earned){
+  const count=state.mistakeCounts[`${a.zone}:${a.skill}`]||0;
+  let support='';
+  if(!correct){
+    if(count===1)support=`Hint: ${a.hint}`;
+    else if(count===2)support=`Key idea: ${a.keyTerms?.[0]||'Look for evidence connected to the design question.'}. ${a.hint}`;
+    else support=`Worked reminder: designers use people, evidence and testing to make a decision. Now try a fresh scenario using the same skill.`;
+  }
+  $('#feedbackBox').innerHTML=`<div class="feedback ${correct?'correct':'wrong'}"><h3>${correct?'Nice thinking!':'Not yet.'}</h3><p>${esc(a.explanation)}</p>${support?`<p class="hint">${esc(support)}</p>`:''}<div class="feedback-actions"><button class="primary-btn" id="feedbackNext">${correct?(run.done>=run.target?'See result':'Next activity'):'Try a fresh one'}</button></div></div>`;
+  announce(correct?'Correct. '+a.explanation:'Not yet. '+a.explanation+' '+support);
+  if(correct&&earned)showToast(`+${earned} Design XP`);
+  $('#feedbackNext').addEventListener('click',()=>{if(correct){showNextActivity();}else{showNextActivity(a.skill);}});
+}
+
+function finishRun(){
+  if(run.type==='zone'){
+    const z=ZONES.find(x=>x.id===run.zoneId);const st=state.zoneStats[z.id];st.completed=true;st.best=Math.max(st.best,run.correct);
+    if(state.settings.badges&&!state.badges.includes(z.badge)){state.badges.push(z.badge);playSound('badge');showToast(`Badge unlocked: ${z.badge}`);}
+    maybeToolboxReward();saveState();updateTopbar();
+    $('#mainContent').innerHTML=completionHTML('Zone complete!',`You secured ${run.correct} activities in ${z.title}.`,z.badge,run);
+  }else{
+    const score=run.correct;state.bestMixed=Math.max(state.bestMixed,score);saveState();
+    const vocabRun=run.type==='vocab';
+    $('#mainContent').innerHTML=completionHTML(vocabRun?'Vocabulary practice complete!':run.type==='missed'?'Practice complete!':'Mixed Challenge complete!',vocabRun?'You used key design-thinking words in different contexts.':run.type==='missed'?'You revisited skills that needed more practice.':'You applied design thinking across several zones.',vocabRun?'Vocabulary Builder':'Mixed Thinker',run);
+  }
+  bindCompletionButtons();
+}
+function completionHTML(title,msg,badge,r){
+  return `<section class="completion-card"><div class="completion-icon">★</div><div class="eyebrow" style="color:var(--orange)">Mission result</div><h2>${esc(title)}</h2><p>${esc(msg)}</p><div class="completion-stats"><div class="stat-box"><strong>${r.correct}</strong><span>Correct</span></div><div class="stat-box"><strong>${state.xp}</strong><span>Total XP</span></div><div class="stat-box"><strong>${state.badges.length}</strong><span>Badges</span></div></div><div class="key-pill" style="display:inline-flex">🏅 ${esc(badge)}</div><div class="submit-row" style="justify-content:center;margin-top:22px"><button class="primary-btn" id="completeHome">Return to zones</button><button class="secondary-btn" id="completeMixed">Mixed Challenge</button></div></section>`;
+}
+function bindCompletionButtons(){$('#completeHome').addEventListener('click',showDashboard);$('#completeMixed').addEventListener('click',openMixedModal)}
+function maybeToolboxReward(){
+  const rewards=['Observation Lens','Idea Pencil','Prototype Cardboard','Feedback Clipboard','Iteration Wrench','Evidence Camera'];
+  const available=rewards.filter(r=>!state.toolbox.includes(r));
+  if(available.length&&state.badges.length%2===0){const r=pick(available);state.toolbox.push(r);showToast(`Mystery Toolbox unlocked: ${r}`);}
+}
+
+function openMixedModal(){
+  openModal('Mixed Challenge',`<p>Choose a challenge length. Activities come from all enabled learning zones and will not repeat within this session.</p><div class="choice-grid"><button class="choice-btn" data-mixed="10"><strong>10 activities</strong><br><small>Quick confidence check</small></button><button class="choice-btn" data-mixed="20"><strong>20 activities</strong><br><small>Balanced practice</small></button><button class="choice-btn" data-mixed="30"><strong>30 activities</strong><br><small>Deep challenge</small></button><button class="choice-btn" data-mixed="999999"><strong>Endless practice</strong><br><small>Stop whenever you choose</small></button></div>`);
+  $$('[data-mixed]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.mixed;closeTopModal();startMixed(n);}));
+}
+function openRapidModal(){
+  if(!state.settings.rapid){showToast('Rapid Fire is disabled in Teacher Settings.');return;}
+  openModal('Rapid Fire',`<p>Short retrieval questions only. Speed is optional and does not affect normal learning progress.</p><div class="choice-grid"><button class="choice-btn" data-rapid="60"><strong>60 seconds</strong><br><small>Quick burst</small></button><button class="choice-btn" data-rapid="90"><strong>90 seconds</strong><br><small>Longer run</small></button><button class="choice-btn" data-rapid="0"><strong>Untimed</strong><br><small>20 quick questions</small></button></div>`);
+  $$('[data-rapid]').forEach(b=>b.addEventListener('click',()=>{const seconds=+b.dataset.rapid;closeTopModal();startRapid(seconds);}));
+}
+function startRapid(seconds){
+  stopRapid();run={type:'rapid',secondsLeft:seconds,target:seconds?999999:20,done:0,correct:0};state.currentMode='rapid';renderRapid();if(seconds){rapidTimer=setInterval(()=>{run.secondsLeft--;updateRapidTimer();if(run.secondsLeft<=0)finishRapid();},1000);}}
+function renderRapid(){
+  const zoneId=pick(state.settings.enabledZones);currentActivity=generateActivity(zoneId,null,true);
+  const zone=ZONES.find(z=>z.id===zoneId);$('#mainContent').innerHTML=`<section class="rapid-shell"><div class="rapid-top"><button class="back-btn" id="rapidBack">← Stop</button><div class="timer" id="rapidTimer">${run.secondsLeft?formatTime(run.secondsLeft):'Untimed'}</div><div class="rapid-score">Score: <span id="rapidScore">${run.correct}</span></div></div><article class="activity-card"><div class="activity-ribbon"><span>⏱ Rapid Fire · ${esc(zone.title)}</span><span class="level-chip">${LEVEL_NAMES[currentActivity.level]}</span></div><div class="activity-body">${currentActivity.context?`<div class="context-box">${esc(currentActivity.context)}</div>`:''}<h1 class="activity-prompt">${esc(currentActivity.prompt)}</h1><div class="option-grid">${currentActivity.answers.map((ans,i)=>`<button class="answer-btn" data-ranswer="${esc(ans)}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${esc(ans)}</span></button>`).join('')}</div><div class="rapid-feedback" id="rapidFeedback" aria-live="polite"></div></div></article></section>`;
+  $('#rapidBack').addEventListener('click',()=>{if(confirm('Stop Rapid Fire and return to the dashboard?')){stopRapid();showDashboard();}});
+  $$('[data-ranswer]').forEach(b=>b.addEventListener('click',()=>rapidAnswer(b.dataset.ranswer===currentActivity.correct)));
+}
+function rapidAnswer(ok){
+  run.done++;if(ok){run.correct++;state.xp+=state.settings.xp?5:0;playSound('success');}else{state.missedSkills[`${currentActivity.zone}:${currentActivity.skill}`]=(state.missedSkills[`${currentActivity.zone}:${currentActivity.skill}`]||0)+1;playSound('soft');}
+  saveState();updateTopbar();const f=$('#rapidFeedback');if(f)f.textContent=ok?'Correct — next one!':'Not yet — a new question is coming.';
+  if(!run.secondsLeft&&run.done>=run.target){setTimeout(finishRapid,450);return;}
+  setTimeout(()=>{if(run?.type==='rapid')renderRapid();},450);
+}
+function updateRapidTimer(){const el=$('#rapidTimer');if(el)el.textContent=formatTime(run.secondsLeft)}
+function formatTime(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function finishRapid(){
+  const result={...run};stopRapid();state.bestRapid=Math.max(state.bestRapid,result.correct);saveState();$('#mainContent').innerHTML=completionHTML('Rapid Fire complete!',`You answered ${result.done} activities and secured ${result.correct}.`,'Rapid Thinker',result);bindCompletionButtons();
+}
+function stopRapid(){if(rapidTimer){clearInterval(rapidTimer);rapidTimer=null;}if(run?.type==='rapid')run=null;}
+
+function openVocabModal(){
+  openModal('Vocabulary Reference',`<div class="vocab-tools"><input id="vocabSearch" placeholder="Search a word or meaning" aria-label="Search vocabulary"><button class="secondary-btn" id="speakSupport">Speech help</button></div><div class="vocab-list" id="vocabList"></div>`);
+  const render=()=>{const q=$('#vocabSearch').value.toLowerCase().trim();const items=VOCAB.filter(v=>Object.values(v).join(' ').toLowerCase().includes(q));$('#vocabList').innerHTML=items.map((v,i)=>`<article class="vocab-item"><button class="speak-btn" data-speak="${i}" aria-label="Read ${esc(v.term)} aloud">🔈</button><h3>${esc(v.term)}</h3><p><strong>Meaning:</strong> ${esc(v.definition)}</p><p><strong>Example:</strong> ${esc(v.example)}</p><p class="non-example"><strong>Non-example:</strong> ${esc(v.non)}</p><p><strong>Related:</strong> ${esc(v.related)}</p></article>`).join('')||'<p>No matching vocabulary found.</p>';$$('[data-speak]').forEach((b,i)=>b.addEventListener('click',()=>speak(items[+b.dataset.speak])));};
+  $('#vocabSearch').addEventListener('input',render);$('#speakSupport').addEventListener('click',()=>showToast('Use the speaker button beside any word. Speech uses your browser when available.'));render();
+}
+function speak(v){
+  if(!('speechSynthesis'in window)){showToast('Speech synthesis is not available in this browser.');return;}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${v.term}. ${v.definition}. Example: ${v.example}`);u.lang='en-NZ';speechSynthesis.speak(u);
+}
+function openHelpModal(){
+  openModal('How to use the studio',`<div class="help-grid"><div class="help-card"><h3>Choose</h3><p>Select an answer or several answers, then check your thinking.</p></div><div class="help-card"><h3>Match</h3><p>Select a card on the left, then select its partner on the right.</p></div><div class="help-card"><h3>Sequence</h3><p>Use the up and down buttons to place steps in order.</p></div><div class="help-card"><h3>Learn from mistakes</h3><p>A wrong answer gives a hint, then a fresh question using the same skill.</p></div><div class="help-card"><h3>Progress</h3><p>Your XP, badges and completed zones save in this browser.</p></div><div class="help-card"><h3>Keyboard</h3><p>Use Tab to move, Enter or Space to choose, and Escape to close a window.</p></div></div><p style="margin-top:16px"><strong>Remember:</strong> this game supports your learning. Complete official classwork where your teacher directs.</p>`);
+}
+
+function requestSettingsAccess(){
+  if(!state.settings.pin){openSettingsModal();return;}
+  openModal('Teacher Settings Access',`<div class="field"><label for="pinEntry">Enter local PIN</label><input id="pinEntry" type="password" inputmode="numeric" maxlength="12"><p style="font-size:.82rem;color:#6a7476">This PIN is only a simple local classroom barrier. It is not secure authentication.</p></div>`,`<button class="primary-btn" id="pinSubmit">Open settings</button>`);
+  $('#pinSubmit').addEventListener('click',()=>{if($('#pinEntry').value===state.settings.pin){closeTopModal();openSettingsModal();}else showToast('PIN did not match.');});
+}
+function openSettingsModal(){
+  const s=state.settings;
+  const body=`<p style="margin-top:0"><strong>Local classroom settings.</strong> The optional PIN is not secure authentication.</p><div class="settings-grid">
+    <div class="setting-card"><label for="maxLevel">Highest difficulty</label><p>Limit which thinking levels appear.</p><select id="maxLevel"><option value="foundation" ${s.maxLevel==='foundation'?'selected':''}>Foundation only</option><option value="developing" ${s.maxLevel==='developing'?'selected':''}>Foundation + Developing</option><option value="challenge" ${s.maxLevel==='challenge'?'selected':''}>All levels</option></select></div>
+    <div class="setting-card"><label for="qPerZone">Questions per zone</label><p>Correct activities needed for a zone badge.</p><select id="qPerZone">${[3,5,7,10].map(n=>`<option ${+s.questionsPerZone===n?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div class="setting-card"><label for="startingZoneSetting">Guided Learning starts at</label><p>Choose the first zone used by the Guided Learning button.</p><select id="startingZoneSetting">${ZONES.map(z=>`<option value="${z.id}" ${s.startingZone===z.id?'selected':''}>${esc(z.title)}</option>`).join('')}</select></div>
+    <div class="setting-card"><div class="toggle-row"><label for="lockedSetting">Locked progression</label><input id="lockedSetting" type="checkbox" ${s.locked?'checked':''}></div><p>Require the previous enabled zone first.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="rapidSetting">Rapid Fire</label><input id="rapidSetting" type="checkbox" ${s.rapid?'checked':''}></div><p>Show the optional speed practice.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="soundSetting">Sound</label><input id="soundSetting" type="checkbox" ${s.sound?'checked':''}></div><p>Use subtle local sound effects.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="motionSetting">Reduced motion</label><input id="motionSetting" type="checkbox" ${s.reducedMotion?'checked':''}></div><p>Reduce animations and transitions.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="xpSetting">XP</label><input id="xpSetting" type="checkbox" ${s.xp?'checked':''}></div><p>Show positive learning XP.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="badgeSetting">Badges</label><input id="badgeSetting" type="checkbox" ${s.badges?'checked':''}></div><p>Award zone badges.</p></div>
+    <div class="setting-card"><div class="toggle-row"><label for="saveSetting">Local progress</label><input id="saveSetting" type="checkbox" ${s.saveProgress?'checked':''}></div><p>Save this student’s progress in the browser.</p></div>
+    <div class="setting-card"><label for="pinSetting">Optional local PIN</label><p>Leave blank for direct access.</p><input id="pinSetting" type="password" maxlength="12" value="${esc(s.pin)}"></div>
+  </div>
+  <h3>Enabled learning zones</h3><div class="zone-checks">${ZONES.map(z=>`<label><input type="checkbox" data-zone-setting="${z.id}" ${s.enabledZones.includes(z.id)?'checked':''}> ${esc(z.title)}</label>`).join('')}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px"><button class="danger-btn" id="resetStudentSetting">Reset current student</button><button class="danger-btn" id="resetAllSetting">Reset all local data</button></div>`;
+  openModal('Teacher Settings',body,`<button class="ghost-btn" data-close-modal>Cancel</button><button class="primary-btn" id="saveSettings">Save settings</button>`);
+  $('#saveSettings').addEventListener('click',()=>{
+    const enabled=$$('[data-zone-setting]:checked').map(x=>x.dataset.zoneSetting);if(!enabled.length){showToast('Keep at least one learning zone enabled.');return;}
+    state.settings.maxLevel=$('#maxLevel').value;state.settings.questionsPerZone=+$('#qPerZone').value;state.settings.startingZone=$('#startingZoneSetting').value;state.settings.locked=$('#lockedSetting').checked;state.settings.rapid=$('#rapidSetting').checked;state.settings.sound=$('#soundSetting').checked;state.settings.reducedMotion=$('#motionSetting').checked;state.settings.xp=$('#xpSetting').checked;state.settings.badges=$('#badgeSetting').checked;state.settings.saveProgress=$('#saveSetting').checked;state.settings.pin=$('#pinSetting').value.trim();state.settings.enabledZones=enabled;setReducedMotion();if(state.settings.saveProgress){saveState();}else{try{localStorage.setItem(APP_KEY,JSON.stringify({...defaultState(),settings:state.settings}));}catch(e){}}closeTopModal();updateTopbar();showDashboard();showToast('Teacher settings saved.');
+  });
+  $('#resetStudentSetting').addEventListener('click',()=>{if(confirm('Reset this student’s progress, XP, badges and question history?')){const details={name:state.studentName,className:state.className,partner:state.partnerName};resetStudent(true);state.studentName=details.name;state.className=details.className;state.partnerName=details.partner;saveState();closeTopModal();showDashboard();showToast('Current student progress reset.');}});
+  $('#resetAllSetting').addEventListener('click',()=>{if(confirm('Delete all saved student progress and teacher settings from this browser?')){localStorage.removeItem(APP_KEY);location.reload();}});
+}
+
+function openModal(title,body,footer=''){
+  closeTopModal();$('#modalLayer').innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">${esc(title)}</h2><button class="close-btn" data-close-modal aria-label="Close">×</button></div><div class="modal-body">${body}</div>${footer?`<div class="modal-foot">${footer}</div>`:''}</section></div>`;
+  $$('[data-close-modal]').forEach(b=>b.addEventListener('click',closeTopModal));$('.modal-backdrop').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))closeTopModal();});setTimeout(()=>$('.modal button,.modal input,.modal select')?.focus(),20);
+}
+function closeTopModal(){$('#modalLayer').innerHTML=''}
+function closeMobileMenu(){$('#topActions').classList.remove('open');$('#mobileMenuBtn').setAttribute('aria-expanded','false')}
+function toggleSound(){state.settings.sound=!state.settings.sound;saveState();updateTopbar();if(state.settings.sound)playSound('click');}
+function playSound(type){
+  if(!state.settings.sound)return;
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);const now=audioCtx.currentTime;const cfg=type==='badge'?[523,659,.24]:type==='success'?[440,554,.16]:type==='click'?[330,330,.08]:[220,220,.09];o.frequency.setValueAtTime(cfg[0],now);o.frequency.exponentialRampToValueAtTime(cfg[1],now+cfg[2]);g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.001,now+cfg[2]);o.start(now);o.stop(now+cfg[2]);}catch(e){}
+}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+
+function printProgress(){
+  const skillRows=Object.entries(state.skillStats).sort((a,b)=>b[1].attempted-a[1].attempted).slice(0,20);
+  const needs=Object.entries(state.missedSkills).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  $('#printArea').innerHTML=`<h1 class="print-title">Design Thinking Mission Studio — Progress Summary</h1><p><strong>Student:</strong> ${esc(state.studentName)} &nbsp; <strong>Class:</strong> ${esc(state.className||'—')} &nbsp; <strong>Partner:</strong> ${esc(state.partnerName||'—')}</p><div class="print-grid"><div class="print-card"><h2>Overall</h2><p>XP: ${state.xp}</p><p>Zones completed: ${ZONES.filter(z=>state.zoneStats[z.id].completed).length} / ${state.settings.enabledZones.length}</p><p>Best Mixed Challenge: ${state.bestMixed}</p><p>Best Rapid Fire: ${state.bestRapid}</p></div><div class="print-card"><h2>Badges</h2><ul class="print-list">${state.badges.length?state.badges.map(b=>`<li>${esc(b)}</li>`).join(''):'<li>No badges yet</li>'}</ul></div></div><h2>Learning zones</h2><ul class="print-list">${ZONES.filter(z=>state.settings.enabledZones.includes(z.id)).map(z=>`<li><strong>${esc(z.title)}:</strong> ${state.zoneStats[z.id].correct} secured activities ${state.zoneStats[z.id].completed?'— completed':''}</li>`).join('')}</ul><h2>Skills practised</h2><ul class="print-list">${skillRows.length?skillRows.map(([k,v])=>`<li>${esc(k.split(':')[0]+' — '+formatSkill(k.split(':')[1]))}: ${v.correct}/${v.attempted} correct</li>`).join(''):'<li>No activities completed yet</li>'}</ul><h2>Areas for more practice</h2><ul class="print-list">${needs.length?needs.map(([k,v])=>`<li>${esc(k.split(':')[0]+' — '+formatSkill(k.split(':')[1]))} (${v} reminder${v===1?'':'s'})</li>`).join(''):'<li>No missed skills currently recorded</li>'}</ul><p><em>This summary records learning-game practice only. It is not an official grade or assessment result.</em></p>`;
+  window.print();
+}
+
+initialise();
+</script>
+</body>
+</html>
